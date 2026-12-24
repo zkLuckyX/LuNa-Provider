@@ -1,46 +1,34 @@
 # LuNa Provider
 
-A LuNa-maintained community collection of providers for the **Vega app**.
+LuNa's standalone provider repository for the **LuNa streaming app**.
 
-## Add to Vega
+## Add to LuNa
 
-Use the manifest URL below in Vega's **Add Source** screen:
+Copy this repository URL and add it through **Addons & Repos → Add Repo**:
 
-`https://cdn.jsdelivr.net/gh/zkLuckyX/LuNa-Provider@main/manifest.json`
+```text
+https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/repo.json
+```
 
-[Open Vega Add Source](https://vega.8man.in/add-source?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2FzkLuckyX%2FLuNa-Provider%40main%2Fmanifest.json&name=LuNa%20Provider)
-
-## Project details
-
-- **Project:** LuNa Provider
-- **Maintainer:** [zkLuckyX](https://github.com/zkLuckyX)
-- **Repository:** https://github.com/zkLuckyX/LuNa-Provider
-- **Upstream project:** [Zenda-Cross/vega-providers](https://github.com/Zenda-Cross/vega-providers)
-
-This is a separately maintained, LuNa-branded distribution. LuNa-specific packaging, repository configuration, documentation, and future original contributions are maintained by **zkLuckyX**. Existing provider implementations and contributions remain attributable to their original authors; see [UPSTREAM_ATTRIBUTION.md](UPSTREAM_ATTRIBUTION.md).
+This repository uses the same Aperture-compatible addon repository format as LuNa Addons. It contains the seven compatible addons listed in `repo.json`, including MovieBox, Ani.pm, HDHub4u, MultiMovies, 4K HDHub, VegaMovies and Hicine.
 
 ## Compatibility
 
-This repository uses the **Vega provider runtime and manifest format**. It is **not** an Aperture `repo.json` addon repository, so it cannot be added directly to the LuNa app's current **Addons & Repos** screen. A dedicated adapter would be needed for that.
+This repository is built for LuNa's current Aperture-compatible addon loader. It does **not** use the Vega provider runtime, Vega's `manifest.json`, TypeScript provider modules, or Vega's `dist/` bundle format.
 
-## Build and tests
+The repository catalog is a separate feed; it can be added using the single `repo.json` URL above. Individual addon manifests and provider scripts are loaded from this repository.
 
-Requires Node.js and npm.
+## What is included
 
-```bash
-npm ci
-npm run build
-npm test
-```
+- `repo.json` — repository index consumed by LuNa.
+- `addons/*/manifest.json` — addon metadata and runtime configuration.
+- `addons/*/provider.js` — provider scripts for provider-repository addons.
+- `LICENSE` — upstream license notice retained for redistributed code.
 
-The generated `dist/` provider bundles are produced by the build workflow after changes are pushed to `main`.
+## Maintenance
 
-## Provider sources
+Maintained and packaged by [zkLuckyX](https://github.com/zkLuckyX). LuNa-specific repository configuration, hosting and original maintenance work are maintained here. Existing upstream implementation authorship and required notices remain preserved.
 
-The manifest includes movie, series, anime, catalog, and other provider entries. Availability can change when third-party sites change their pages, access rules, or domains. The presence of a provider does not mean every source is currently reachable or that playback has been tested on every device.
+## Notes
 
-## Credits and licensing
-
-Thanks to **Zenda-Cross** and the upstream contributors for the original Vega provider work. This project does not claim authorship of upstream provider implementations.
-
-The upstream `package.json` declares `ISC`, but a root `LICENSE` text file was not present in the source tree at the revision used for this distribution. See [UPSTREAM_ATTRIBUTION.md](UPSTREAM_ATTRIBUTION.md) and verify applicable license terms before redistributing or modifying upstream files.
+Source availability and playback depend on the third-party services used by each addon. A successful repository refresh confirms the catalog is reachable; it does not guarantee every provider website or stream will always be online.
