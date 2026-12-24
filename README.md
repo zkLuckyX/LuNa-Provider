@@ -1,34 +1,52 @@
 # LuNa Provider
 
-LuNa's standalone provider repository for the **LuNa streaming app**.
+A separate, LuNa-compatible repository of movie, series and anime addons.
 
 ## Add to LuNa
 
-Copy this repository URL and add it through **Addons & Repos → Add Repo**:
+Open **Addons & Repos → Add Repo** in LuNa and paste this URL:
 
 ```text
 https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/repo.json
 ```
 
-This repository uses the same Aperture-compatible addon repository format as LuNa Addons. It contains the seven compatible addons listed in `repo.json`, including MovieBox, Ani.pm, HDHub4u, MultiMovies, 4K HDHub, VegaMovies and Hicine.
+This is the repository's only index URL. LuNa reads `repo.json`, then loads each addon's manifest, provider script and logo from this repository.
 
-## Compatibility
+## Included addons
 
-This repository is built for LuNa's current Aperture-compatible addon loader. It does **not** use the Vega provider runtime, Vega's `manifest.json`, TypeScript provider modules, or Vega's `dist/` bundle format.
+The index currently contains seven addons:
 
-The repository catalog is a separate feed; it can be added using the single `repo.json` URL above. Individual addon manifests and provider scripts are loaded from this repository.
+- MovieBox LuNa
+- Ani.pm
+- HDHub4u
+- MultiMovies
+- 4K HDHub
+- VegaMovies
+- Hicine
 
-## What is included
+**VegaMovies** is the name of one third-party content source in the list; the repository format and app integration are LuNa's.
 
-- `repo.json` — repository index consumed by LuNa.
-- `addons/*/manifest.json` — addon metadata and runtime configuration.
-- `addons/*/provider.js` — provider scripts for provider-repository addons.
-- `LICENSE` — upstream license notice retained for redistributed code.
+## Repository layout
 
-## Maintenance
+- `repo.json` — the LuNa repository index.
+- `addons/<name>/manifest.json` — addon metadata and runtime settings.
+- `addons/<name>/provider.js` — source scripts for provider-repository addons.
+- `addons/<name>/logo.png` — locally hosted addon icons.
+- `scripts/validate-repo.cjs` — validates the index, manifests, provider URLs and assets.
 
-Maintained and packaged by [zkLuckyX](https://github.com/zkLuckyX). LuNa-specific repository configuration, hosting and original maintenance work are maintained here. Existing upstream implementation authorship and required notices remain preserved.
+## Compatibility and maintenance
 
-## Notes
+This repository uses the same Aperture-compatible addon format as the main [LuNa Addons](https://github.com/zkLuckyX/LuNa-Addons) repository. It can be added directly with the single `repo.json` URL above.
 
-Source availability and playback depend on the third-party services used by each addon. A successful repository refresh confirms the catalog is reachable; it does not guarantee every provider website or stream will always be online.
+Maintained and packaged by [zkLuckyX](https://github.com/zkLuckyX). LuNa-specific repository configuration, hosting and original maintenance work are maintained here. Existing upstream implementation authorship and required notices remain preserved in [UPSTREAM_ATTRIBUTION.md](UPSTREAM_ATTRIBUTION.md) and [LICENSE](LICENSE).
+
+## Validation
+
+A GitHub Actions workflow checks:
+
+1. Repository index and addon manifest JSON.
+2. Addon IDs, manifest links, provider links and local logo files.
+3. Provider script format declarations.
+4. JavaScript syntax for every hosted `provider.js`.
+
+A passing validation confirms the repository files are structurally consistent. It does not guarantee that third-party websites are online or that every stream works at all times.
