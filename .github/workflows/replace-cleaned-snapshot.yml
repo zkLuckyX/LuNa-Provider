@@ -26,7 +26,7 @@ jobs:
           set -euo pipefail
           SOURCE_SHA=868a1622c429407870208998412899ef743e19b0
           curl --fail --location --retry 3 \
-            "https://codeload.github.com/Zenda-Cross/vega-providers/zip/\${SOURCE_SHA}" \
+            "https://codeload.github.com/Zenda-Cross/vega-providers/zip/${SOURCE_SHA}" \
             -o /tmp/vega-providers.zip
           mkdir -p /tmp/vega-source
           unzip -q /tmp/vega-providers.zip -d /tmp/vega-source
@@ -183,8 +183,8 @@ jobs:
                     const providers = manifest.filter(x => x.type !== 'source');
                     if (providers.length !== 72) throw new Error('Expected 72 regular providers');
                     for (const slug of ['missav', 'xhamster', 'pornhub']) {
-                      if (fs.existsSync(\`providers/\${slug}\`) || fs.existsSync(\`dist/\${slug}\`)) {
-                        throw new Error(\`Adult provider remains: \${slug}\`);
+                      if (fs.existsSync(`providers/${slug}`) || fs.existsSync(`dist/${slug}`)) {
+                        throw new Error(`Adult provider remains: ${slug}`);
                       }
                     }
                     if (fs.existsSync('manifest-nsfw.json')) throw new Error('NSFW manifest remains');
