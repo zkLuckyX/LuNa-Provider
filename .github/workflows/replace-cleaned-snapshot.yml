@@ -1,0 +1,209 @@
+name: Replace with cleaned LuNa Provider source
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  replace-source:
+    if: github.event.head_commit.message == 'Bootstrap clean LuNa Provider snapshot'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Download the exact supplied-source snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE_SHA=868a1622c429407870208998412899ef743e19b0
+          curl --fail --location --retry 3 \
+            "https://codeload.github.com/Zenda-Cross/vega-providers/zip/\${SOURCE_SHA}" \
+            -o /tmp/vega-providers.zip
+          mkdir -p /tmp/vega-source
+          unzip -q /tmp/vega-providers.zip -d /tmp/vega-source
+          SOURCE_DIR="$(find /tmp/vega-source -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+          test -n "$SOURCE_DIR"
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a "$SOURCE_DIR"/. .
+
+      - name: Exclude adult providers and apply LuNa attribution
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, re, shutil
+
+          root = Path(".")
+          for base in ("providers", "dist"):
+              for slug in ("missav", "xhamster", "pornhub"):
+                  shutil.rmtree(root / base / slug, ignore_errors=True)
+
+          (root / "manifest-nsfw.json").unlink(missing_ok=True)
+
+          # Remove only Ringz's adult catalog implementation.
+          p = root / "providers/ringz/posts.ts"
+          source = p.read_text(encoding="utf-8")
+          start = source.index("export async function getRingzAdult() {")
+          end = source.index("\n}\n\nexport const ringzData:", start) + 2
+          source = source[:start] + source[end:]
+          source = source.replace("  getRingzAdult: () => Promise<any>;\n", "")
+          source = source.replace("  getRingzAdult,\n", "")
+          p.write_text(source, encoding="utf-8")
+
+          p = root / "dist/ringz/posts.js"
+          built = p.read_text(encoding="utf-8")
+          built = built.replace("getRingzAdult:()=>getRingzAdult,", "")
+          start = built.index("function getRingzAdult()")
+          end = built.index("__name(getRingzMovies", start)
+          built = built[:start] + built[end:]
+          built = built.replace(',__name(getRingzAdult,"getRingzAdult")', "")
+          built = built.replace(",getRingzAdult:getRingzAdult", "")
+          built = built.replace("exports.getRingzAdult=getRingzAdult,", "")
+          p.write_text(built, encoding="utf-8")
+
+          readme_path = root / "README.md"
+          readme = readme_path.read_text(encoding="utf-8")
+          readme = re.sub(
+              r'\n\s*<a href="https://vega\.8man\.in/add-source\?url=[^\n]*NSFW[^\n]*\n.*?</a>\s*\n',
+              "\n", readme, flags=re.S
+          )
+          readme += """
+
+          ---
+
+          ## LuNa Provider snapshot
+
+          This cleaned provider-source snapshot is packaged and maintained under the **LuNa Provider** name by [zkLuckyX](https://github.com/zkLuckyX). The downstream credit covers packaging, repository organization, adult-provider exclusion, and maintenance. It does not claim authorship of the upstream provider implementations.
+
+          ### Upstream attribution
+
+          Provider implementations originate from [Zenda-Cross/vega-providers](https://github.com/Zenda-Cross/vega-providers). The upstream project declares the ISC license in package.json; original provider notices and attribution are retained.
+
+          ### Adult-provider exclusion
+
+          The separate NSFW manifest and the MissAV, xHamster, and Pornhub provider directories are excluded. Ringz remains available for its regular movie, series, and anime catalogs; its adult-catalog function has been removed from source and compiled output.
+
+          ### LuNa runtime compatibility
+
+          This is the cleaned Phase 1 source snapshot. Vega providers use a different runtime contract from LuNa's current provider API. The source collection is not represented as a tested LuNa install feed; provider adapters must be validated before being published as installable addons.
+          """
+          readme = re.sub(r"(?m)^          ?", "", readme)
+          readme_path.write_text(readme, encoding="utf-8")
+
+          (root / "UPSTREAM_ATTRIBUTION.md").write_text(
+              "# Upstream attribution\n\n"
+              "This downstream snapshot is packaged and maintained by **zkLuckyX** under the **LuNa Provider** name. "
+              "Downstream credit applies to repository packaging, organization, provider exclusions, hosting, and maintenance; "
+              "it does not claim original authorship of provider implementations.\n\n"
+              "The provider source originates from [Zenda-Cross/vega-providers](https://github.com/Zenda-Cross/vega-providers). "
+              "The upstream package.json declares the ISC license. Original upstream provider notices are retained where present.\n",
+              encoding="utf-8"
+          )
+
+          manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+          normal = [item for item in manifest if item.get("type") != "source"]
+          assert len(normal) == 72, f"Expected 72 regular providers; found {len(normal)}"
+          assert len({item["value"] for item in normal}) == 72
+          assert all((root / "providers" / item["value"]).is_dir() for item in normal)
+          assert all((root / "dist" / item["value"]).is_dir() for item in normal)
+          assert not (root / "manifest-nsfw.json").exists()
+          for base in ("providers", "dist"):
+              for slug in ("missav", "xhamster", "pornhub"):
+                  assert not (root / base / slug).exists()
+          for f in (root / "providers/ringz/posts.ts", root / "dist/ringz/posts.js"):
+              text = f.read_text(encoding="utf-8")
+              assert "getRingzAdult" not in text
+              assert "desihub.json" not in text
+
+          (root / "PHASE1_STATUS.md").write_text(
+              "# LuNa Provider — Phase 1 status\n\n"
+              "- Downstream packaging and maintenance credit: **zkLuckyX**.\n"
+              "- Upstream provider implementation source: **Zenda-Cross/vega-providers**.\n"
+              "- Regular provider entries retained: **72** (the upstream manifest's 73 records include one source-marker).\n"
+              "- Dedicated adult providers excluded: **MissAV, xHamster, and Pornhub**; the separate NSFW manifest is removed.\n"
+              "- Ringz's normal movie/series/anime support is retained; its adult catalog function is removed from source and compiled output.\n\n"
+              "## Runtime compatibility\n\n"
+              "This is source packaging, not a completed LuNa addon feed. Vega's provider contract uses a provider context and runtime dependencies that are not part of LuNa's currently verified provider API. Do not mark these providers as installable until per-provider adapters pass LuNa runtime tests.\n",
+              encoding="utf-8"
+          )
+          PY
+
+      - name: Validate cleaned source snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          for path in Path(".").rglob("*.json"):
+              json.loads(path.read_text(encoding="utf-8"))
+          manifest = json.loads(Path("manifest.json").read_text(encoding="utf-8"))
+          providers = [x for x in manifest if x.get("type") != "source"]
+          assert len(providers) == 72
+          PY
+          find dist -type f -name '*.js' -print0 | while IFS= read -r -d '' file; do
+            node --check "$file"
+          done
+
+      - name: Add LuNa-specific validation workflow
+        shell: bash
+        run: |
+          mkdir -p .github/workflows
+          cat > .github/workflows/validate-luna-provider.yml <<'YAML'
+          name: Validate LuNa Provider source
+          on:
+            push:
+              branches: [main]
+            pull_request:
+              branches: [main]
+          permissions:
+            contents: read
+          jobs:
+            validate:
+              runs-on: ubuntu-latest
+              steps:
+                - uses: actions/checkout@v4
+                - uses: actions/setup-node@v4
+                  with:
+                    node-version: 24
+                - name: Validate provider manifest and exclusions
+                  run: |
+                    node - <<'NODE'
+                    const fs = require('fs');
+                    const manifest = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
+                    const providers = manifest.filter(x => x.type !== 'source');
+                    if (providers.length !== 72) throw new Error('Expected 72 regular providers');
+                    for (const slug of ['missav', 'xhamster', 'pornhub']) {
+                      if (fs.existsSync(\`providers/\${slug}\`) || fs.existsSync(\`dist/\${slug}\`)) {
+                        throw new Error(\`Adult provider remains: \${slug}\`);
+                      }
+                    }
+                    if (fs.existsSync('manifest-nsfw.json')) throw new Error('NSFW manifest remains');
+                    const ringz = fs.readFileSync('providers/ringz/posts.ts', 'utf8');
+                    if (ringz.includes('getRingzAdult')) throw new Error('Ringz adult catalog remains');
+                    NODE
+                - name: Syntax-check compiled providers
+                  run: |
+                    find dist -type f -name '*.js' -print0 | while IFS= read -r -d '' file; do
+                      node --check "$file"
+                    done
+          YAML
+
+      - name: Commit cleaned LuNa Provider tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "zkLuckyX"
+          git config user.email "116874044+zkLuckyX@users.noreply.github.com"
+          git add -A
+          git commit -m "Replace repository with cleaned LuNa Provider snapshot"
+          git push origin HEAD:main
