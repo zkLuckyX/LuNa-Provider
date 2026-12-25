@@ -1,58 +1,51 @@
-# LuNa Provider
+My personal providers for the Vega app
 
-A separate, LuNa-compatible repository of movie, series and anime addons, maintained and packaged by **zkLuckyX**.
+<a href="https://vega.8man.in/add-source">
+  <img width="341" height="56" alt="Click to Add Provider" src="https://github.com/user-attachments/assets/803654a2-12e4-4331-a835-cd4846e7a6ba" />
+</a>
 
-## Individual addon manifest links
+***
+---
 
-Each addon has its own raw manifest URL. Copy the URL and paste it into LuNa's addon/repository import flow if your installed LuNa build supports importing an individual addon manifest.
 
-| Addon | Manifest URL |
-|---|---|
-| MovieBox LuNa | [Copy/open manifest](https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/moviebox/manifest.json) |
-| Ani.pm | [Copy/open manifest](https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/anipm/manifest.json) |
-| HDHub4u | [Copy/open manifest](https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/hdhub4u/manifest.json) |
-| MultiMovies | [Copy/open manifest](https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/multimovies/manifest.json) |
-| 4K HDHub | [Copy/open manifest](https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/fourkhdhub/manifest.json) |
-| VegaMovies | [Copy/open manifest](https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/vegamovies/manifest.json) |
-| Hicine | [Copy/open manifest](https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/hicine/manifest.json) |
+<a href="https://vega-app.in/donate">
+  <img width="197" height="59" alt="Click to Add Provider" src="https://github.com/user-attachments/assets/4547c759-3561-4429-bd30-3ce7913a0a69" />
+</a>
 
-A visual page with one-click copy controls is included as [addon-links.html](addon-links.html). GitHub's file viewer does not execute the page's JavaScript; publish the file with GitHub Pages to use the live clipboard buttons in a browser.
 
-## Add the complete repository to LuNa
+## DMCA Notice
+We issue this notice to clarify that this repository operate like standard web browsers by retrieving video files from the Internet and do not, by themselves, contravene the Digital Millennium Copyright Act (17 U.S.C. §§ 1201–1205, 17 U.S.C. § 512) or other applicable law. Any content accessed through this addon is provided by third-party websites or file hosts and is not hosted, controlled, or maintained on this repository. Pursuant to the DMCA, copyright owners seeking removal of infringing material should follow the notice-and-takedown procedures set forth in 17 U.S.C. §§ 1201–1205, 17 U.S.C. § 512. If you believe any content accessed via the addon infringed intellectual property rights, please direct your complaints to the hosting websites or file hosts rather than to this repository.
 
-Open **Addons & Repos → Add Repo** in LuNa and paste this URL:
 
-```text
-https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/repo.json
-```
+## DRM streams
 
-This is the repository's single index URL. LuNa reads `repo.json`, then loads each addon's manifest, provider script and logo from this repository.
+Providers can return `Stream.drm` for inline ClearKey or license-server DRM.
+See [DRM configuration, examples, and platform limits](docs/provider-drm.md).
 
-## Included addons
+## Catalog providers & capabilities
 
-- MovieBox LuNa
-- Ani.pm
-- HDHub4u
-- MultiMovies
-- 4K HDHub
-- VegaMovies
-- Hicine
+Providers can declare optional `capabilities`, configurable catalog `filters`/`customFilters`, enhanced `Post` metadata/IDs, and optional `getDetails()`.
+See [Provider capabilities & catalog extensions](docs/provider-capabilities.md).
 
-## Repository layout
+## Creating providers
 
-- `repo.json` — the LuNa repository index.
-- `addons/<name>/manifest.json` — addon metadata and runtime settings.
-- `addons/<name>/provider.js` — source scripts for provider-repository addons.
-- `addons/<name>/logo.png` — locally hosted addon icons.
-- `addon-links.html` — individual manifest URLs with browser clipboard buttons.
-- `scripts/validate-repo.cjs` — validates the index, manifests, provider URLs and assets.
+Agents can use the [Create a Vega Provider skill](.agents/skills/create-vega-provider/SKILL.md) (`$create-vega-provider`) for the workflow and bundle checks.
 
-## Compatibility and credits
 
-The repository uses the Aperture-compatible addon format. Maintained and packaged by [zkLuckyX](https://github.com/zkLuckyX) under the LuNa Provider name. This credit refers to repository configuration, packaging, hosting and maintenance; it does not claim authorship of upstream provider implementations. Existing upstream authorship and required notices remain preserved in [UPSTREAM_ATTRIBUTION.md](UPSTREAM_ATTRIBUTION.md) and [LICENSE](LICENSE).
+---
 
-**Compatibility note:** the raw manifest URLs are hosted and individually addressable. Whether an individual manifest can be imported directly depends on the installed LuNa build's addon-import implementation. The complete `repo.json` URL remains the supported repository-level entry point.
+## LuNa Provider snapshot
 
-## Validation
+This cleaned provider-source snapshot is packaged and maintained under the **LuNa Provider** name by [zkLuckyX](https://github.com/zkLuckyX). The downstream credit covers packaging, repository organization, adult-provider exclusion, and maintenance. It does not claim authorship of the upstream provider implementations.
 
-The GitHub Actions workflow checks repository index and manifest JSON, addon IDs, manifest links, provider links, local logos and provider JavaScript syntax. A passing validation confirms structural consistency; it does not guarantee third-party websites or every stream are available at all times.
+### Upstream attribution
+
+Provider implementations originate from [Zenda-Cross/vega-providers](https://github.com/Zenda-Cross/vega-providers). The upstream project declares the ISC license in package.json; original provider notices and attribution are retained.
+
+### Adult-provider exclusion
+
+The separate NSFW manifest and the MissAV, xHamster, and Pornhub provider directories are excluded. Ringz remains available for its regular movie, series, and anime catalogs; its adult-catalog function has been removed from source and compiled output.
+
+### LuNa runtime compatibility
+
+This is the cleaned Phase 1 source snapshot. Vega providers use a different runtime contract from LuNa's current provider API. The source collection is not represented as a tested LuNa install feed; provider adapters must be validated before being published as installable addons.

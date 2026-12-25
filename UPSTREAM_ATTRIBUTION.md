@@ -1,7 +1,5 @@
 # Upstream attribution
 
-This repository carries forward compatible addon implementations previously assembled in [zkLuckyX/LuNa-Addons](https://github.com/zkLuckyX/LuNa-Addons), based in part on source material from [Ayush9942/Aperture-addons-](https://github.com/Ayush9942/Aperture-addons-).
+This downstream snapshot is packaged and maintained by **zkLuckyX** under the **LuNa Provider** name. Downstream credit applies to repository packaging, organization, provider exclusions, hosting, and maintenance; it does not claim original authorship of provider implementations.
 
-The upstream MIT notice is retained verbatim in [LICENSE](LICENSE), including the original copyright line for Ayush Ranjan. LuNa-specific repository packaging, index configuration, hosting and future original maintenance are maintained by **zkLuckyX**.
-
-This repository does not claim authorship of upstream provider implementations. Individual addon IDs and runtime compatibility fields are kept intact where changing them could break existing installations.
+The provider source originates from [Zenda-Cross/vega-providers](https://github.com/Zenda-Cross/vega-providers). The upstream package.json declares the ISC license. Original upstream provider notices are retained where present.
