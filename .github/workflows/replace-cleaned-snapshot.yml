@@ -37,6 +37,8 @@ jobs:
           test -n "$SOURCE_DIR"
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           cp -a "$SOURCE_DIR"/. .
+          # Keep the already-installed workflow files; they are managed by the GitHub connection.
+          rm -rf .github/workflows
           mkdir -p .github/workflows
           cp -a /tmp/keep-workflows/. .github/workflows/
 
