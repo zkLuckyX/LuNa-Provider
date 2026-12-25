@@ -19,13 +19,14 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Validate cleaned provider source
+      - name: Validate cleaned provider source and self-hosted URLs
         run: |
           node - <<'NODE'
           const fs = require('fs');
+          const path = require('path');
           const manifest = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
           const providers = manifest.filter(x => x.type !== 'source');
-          if (providers.length !== 72) throw new Error('Expected 72 regular providers');
+          if (providers.length !== 72) throw new Error(`Expected 72 regular providers, found ${providers.length}`);
           for (const slug of ['missav', 'xhamster', 'pornhub']) {
             if (fs.existsSync('providers/' + slug) || fs.existsSync('dist/' + slug)) {
               throw new Error('Adult provider remains: ' + slug);
@@ -34,6 +35,46 @@ jobs:
           if (fs.existsSync('manifest-nsfw.json')) throw new Error('NSFW manifest remains');
           const ringz = fs.readFileSync('providers/ringz/posts.ts', 'utf8');
           if (ringz.includes('getRingzAdult')) throw new Error('Ringz adult catalog remains');
+
+          const ownJsDelivrPrefix = 'https://cdn.jsdelivr.net/gh/zkLuckyX/LuNa-Provider@main/';
+          for (const entry of manifest) {
+            if (entry.icon && entry.icon.includes('Zenda-Cross/vega-providers')) {
+              throw new Error(`Upstream icon URL remains in manifest.json: ${entry.value}`);
+            }
+            if (entry.icon && entry.icon.startsWith(ownJsDelivrPrefix)) {
+              const rel = entry.icon.slice(ownJsDelivrPrefix.length);
+              if (!fs.existsSync(rel)) {
+                throw new Error(`Missing local asset for ${entry.value}: ${rel}`);
+              }
+            }
+          }
+
+          for (const file of [
+            'manifest.json',
+            'providers/getBaseUrl.ts',
+            'providers/liveTv/sources.ts',
+            'providers/durbinLive/api.ts',
+            'tests/provider-test-context.js',
+          ]) {
+            const content = fs.readFileSync(file, 'utf8');
+            if (content.includes('Zenda-Cross/vega-providers')) {
+              throw new Error(`Upstream repo reference remains in ${file}`);
+            }
+          }
+
+          function walkJs(dir) {
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+              const full = path.join(dir, entry.name);
+              if (entry.isDirectory()) walkJs(full);
+              else if (entry.name.endsWith('.js')) {
+                const text = fs.readFileSync(full, 'utf8');
+                if (text.includes('Zenda-Cross/vega-providers')) {
+                  throw new Error(`Upstream repo reference remains in ${full}`);
+                }
+              }
+            }
+          }
+          walkJs('dist');
           NODE
       - name: Syntax-check compiled providers
         run: |

@@ -1,9 +1,14 @@
 {
-  "name": "vega-providers",
+  "name": "luna-provider",
   "version": "1.0.0",
-  "description": "providers for vega-app",
+  "description": "LuNa Provider — self-hosted Vega-compatible providers maintained by zkLuckyX",
   "license": "ISC",
-  "author": "",
+  "author": "zkLuckyX",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zkLuckyX/LuNa-Provider.git"
+  },
+  "homepage": "https://github.com/zkLuckyX/LuNa-Provider",
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
