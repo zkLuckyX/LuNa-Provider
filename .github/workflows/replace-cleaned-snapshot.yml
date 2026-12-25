@@ -1,4 +1,5 @@
 name: Replace with cleaned LuNa Provider source
+# Pin matches the uploaded ZIP's manifest blob hash.
 
 on:
   push:
