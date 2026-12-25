@@ -29,12 +29,15 @@ jobs:
           curl --fail --location --retry 3 \
             "https://codeload.github.com/Zenda-Cross/vega-providers/zip/${SOURCE_SHA}" \
             -o /tmp/vega-providers.zip
-          mkdir -p /tmp/vega-source
+          mkdir -p /tmp/vega-source /tmp/keep-workflows
+          if [ -d .github/workflows ]; then cp -a .github/workflows/. /tmp/keep-workflows/; fi
           unzip -q /tmp/vega-providers.zip -d /tmp/vega-source
           SOURCE_DIR="$(find /tmp/vega-source -mindepth 1 -maxdepth 1 -type d | head -n 1)"
           test -n "$SOURCE_DIR"
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           cp -a "$SOURCE_DIR"/. .
+          mkdir -p .github/workflows
+          cp -a /tmp/keep-workflows/. .github/workflows/
 
       - name: Exclude adult providers and apply LuNa attribution
         shell: bash
@@ -154,50 +157,6 @@ jobs:
           find dist -type f -name '*.js' -print0 | while IFS= read -r -d '' file; do
             node --check "$file"
           done
-
-      - name: Add LuNa-specific validation workflow
-        shell: bash
-        run: |
-          mkdir -p .github/workflows
-          cat > .github/workflows/validate-luna-provider.yml <<'YAML'
-          name: Validate LuNa Provider source
-          on:
-            push:
-              branches: [main]
-            pull_request:
-              branches: [main]
-          permissions:
-            contents: read
-          jobs:
-            validate:
-              runs-on: ubuntu-latest
-              steps:
-                - uses: actions/checkout@v4
-                - uses: actions/setup-node@v4
-                  with:
-                    node-version: 24
-                - name: Validate provider manifest and exclusions
-                  run: |
-                    node - <<'NODE'
-                    const fs = require('fs');
-                    const manifest = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
-                    const providers = manifest.filter(x => x.type !== 'source');
-                    if (providers.length !== 72) throw new Error('Expected 72 regular providers');
-                    for (const slug of ['missav', 'xhamster', 'pornhub']) {
-                      if (fs.existsSync(`providers/${slug}`) || fs.existsSync(`dist/${slug}`)) {
-                        throw new Error(`Adult provider remains: ${slug}`);
-                      }
-                    }
-                    if (fs.existsSync('manifest-nsfw.json')) throw new Error('NSFW manifest remains');
-                    const ringz = fs.readFileSync('providers/ringz/posts.ts', 'utf8');
-                    if (ringz.includes('getRingzAdult')) throw new Error('Ringz adult catalog remains');
-                    NODE
-                - name: Syntax-check compiled providers
-                  run: |
-                    find dist -type f -name '*.js' -print0 | while IFS= read -r -d '' file; do
-                      node --check "$file"
-                    done
-          YAML
 
       - name: Commit cleaned LuNa Provider tree
         shell: bash
