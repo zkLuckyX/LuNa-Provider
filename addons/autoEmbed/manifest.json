@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.autoembed",
   "name": "MultiStream",
-  "version": "3.13",
+  "version": "3.13.2",
   "description": "MultiStream — Movies & series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

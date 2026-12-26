@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.filmyfly",
   "name": "FilmyFly",
-  "version": "1.10",
+  "version": "1.10.2",
   "description": "FilmyFly — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

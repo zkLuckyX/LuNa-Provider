@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.everything",
   "name": "Everything",
-  "version": "1.7",
+  "version": "1.7.2",
   "description": "Everything — Movies & series addon for LuNa App by zkLuckyX. (disabled by default, may need WebView)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

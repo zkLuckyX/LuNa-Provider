@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.animesub",
   "name": "AnimeSub+",
-  "version": "2.0",
+  "version": "2.0.2",
   "description": "AnimeSub+ — Anime addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

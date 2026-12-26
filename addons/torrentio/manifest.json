@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.torrentio",
   "name": "Torrentio",
-  "version": "1.22",
+  "version": "1.22.2",
   "description": "Torrentio — Movies & series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

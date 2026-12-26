@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.animeworld",
   "name": "AnimeWorld",
-  "version": "1.1",
+  "version": "1.1.2",
   "description": "AnimeWorld — Anime addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

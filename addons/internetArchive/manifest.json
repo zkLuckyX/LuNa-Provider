@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.internetarchive",
   "name": "Internet Archive",
-  "version": "1.2",
+  "version": "1.2.2",
   "description": "Internet Archive — Movies & series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

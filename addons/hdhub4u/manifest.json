@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.hdhub4u",
   "name": "HdHub4u",
-  "version": "2.31",
+  "version": "2.31.2",
   "description": "HdHub4u — Movies & series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

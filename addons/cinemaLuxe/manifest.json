@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.cinemaluxe",
   "name": "CinemaLuxe",
-  "version": "1.21",
+  "version": "1.21.2",
   "description": "CinemaLuxe — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

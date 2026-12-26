@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.mkvdrama",
   "name": "MKVDrama",
-  "version": "1.74",
+  "version": "1.74.2",
   "description": "MKVDrama — Movies & series addon for LuNa App by zkLuckyX. (disabled by default, may need WebView)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

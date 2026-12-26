@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.skymoviehd",
   "name": "SkyMovieHD",
-  "version": "1.18",
+  "version": "1.18.2",
   "description": "SkyMovieHD — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

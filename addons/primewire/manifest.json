@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.primewire",
   "name": "Primewire",
-  "version": "1.4",
+  "version": "1.4.2",
   "description": "Primewire — Movies & series addon for LuNa App by zkLuckyX. (disabled by default, may need WebView)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

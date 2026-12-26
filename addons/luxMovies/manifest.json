@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.luxmovies",
   "name": "RogMovies",
-  "version": "2.38",
+  "version": "2.38.2",
   "description": "RogMovies — Hindi & Indian movies/series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.kartoons2",
   "name": "Kartoons2",
-  "version": "1.02",
+  "version": "1.02.2",
   "description": "Kartoons2 — Anime addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

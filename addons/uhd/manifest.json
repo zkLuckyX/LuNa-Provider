@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.uhd",
   "name": "UHDMovies",
-  "version": "2.4",
+  "version": "2.4.2",
   "description": "UHDMovies — Movies & series addon for LuNa App by zkLuckyX. (may need WebView)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

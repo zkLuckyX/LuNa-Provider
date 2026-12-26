@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.moviezwap",
   "name": "MoviezWap",
-  "version": "1.4",
+  "version": "1.4.2",
   "description": "MoviezWap — Hindi & Indian movies/series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

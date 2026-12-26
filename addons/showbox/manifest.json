@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.showbox",
   "name": "ShowBox",
-  "version": "1.9",
+  "version": "1.9.2",
   "description": "ShowBox — Movies & series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

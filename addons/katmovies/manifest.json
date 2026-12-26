@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.katmovies",
   "name": "KatMoviesHd",
-  "version": "1.41",
+  "version": "1.41.2",
   "description": "KatMoviesHd — Movies & series addon for LuNa App by zkLuckyX. (may need WebView)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

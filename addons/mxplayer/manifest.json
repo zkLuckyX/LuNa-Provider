@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.mxplayer",
   "name": "MX Player",
-  "version": "1.4",
+  "version": "1.4.2",
   "description": "MX Player — Hindi & Indian movies/series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

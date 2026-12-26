@@ -12,7 +12,7 @@ const REGISTRY_PATH = path.join(PROVIDERS_DIR, "registry.json");
 const MANIFEST_PATH = path.join(ROOT, "manifest.json");
 const URLS_PATH = path.join(ROOT, "urls.json");
 const POLYFILLS_PATH = path.join(ROOT, "luna-adapter", "polyfills.js");
-const REPO_VERSION = "2.1.0";
+const REPO_VERSION = "2.2.0";
 
 const SKIP_MINIFY = process.env.SKIP_MINIFY === "true";
 

@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.livetgtv",
   "name": "LiveTG TV",
-  "version": "1.6",
+  "version": "1.6.2",
   "description": "LiveTG TV — Movies & series addon for LuNa App by zkLuckyX. (disabled by default, ClearKey DRM)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

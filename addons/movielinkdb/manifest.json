@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.movielinkdb",
   "name": "MovieLinkBD",
-  "version": "1.04",
+  "version": "1.04.2",
   "description": "MovieLinkBD — Hindi & Indian movies/series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

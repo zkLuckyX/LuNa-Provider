@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.extraflix",
   "name": "ExtraFlix",
-  "version": "1.1",
+  "version": "1.1.2",
   "description": "ExtraFlix — Movies & series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.ridomovies",
   "name": "RidoMovies",
-  "version": "1.4",
+  "version": "1.4.2",
   "description": "RidoMovies — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.dramacool",
   "name": "DramaCool",
-  "version": "1.5",
+  "version": "1.5.2",
   "description": "DramaCool — Movies & series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

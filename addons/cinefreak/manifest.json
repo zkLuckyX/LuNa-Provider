@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.cinefreak",
   "name": "CineFreak",
-  "version": "1.100",
+  "version": "1.100.2",
   "description": "CineFreak — Movies & series addon for LuNa App by zkLuckyX. (disabled by default, may need WebView)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

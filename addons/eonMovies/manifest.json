@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.eonmovies",
   "name": "EonMovies",
-  "version": "1.19",
+  "version": "1.19.2",
   "description": "EonMovies — Movies & series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.world4u",
   "name": "World4uFree",
-  "version": "1.8",
+  "version": "1.8.2",
   "description": "World4uFree — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

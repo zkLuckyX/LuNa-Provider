@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.katmoviefix",
   "name": "KatMovieFix",
-  "version": "1.18",
+  "version": "1.18.2",
   "description": "KatMovieFix — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.topmovies",
   "name": "TopMovies",
-  "version": "1.20",
+  "version": "1.20.2",
   "description": "TopMovies — Hindi & Indian movies/series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.ringz",
   "name": "Ringz",
-  "version": "1.2",
+  "version": "1.2.2",
   "description": "Ringz — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

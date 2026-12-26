@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.kisskh",
   "name": "KissKh",
-  "version": "1.6",
+  "version": "1.6.2",
   "description": "KissKh — Movies & series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

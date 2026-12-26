@@ -305,6 +305,22 @@ function createWebFetch(
     };
   }
 
+  const getCache: Record<string, { exp: number; status: number; statusText: string; url: string; headers: Record<string, string>; body: string }> = {};
+  const getCacheOrder: string[] = [];
+  const inFlight: Record<string, Promise<any>> = {};
+  const GET_CACHE_TTL = 3 * 60 * 1000;
+  const GET_CACHE_MAX = 80;
+
+  function cacheSet(key: string, entry: { status: number; statusText: string; url: string; headers: Record<string, string>; body: string }) {
+    if (entry.status < 200 || entry.status >= 300 || entry.body.length > 600000) return;
+    if (!getCache[key]) getCacheOrder.push(key);
+    getCache[key] = Object.assign({ exp: Date.now() + GET_CACHE_TTL }, entry);
+    while (getCacheOrder.length > GET_CACHE_MAX) {
+      const oldest = getCacheOrder.shift();
+      if (oldest) delete getCache[oldest];
+    }
+  }
+
   return function lunaWebFetch(input: any, init?: any): Promise<any> {
     const url = typeof input === "string" ? input : String((input && input.url) || input);
     const opts = init || {};
@@ -316,6 +332,20 @@ function createWebFetch(
     if (!hasCookie) {
       const jarCookie = cookieJar.getHeader(url);
       if (jarCookie) reqHeaders["Cookie"] = jarCookie;
+    }
+
+    const canCache = method === "GET" && !opts.body && opts.cache !== "no-store";
+    const cacheKey = url + "|" + (reqHeaders["Cookie"] || "") + "|" + (reqHeaders["Referer"] || "");
+    if (canCache) {
+      const hit = getCache[cacheKey];
+      if (hit && Date.now() < hit.exp) {
+        return Promise.resolve(
+          makeResponse(hit.url, hit.status, hit.headers, hit.body, hit.statusText),
+        );
+      }
+      if (inFlight[cacheKey]) {
+        return inFlight[cacheKey].then((r: any) => (typeof r.clone === "function" ? r.clone() : r));
+      }
     }
 
     const fetchOpts: any = {
@@ -359,21 +389,20 @@ function createWebFetch(
       return Promise.reject(new Error("LuNa fetch bridge is unavailable"));
     }
 
-    return Promise.resolve()
+    const reqPromise = Promise.resolve()
       .then(() => rawFetch(url, fetchOpts))
       .then((res: any) => {
         if (!res) throw new Error("Empty response from fetch bridge");
         if (typeof res.text === "function") {
           const hm = normalizeHeadersMap(res.headers);
-          return res.text().then((txt: string) =>
-            makeResponse(
-              res.url || url,
-              typeof res.status === "number" ? res.status : 200,
-              hm,
-              txt,
-              res.statusText,
-            ),
-          );
+          return res.text().then((txt: string) => {
+            const finalUrl = res.url || url;
+            const status = typeof res.status === "number" ? res.status : 200;
+            if (canCache) {
+              cacheSet(cacheKey, { status, statusText: res.statusText || "", url: finalUrl, headers: hm, body: txt });
+            }
+            return makeResponse(finalUrl, status, hm, txt, res.statusText);
+          });
         }
         const status = typeof res.status === "number" ? res.status : 200;
         const headersMap = normalizeHeadersMap(res.headers);
@@ -388,6 +417,9 @@ function createWebFetch(
           const fb = fallbackUrlsJson();
           if (fb) return fb;
         }
+        if (canCache) {
+          cacheSet(cacheKey, { status, statusText: res.statusText || "", url: finalUrl, headers: headersMap, body: bodyText });
+        }
         return makeResponse(finalUrl, status, headersMap, bodyText, res.statusText);
       })
       .catch((err: any) => {
@@ -395,6 +427,15 @@ function createWebFetch(
         if (fb) return fb;
         throw err;
       });
+
+    if (canCache) {
+      inFlight[cacheKey] = reqPromise;
+      reqPromise.then(
+        () => { delete inFlight[cacheKey]; },
+        () => { delete inFlight[cacheKey]; },
+      );
+    }
+    return reqPromise;
   };
 }
 
@@ -608,13 +649,33 @@ function createKvStore(): ProviderKvStore {
   };
 }
 
+function normalizeImageUrl(raw: any): string | null {
+  const s = trim(raw || "");
+  if (!s) return null;
+  if (s.indexOf("//") === 0) return "https:" + s;
+  return s;
+}
+
 function normalizeQuality(q: any): string {
   const s = trim(q);
   if (!s) return "auto";
   if (/2160|4k/i.test(s)) return "4K";
-  if (/^\d{3,4}$/.test(s)) return s + "p";
-  const m = s.match(/(\d{3,4})p/i);
-  if (m) return m[1] + "p";
+  if (/^\d+$/.test(s)) {
+    const n = parseInt(s, 10);
+    if (!n || n < 144 || n > 4320) return "auto";
+    return n >= 2000 ? "4K" : n + "p";
+  }
+  const m = s.match(/(\d{1,4})p/i);
+  if (m) {
+    const h = parseInt(m[1], 10);
+    if (h >= 144 && h <= 4320) return h >= 2000 ? "4K" : h + "p";
+    return "auto";
+  }
+  if (/^(?:auto|hd|sd|fhd|uhd|unknown)$/i.test(s)) {
+    if (/uhd/i.test(s)) return "4K";
+    if (/fhd/i.test(s)) return "1080p";
+    return "auto";
+  }
   return s;
 }
 
@@ -622,7 +683,8 @@ function qualityScore(q: string): number {
   const s = String(q || "").toLowerCase();
   if (s === "4k" || s.indexOf("2160") !== -1) return 2160;
   const m = s.match(/(\d{3,4})/);
-  return m ? parseInt(m[1], 10) || 0 : 0;
+  const n = m ? parseInt(m[1], 10) || 0 : 0;
+  return n >= 144 ? n : 0;
 }
 
 function detectContainer(type: any, link: string): string {
@@ -649,16 +711,89 @@ function seekTier(url: string, container: string): number {
 }
 
 function extractQualityHint(text: string): string {
-  const m = String(text || "").match(/\b(2160p|4k|1440p|1080p|720p|480p|360p)\b/i);
+  const m = String(text || "").match(/\b(2160p|4k|1440p|1080p|720p|480p|360p|240p)\b/i);
   return m ? normalizeQuality(m[1]) : "";
 }
 
+function resolveStreamQuality(s: any, target?: EpSourceRef): string {
+  const fromField = normalizeQuality(s && s.quality);
+  if (fromField !== "auto") return fromField;
+  const candidates = [
+    s && s.server,
+    s && s.tag,
+    Array.isArray(s && s.tags) ? s.tags.join(" ") : "",
+    target && target.q,
+    (() => {
+      try {
+        return decodeURIComponent(String((s && s.link) || ""));
+      } catch (e) {
+        return String((s && s.link) || "");
+      }
+    })(),
+  ];
+  for (let i = 0; i < candidates.length; i++) {
+    const h = extractQualityHint(candidates[i]);
+    if (h) return h;
+  }
+  return "auto";
+}
+
+function parseHlsMasterVariants(
+  body: string,
+  masterUrl: string,
+): { hasSeparateAudio: boolean; variants: { quality: string; url: string; bandwidth: number }[] } {
+  const text = String(body || "");
+  if (!/#EXT-X-STREAM-INF/i.test(text)) {
+    return { hasSeparateAudio: false, variants: [] };
+  }
+  const hasSeparateAudio = /#EXT-X-MEDIA:[^\r\n]*TYPE=AUDIO/i.test(text);
+  const lines = text.split(/\r?\n/);
+  const byQuality: Record<string, { quality: string; url: string; bandwidth: number }> = {};
+  for (let i = 0; i < lines.length; i++) {
+    const line = trim(lines[i]);
+    if (line.indexOf("#EXT-X-STREAM-INF:") !== 0) continue;
+    let nextUrl = "";
+    for (let j = i + 1; j < lines.length; j++) {
+      const cand = trim(lines[j]);
+      if (!cand) continue;
+      if (cand.charAt(0) !== "#") {
+        nextUrl = cand;
+        break;
+      }
+    }
+    if (!nextUrl) continue;
+    const resMatch = line.match(/RESOLUTION=(\d+)x(\d+)/i);
+    if (!resMatch) continue;
+    const h = parseInt(resMatch[2], 10) || 0;
+    if (h < 144) continue;
+    const quality =
+      h >= 2000 ? "4K" : h >= 1000 ? "1080p" : h >= 680 ? "720p" : h >= 440 ? "480p" : h >= 320 ? "360p" : h + "p";
+    const bwMatch = line.match(/BANDWIDTH=(\d+)/i);
+    const bandwidth = bwMatch ? parseInt(bwMatch[1], 10) || 0 : 0;
+    let absUrl = nextUrl;
+    if (!/^https?:\/\//i.test(nextUrl)) {
+      try {
+        absUrl = new URL(nextUrl, masterUrl).href;
+      } catch (e) {
+        continue;
+      }
+    }
+    if (!byQuality[quality] || bandwidth > byQuality[quality].bandwidth) {
+      byQuality[quality] = { quality, url: absUrl, bandwidth };
+    }
+  }
+  const variants = Object.keys(byQuality)
+    .map((k) => byQuality[k])
+    .sort((a, b) => qualityScore(b.quality) - qualityScore(a.quality));
+  return { hasSeparateAudio, variants };
+}
+
 function parseSeasonNum(title: string, fallback?: number): number {
-  if (typeof fallback === "number" && fallback > 0) return fallback;
-  const m =
-    String(title || "").match(/season\s*(\d+)/i) ||
-    String(title || "").match(/\bS(\d{1,2})\s*(?:E\d|\b)/i);
-  return m ? parseInt(m[1], 10) || 1 : 1;
+  if (typeof fallback === "number" && fallback >= 0) return fallback;
+  const s = String(title || "");
+  const m = s.match(/season\s*(\d+)/i) || s.match(/\bS(\d{1,2})\s*(?:E\d|\b)/i);
+  if (m) return parseInt(m[1], 10);
+  return 1;
 }
 
 function parseEpisodeNum(title: string, fallback: number): number {
@@ -678,8 +813,8 @@ function cleanMainTitle(raw: string): string {
 
 function cleanEpisodeTitle(raw: string, epNum: number): string {
   let t = trim(raw || "");
-  // Strip trailing file sizes appended by some release pages (e.g. "Episode-01 7.45 GB").
-  t = t.replace(/\s*\b\d+(?:\.\d+)?\s*(?:GB|MB|TB)\b\s*$/i, "");
+  // Strip trailing file sizes (e.g. "Episode-01 7.45 GB", "[220MB/E]", "(195 MB)").
+  t = t.replace(/\s*[\[(]?\s*\d+(?:\.\d+)?\s*(?:GB|MB|TB)(?:\s*\/\s*E(?:p)?)?\s*[\])]?\s*$/i, "");
   // Strip trailing quality/codec hints in brackets/parens if the core name remains.
   const stripped = t.replace(/\s*[\[(]?\b(?:480p|720p|1080p|2160p|4K)\b[\])]?\s*$/i, "");
   if (trim(stripped)) t = trim(stripped);
@@ -710,7 +845,7 @@ function packEpSources(refs: EpSourceRef[]): string {
     const entry: EpSourceRef = { l: r.l, t: r.t || "movie" };
     if (r.q) entry.q = r.q;
     unique.push(entry);
-    if (unique.length >= 6) break;
+    if (unique.length >= 8) break;
   }
   const primary = unique[0] || { l: "", t: "movie" };
   if (unique.length === 1) {
@@ -787,7 +922,6 @@ function mergeEpisodeCandidate(
     order.push(key);
     return;
   }
-  // Prefer descriptive episode names over bare "Episode 1".
   if (
     isGenericEpisodeTitle(existing.title) &&
     cand.title &&
@@ -798,7 +932,7 @@ function mergeEpisodeCandidate(
   if (!existing.thumbnail && cand.thumbnail) existing.thumbnail = cand.thumbnail;
   if (!existing.description && cand.description) existing.description = cand.description;
   const dup = existing.refs.some((r) => r.l === cand.ref.l);
-  if (!dup && existing.refs.length < 6) {
+  if (!dup && existing.refs.length < 8) {
     existing.refs.push(cand.ref);
   }
 }
@@ -893,7 +1027,7 @@ export function createLunaProvider(cfg: LunaProviderModules) {
     const item: any = {
       id: String(p.link),
       title: cleanMainTitle(p.title),
-      cover: p.image ? String(p.image) : null,
+      cover: normalizeImageUrl(p.image),
       url: String(p.link),
       type: itemType,
       year: p.year ? String(p.year) : null,
@@ -902,7 +1036,8 @@ export function createLunaProvider(cfg: LunaProviderModules) {
     const imdb = p.ids && p.ids.imdb ? String(p.ids.imdb) : "";
     if (/^tt\d+$/i.test(imdb)) item.imdbId = imdb;
     if (p.ids && p.ids.tmdb) item.tmdbId = String(p.ids.tmdb);
-    if (p.background) item.backdrop = String(p.background);
+    const bg = normalizeImageUrl(p.background);
+    if (bg) item.backdrop = bg;
     if (p.description) item.description = String(p.description);
     return item;
   }
@@ -991,7 +1126,7 @@ export function createLunaProvider(cfg: LunaProviderModules) {
                   items: mapPosts(posts),
                 }))
                 .catch(() => ({ id: row.id, title: row.title, items: [] })),
-              10000,
+              8000,
               { id: row.id, title: row.title, items: [] },
             ),
           ),
@@ -1077,6 +1212,19 @@ export function createLunaProvider(cfg: LunaProviderModules) {
           const qHint = groupQuality !== "auto" ? groupQuality : "";
 
           if (Array.isArray(item.directLinks) && item.directLinks.length > 0) {
+            const distinctMovieYears: Record<string, number> = {};
+            if (!isSeries && item.directLinks.length > 1) {
+              for (let y = 0; y < item.directLinks.length; y++) {
+                const yt = String((item.directLinks[y] && item.directLinks[y].title) || "");
+                const ym = yt.match(/\b((?:19|20)\d{2})\b/);
+                if (ym) distinctMovieYears[ym[1]] = 1;
+              }
+            }
+            const splitMovieByYear = Object.keys(distinctMovieYears).length > 1;
+            const splitMovieBySeason =
+              !isSeries &&
+              item.directLinks.some((d) => d && /\bseason\s*\d+/i.test(String(d.title || "")));
+
             for (let j = 0; j < item.directLinks.length; j++) {
               const dl = item.directLinks[j];
               if (!dl || !dl.link) continue;
@@ -1087,11 +1235,19 @@ export function createLunaProvider(cfg: LunaProviderModules) {
                 t: dl.type || info.type || "movie",
                 q: dlQuality !== "auto" ? dlQuality : undefined,
               };
+              const thumb = normalizeImageUrl(dl.image) || undefined;
               if (isSeries) {
-                const sNum =
-                  typeof dl.seasonNumber === "number" && dl.seasonNumber > 0
+                const explicitSeason =
+                  typeof dl.seasonNumber === "number" && dl.seasonNumber >= 0
                     ? dl.seasonNumber
-                    : seasonNum;
+                    : null;
+                const sMatch = rawTitle.match(/\bS(\d{1,2})\s*E\d+/i) || rawTitle.match(/season\s*(\d+)/i);
+                const sNum =
+                  explicitSeason !== null
+                    ? explicitSeason
+                    : sMatch
+                      ? parseInt(sMatch[1], 10)
+                      : seasonNum;
                 const epNum =
                   typeof dl.episodeNumber === "number" && dl.episodeNumber > 0
                     ? dl.episodeNumber
@@ -1100,7 +1256,7 @@ export function createLunaProvider(cfg: LunaProviderModules) {
                   season: sNum,
                   number: epNum,
                   title: cleanEpisodeTitle(rawTitle, epNum),
-                  thumbnail: dl.image ? String(dl.image) : undefined,
+                  thumbnail: thumb,
                   description: dl.description ? String(dl.description) : undefined,
                   ref: ref,
                 });
@@ -1108,15 +1264,28 @@ export function createLunaProvider(cfg: LunaProviderModules) {
                 const partMatch = isMultiPartMovieTitle(rawTitle)
                   ? rawTitle.toLowerCase().match(/\b(?:part|vol\.?|volume|cd|disc)\s*(\d+)\b/)
                   : null;
-                const movieKey = partMatch ? "movie-part-" + partMatch[1] : "movie-main";
-                const movieNum = partMatch ? parseInt(partMatch[1], 10) || 1 : 1;
-                const movieTitle = partMatch
-                  ? cleanEpisodeTitle(rawTitle, movieNum)
-                  : cleanMainTitle(info.title || rawTitle);
+                const seasonMatch = splitMovieBySeason ? rawTitle.match(/\bseason\s*(\d+)\b/i) : null;
+                const yearMatch = splitMovieByYear ? rawTitle.match(/\b((?:19|20)\d{2})\b/) : null;
+                let movieKey = "movie-main";
+                let movieNum = 1;
+                let movieTitle = cleanMainTitle(info.title || rawTitle);
+                if (partMatch) {
+                  movieNum = parseInt(partMatch[1], 10) || 1;
+                  movieKey = "movie-part-" + movieNum;
+                  movieTitle = cleanEpisodeTitle(rawTitle, movieNum);
+                } else if (seasonMatch) {
+                  movieNum = parseInt(seasonMatch[1], 10) || j + 1;
+                  movieKey = "movie-season-" + movieNum;
+                  movieTitle = cleanEpisodeTitle(rawTitle, movieNum);
+                } else if (yearMatch) {
+                  movieKey = "movie-year-" + yearMatch[1];
+                  movieNum = j + 1;
+                  movieTitle = cleanEpisodeTitle(rawTitle, movieNum);
+                }
                 mergeEpisodeCandidate(mergedMap, mergedOrder, movieKey, {
                   number: movieNum,
                   title: movieTitle,
-                  thumbnail: dl.image ? String(dl.image) : undefined,
+                  thumbnail: thumb,
                   description: dl.description ? String(dl.description) : undefined,
                   ref: ref,
                 });
@@ -1168,7 +1337,7 @@ export function createLunaProvider(cfg: LunaProviderModules) {
               )
               .then((eps: any[]) => ({ entry: entry, eps: Array.isArray(eps) ? eps : [] }))
               .catch(() => ({ entry: entry, eps: [] })),
-            12000,
+            9000,
             { entry: entry, eps: [] },
           ),
         );
@@ -1181,10 +1350,17 @@ export function createLunaProvider(cfg: LunaProviderModules) {
               const e = eps[k];
               if (!e || !e.link) continue;
               const rawTitle = trim(e.title || entry.groupTitle + " Episode " + (k + 1));
-              const sNum =
-                typeof e.seasonNumber === "number" && e.seasonNumber > 0
+              const explicitSeason =
+                typeof e.seasonNumber === "number" && e.seasonNumber >= 0
                   ? e.seasonNumber
-                  : entry.seasonNum;
+                  : null;
+              const sMatch = rawTitle.match(/\bS(\d{1,2})\s*E\d+/i) || rawTitle.match(/season\s*(\d+)/i);
+              const sNum =
+                explicitSeason !== null
+                  ? explicitSeason
+                  : sMatch
+                    ? parseInt(sMatch[1], 10)
+                    : entry.seasonNum;
               const epNum =
                 typeof e.episodeNumber === "number" && e.episodeNumber > 0
                   ? e.episodeNumber
@@ -1194,7 +1370,7 @@ export function createLunaProvider(cfg: LunaProviderModules) {
                 season: sNum,
                 number: epNum,
                 title: cleanEpisodeTitle(rawTitle, epNum),
-                thumbnail: e.image ? String(e.image) : undefined,
+                thumbnail: normalizeImageUrl(e.image) || undefined,
                 description: e.description ? String(e.description) : undefined,
                 ref: {
                   l: String(e.link),
@@ -1208,8 +1384,8 @@ export function createLunaProvider(cfg: LunaProviderModules) {
           const mergedList = mergedOrder.map((k) => mergedMap[k]);
           if (isSeries) {
             mergedList.sort((a, b) => {
-              const sa = a.season || 1;
-              const sb = b.season || 1;
+              const sa = typeof a.season === "number" ? a.season : 1;
+              const sb = typeof b.season === "number" ? b.season : 1;
               if (sa !== sb) return sa - sb;
               return a.number - b.number;
             });
@@ -1217,15 +1393,16 @@ export function createLunaProvider(cfg: LunaProviderModules) {
             mergedList.sort((a, b) => a.number - b.number);
           }
 
-          const episodes = mergedList.map((m) => {
+          // Re-index non-series split entries cleanly (1..N) when multiple distinct items remain.
+          const episodes = mergedList.map((m, idx) => {
             const packed = packEpSources(m.refs);
             const epObj: any = {
               id: packed,
-              number: m.number,
+              number: isSeries ? m.number : idx + 1,
               title: m.title,
               url: packed,
             };
-            if (isSeries) epObj.season = m.season || 1;
+            if (isSeries) epObj.season = typeof m.season === "number" ? m.season : 1;
             if (m.thumbnail) epObj.thumbnail = m.thumbnail;
             if (m.description) epObj.description = m.description;
             return epObj;
@@ -1235,8 +1412,9 @@ export function createLunaProvider(cfg: LunaProviderModules) {
           const yearMatch =
             titleStr.match(/\b(19|20)\d{2}\b/) ||
             String(info.synopsis || "").match(/\b(19|20)\d{2}\b/);
-          const cover = info.poster || info.image || null;
-          const backdrop = info.image || info.poster || null;
+          const cover = normalizeImageUrl(info.poster) || normalizeImageUrl(info.image);
+          const backdrop = normalizeImageUrl(info.image) || normalizeImageUrl(info.poster);
+          const logo = normalizeImageUrl(info.logo);
           const detail: any = {
             id: url,
             title: titleStr,
@@ -1259,7 +1437,7 @@ export function createLunaProvider(cfg: LunaProviderModules) {
             detail.backdrop = backdrop;
             detail.banner = backdrop;
           }
-          if (info.logo) detail.logo = info.logo;
+          if (logo) detail.logo = logo;
           if (info.imdbId && /^tt\d+$/i.test(info.imdbId)) detail.imdbId = info.imdbId;
           if (info.tmdbId) detail.tmdbId = String(info.tmdbId);
           return detail;
@@ -1294,7 +1472,7 @@ export function createLunaProvider(cfg: LunaProviderModules) {
                 )
                 .then((streams) => ({ target: target, streams: Array.isArray(streams) ? streams : [] }))
                 .catch(() => ({ target: target, streams: [] })),
-              14000,
+              12000,
               { target: target, streams: [] },
             ),
           ),
@@ -1302,7 +1480,7 @@ export function createLunaProvider(cfg: LunaProviderModules) {
       )
       .then((results) => {
         const seen: Record<string, number> = {};
-        const out: any[] = [];
+        const baseOut: any[] = [];
         for (let r = 0; r < results.length; r++) {
           const target = results[r].target;
           const streams = results[r].streams;
@@ -1313,8 +1491,7 @@ export function createLunaProvider(cfg: LunaProviderModules) {
             if (!/^https?:\/\//i.test(link)) continue;
             if (seen[link]) continue;
             seen[link] = 1;
-            const rawQ = s.quality || target.q || "";
-            const quality = normalizeQuality(rawQ);
+            const quality = resolveStreamQuality(s, target);
             const serverName = trim(s.server || "Server");
             let label = cfg.meta.display_name + " [" + serverName + "]";
             if (quality && quality !== "auto" && label.toLowerCase().indexOf(quality.toLowerCase()) === -1) {
@@ -1345,18 +1522,78 @@ export function createLunaProvider(cfg: LunaProviderModules) {
               label: label,
             };
             if (s.drm && typeof s.drm === "object") mapped.drm = s.drm;
-            out.push({ item: mapped, tier: seekTier(link, container), q: qualityScore(quality), idx: out.length });
+            baseOut.push(mapped);
           }
         }
-        if (!out.length) {
+        if (!baseOut.length) {
           throw new Error(cfg.meta.display_name + ": no playable streams resolved");
         }
-        out.sort((a, b) => {
-          if (a.tier !== b.tier) return a.tier - b.tier;
-          if (a.q !== b.q) return b.q - a.q;
-          return a.idx - b.idx;
+
+        // Expand up to 3 adaptive HLS master playlists so users get explicit quality choices when safe.
+        // Separate #EXT-X-MEDIA:TYPE=AUDIO playlists stay intact to avoid silent video.
+        const hlsCandidates = baseOut
+          .filter((item) => item.container === "hls" && item.quality === "auto" && !item.drm)
+          .slice(0, 3);
+
+        return Promise.all(
+          hlsCandidates.map((item) =>
+            withTimeout(
+              webFetch(item.url, { headers: item.headers, timeoutMs: 3500 })
+                .then((res: any) => (res && res.ok ? res.text() : ""))
+                .then((body: string) => ({ item, parsed: parseHlsMasterVariants(body, item.url) }))
+                .catch(() => ({ item, parsed: { hasSeparateAudio: false, variants: [] } })),
+              4000,
+              { item, parsed: { hasSeparateAudio: false, variants: [] } },
+            ),
+          ),
+        ).then((expansions) => {
+          const finalItems: any[] = baseOut.slice();
+          for (let e = 0; e < expansions.length; e++) {
+            const { item, parsed } = expansions[e];
+            if (!parsed.variants || parsed.variants.length === 0) continue;
+            const qList = parsed.variants.map((v) => v.quality).join("/");
+            if (parsed.hasSeparateAudio) {
+              // Keep multi-audio master URL intact; advertise available resolutions in the label.
+              if (item.label.indexOf(qList) === -1) {
+                item.label = item.label + " [" + qList + "]";
+              }
+            } else {
+              // Muxed variants are safe to expose individually for streaming & download quality selection.
+              if (item.label.indexOf("Auto") === -1) {
+                item.label = item.label + " Auto (Adaptive)";
+              }
+              for (let v = 0; v < parsed.variants.length; v++) {
+                const variant = parsed.variants[v];
+                if (seen[variant.url]) continue;
+                seen[variant.url] = 1;
+                const baseLabel = item.label.replace(/\s+Auto \(Adaptive\)$/, "");
+                finalItems.push({
+                  url: variant.url,
+                  quality: variant.quality,
+                  container: "hls",
+                  headers: item.headers,
+                  kind: item.kind,
+                  audioLang: item.audioLang,
+                  subtitles: item.subtitles,
+                  label: baseLabel + " " + variant.quality + " (HLS)",
+                });
+              }
+            }
+          }
+
+          const ranked = finalItems.map((mapped, idx) => ({
+            item: mapped,
+            tier: seekTier(mapped.url, mapped.container),
+            q: qualityScore(mapped.quality),
+            idx,
+          }));
+          ranked.sort((a, b) => {
+            if (a.tier !== b.tier) return a.tier - b.tier;
+            if (a.q !== b.q) return b.q - a.q;
+            return a.idx - b.idx;
+          });
+          return ranked.map((x) => x.item);
         });
-        return out.map((x) => x.item);
       });
   }
 

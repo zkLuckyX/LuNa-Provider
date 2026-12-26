@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.kickassanime",
   "name": "KickAssAnime",
-  "version": "1.7",
+  "version": "1.7.2",
   "description": "KickAssAnime — Anime addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

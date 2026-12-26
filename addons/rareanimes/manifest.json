@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.rareanimes",
   "name": "Rareanimes",
-  "version": "1.2",
+  "version": "1.2.2",
   "description": "Rareanimes — Hindi & Indian movies/series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

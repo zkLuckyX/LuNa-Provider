@@ -2,7 +2,7 @@
   "id": "com.luna.provider.anime",
   "name": "LuNa Provider (Anime)",
   "description": "Anime addons for LuNa App by zkLuckyX.",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "manifestVersion": 1,
   "url": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/repo-anime.json",
   "website": "https://github.com/zkLuckyX/LuNa-Provider",
@@ -13,7 +13,7 @@
       "slug": "anikoto",
       "id": "com.luna.provider.anikoto",
       "name": "Anikoto",
-      "version": "2.4",
+      "version": "2.4.2",
       "description": "Anikoto — Anime addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
@@ -49,7 +49,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1704,
+      "bytes": 1706,
       "format": "js",
       "scriptFormat": "zangetsu"
     },
@@ -57,7 +57,7 @@
       "slug": "kickAssAnime",
       "id": "com.luna.provider.kickassanime",
       "name": "KickAssAnime",
-      "version": "1.7",
+      "version": "1.7.2",
       "description": "KickAssAnime — Anime addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
@@ -93,7 +93,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1748,
+      "bytes": 1750,
       "format": "js",
       "scriptFormat": "zangetsu"
     },
@@ -101,7 +101,7 @@
       "slug": "animesub",
       "id": "com.luna.provider.animesub",
       "name": "AnimeSub+",
-      "version": "2.0",
+      "version": "2.0.2",
       "description": "AnimeSub+ — Anime addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
@@ -137,7 +137,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1604,
+      "bytes": 1606,
       "format": "js",
       "scriptFormat": "zangetsu"
     },
@@ -145,7 +145,7 @@
       "slug": "animesalt",
       "id": "com.luna.provider.animesalt",
       "name": "AnimeSalt",
-      "version": "1.4",
+      "version": "1.4.2",
       "description": "AnimeSalt — Anime addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
@@ -181,7 +181,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1724,
+      "bytes": 1726,
       "format": "js",
       "scriptFormat": "zangetsu"
     },
@@ -189,7 +189,7 @@
       "slug": "animeworld",
       "id": "com.luna.provider.animeworld",
       "name": "AnimeWorld",
-      "version": "1.1",
+      "version": "1.1.2",
       "description": "AnimeWorld — Anime addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
@@ -225,7 +225,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1741,
+      "bytes": 1743,
       "format": "js",
       "scriptFormat": "zangetsu"
     },
@@ -233,7 +233,7 @@
       "slug": "kartoons",
       "id": "com.luna.provider.kartoons",
       "name": "Kartoons",
-      "version": "1.12",
+      "version": "1.12.2",
       "description": "Kartoons — Anime addon for LuNa App by zkLuckyX. (may need WebView)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
@@ -269,7 +269,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1713,
+      "bytes": 1715,
       "format": "js",
       "scriptFormat": "zangetsu"
     },
@@ -277,7 +277,7 @@
       "slug": "aniDream",
       "id": "com.luna.provider.anidream",
       "name": "AniDream",
-      "version": "1.7",
+      "version": "1.7.2",
       "description": "AniDream — Anime addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
@@ -313,7 +313,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1713,
+      "bytes": 1715,
       "format": "js",
       "scriptFormat": "zangetsu"
     },
@@ -321,7 +321,7 @@
       "slug": "kartoons2",
       "id": "com.luna.provider.kartoons2",
       "name": "Kartoons2",
-      "version": "1.02",
+      "version": "1.02.2",
       "description": "Kartoons2 — Anime addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
@@ -357,7 +357,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1683,
+      "bytes": 1685,
       "format": "js",
       "scriptFormat": "zangetsu"
     },
@@ -365,7 +365,7 @@
       "slug": "piratexplay",
       "id": "com.luna.provider.piratexplay",
       "name": "PirateXPlay",
-      "version": "1.0",
+      "version": "1.0.2",
       "description": "PirateXPlay — Anime addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
@@ -401,7 +401,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1704,
+      "bytes": 1706,
       "format": "js",
       "scriptFormat": "zangetsu"
     }

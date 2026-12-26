@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.anikoto",
   "name": "Anikoto",
-  "version": "2.4",
+  "version": "2.4.2",
   "description": "Anikoto — Anime addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

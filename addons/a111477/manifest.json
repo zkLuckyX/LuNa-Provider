@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.a111477",
   "name": "A.111477",
-  "version": "1.8",
+  "version": "1.8.2",
   "description": "A.111477 — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

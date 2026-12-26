@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.vega",
   "name": "VMovies",
-  "version": "2.54",
+  "version": "2.54.2",
   "description": "VMovies — Movies & series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

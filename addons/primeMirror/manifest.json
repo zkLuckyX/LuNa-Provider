@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.primemirror",
   "name": "PrimeMirror",
-  "version": "2.16",
+  "version": "2.16.2",
   "description": "PrimeMirror — Movies & series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

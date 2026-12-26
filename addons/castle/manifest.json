@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.castle",
   "name": "Castle TV",
-  "version": "1.3",
+  "version": "1.3.2",
   "description": "Castle TV — Movies & series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

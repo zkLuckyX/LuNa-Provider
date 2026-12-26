@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.piratexplay",
   "name": "PirateXPlay",
-  "version": "1.0",
+  "version": "1.0.2",
   "description": "PirateXPlay — Anime addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

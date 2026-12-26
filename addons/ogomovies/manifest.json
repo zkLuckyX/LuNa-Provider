@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.ogomovies",
   "name": "Ogomovies",
-  "version": "1.1",
+  "version": "1.1.2",
   "description": "Ogomovies — Hindi & Indian movies/series addon for LuNa App by zkLuckyX. (disabled by default)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

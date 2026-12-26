@@ -1,7 +1,7 @@
 {
   "id": "com.luna.provider.anidream",
   "name": "AniDream",
-  "version": "1.7",
+  "version": "1.7.2",
   "description": "AniDream — Anime addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
