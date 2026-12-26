@@ -2,7 +2,7 @@
   "id": "com.luna.provider.piratexplay",
   "name": "PirateXPlay",
   "version": "1.0",
-  "description": "PirateXPlay — Anime provider adapted for LuNa from LuNa-Provider.",
+  "description": "PirateXPlay — Anime addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/piratexplay",
@@ -31,7 +31,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/piratexplay.png",
-      "description": "PirateXPlay — Anime provider adapted for LuNa from LuNa-Provider.",
+      "description": "PirateXPlay — Anime addon for LuNa App by zkLuckyX.",
       "enabled": true,
       "isNsfw": false
     }

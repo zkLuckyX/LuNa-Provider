@@ -2,7 +2,7 @@
   "id": "com.luna.provider.dooflix",
   "name": "Dooflix",
   "version": "1.5",
-  "description": "Dooflix — Hindi/Indian movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+  "description": "Dooflix — Hindi & Indian movies/series addon for LuNa App by zkLuckyX. (disabled by default)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/dooflix",
@@ -34,7 +34,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "",
-      "description": "Dooflix — Hindi/Indian movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+      "description": "Dooflix — Hindi & Indian movies/series addon for LuNa App by zkLuckyX. (disabled by default)",
       "enabled": false,
       "isNsfw": false
     }

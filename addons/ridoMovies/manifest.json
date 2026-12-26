@@ -2,7 +2,7 @@
   "id": "com.luna.provider.ridomovies",
   "name": "RidoMovies",
   "version": "1.4",
-  "description": "RidoMovies — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+  "description": "RidoMovies — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/ridoMovies",
@@ -34,7 +34,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "",
-      "description": "RidoMovies — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+      "description": "RidoMovies — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
       "enabled": false,
       "isNsfw": false
     }

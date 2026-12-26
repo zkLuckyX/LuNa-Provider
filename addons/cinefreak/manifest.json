@@ -2,7 +2,7 @@
   "id": "com.luna.provider.cinefreak",
   "name": "CineFreak",
   "version": "1.100",
-  "description": "CineFreak — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled, may need WebView, uses defaults)",
+  "description": "CineFreak — Movies & series addon for LuNa App by zkLuckyX. (disabled by default, may need WebView)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/cinefreak",
@@ -34,7 +34,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/cinefreak.png",
-      "description": "CineFreak — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled, may need WebView, uses defaults)",
+      "description": "CineFreak — Movies & series addon for LuNa App by zkLuckyX. (disabled by default, may need WebView)",
       "enabled": false,
       "isNsfw": false
     }

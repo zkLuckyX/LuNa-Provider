@@ -2,7 +2,7 @@
   "id": "com.luna.provider.anikoto",
   "name": "Anikoto",
   "version": "2.4",
-  "description": "Anikoto — Anime provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+  "description": "Anikoto — Anime addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/anikoto",
@@ -32,7 +32,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/anikoto.png",
-      "description": "Anikoto — Anime provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "Anikoto — Anime addon for LuNa App by zkLuckyX.",
       "enabled": true,
       "isNsfw": false
     }

@@ -2,7 +2,7 @@
   "id": "com.luna.provider.kickassanime",
   "name": "KickAssAnime",
   "version": "1.7",
-  "description": "KickAssAnime — Anime provider adapted for LuNa from LuNa-Provider.",
+  "description": "KickAssAnime — Anime addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/kickAssAnime",
@@ -32,7 +32,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/kickAssAnime.png",
-      "description": "KickAssAnime — Anime provider adapted for LuNa from LuNa-Provider.",
+      "description": "KickAssAnime — Anime addon for LuNa App by zkLuckyX.",
       "enabled": true,
       "isNsfw": false
     }

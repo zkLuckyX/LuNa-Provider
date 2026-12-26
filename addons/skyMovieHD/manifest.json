@@ -2,7 +2,7 @@
   "id": "com.luna.provider.skymoviehd",
   "name": "SkyMovieHD",
   "version": "1.18",
-  "description": "SkyMovieHD — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled, uses defaults)",
+  "description": "SkyMovieHD — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/skyMovieHD",
@@ -33,7 +33,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "",
-      "description": "SkyMovieHD — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled, uses defaults)",
+      "description": "SkyMovieHD — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
       "enabled": false,
       "isNsfw": false
     }

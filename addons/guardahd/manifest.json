@@ -2,7 +2,7 @@
   "id": "com.luna.provider.guardahd",
   "name": "GuardaHD",
   "version": "2.0",
-  "description": "GuardaHD — Italian movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+  "description": "GuardaHD — Italian movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/guardahd",
@@ -33,7 +33,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "",
-      "description": "GuardaHD — Italian movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+      "description": "GuardaHD — Italian movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
       "enabled": false,
       "isNsfw": false
     }

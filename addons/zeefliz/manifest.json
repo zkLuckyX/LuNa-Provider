@@ -2,7 +2,7 @@
   "id": "com.luna.provider.zeefliz",
   "name": "Zeefliz",
   "version": "1.42",
-  "description": "Zeefliz — Movies & series provider adapted for LuNa from LuNa-Provider. (may need WebView, uses defaults)",
+  "description": "Zeefliz — Movies & series addon for LuNa App by zkLuckyX. (may need WebView)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/zeefliz",
@@ -34,7 +34,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/zeefliz.jpg",
-      "description": "Zeefliz — Movies & series provider adapted for LuNa from LuNa-Provider. (may need WebView, uses defaults)",
+      "description": "Zeefliz — Movies & series addon for LuNa App by zkLuckyX. (may need WebView)",
       "enabled": true,
       "isNsfw": false
     }

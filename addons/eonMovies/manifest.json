@@ -2,7 +2,7 @@
   "id": "com.luna.provider.eonmovies",
   "name": "EonMovies",
   "version": "1.19",
-  "description": "EonMovies — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+  "description": "EonMovies — Movies & series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/eonMovies",
@@ -34,7 +34,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/eonMovies.png",
-      "description": "EonMovies — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "EonMovies — Movies & series addon for LuNa App by zkLuckyX.",
       "enabled": true,
       "isNsfw": false
     }

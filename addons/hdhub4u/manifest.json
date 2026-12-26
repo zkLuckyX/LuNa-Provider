@@ -2,7 +2,7 @@
   "id": "com.luna.provider.hdhub4u",
   "name": "HdHub4u",
   "version": "2.31",
-  "description": "HdHub4u — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+  "description": "HdHub4u — Movies & series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/hdhub4u",
@@ -34,7 +34,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/hdhub4u.png",
-      "description": "HdHub4u — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "HdHub4u — Movies & series addon for LuNa App by zkLuckyX.",
       "enabled": true,
       "isNsfw": false
     }

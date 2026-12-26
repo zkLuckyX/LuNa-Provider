@@ -2,7 +2,7 @@
   "id": "com.luna.provider.katmoviefix",
   "name": "KatMovieFix",
   "version": "1.18",
-  "description": "KatMovieFix — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled, uses defaults)",
+  "description": "KatMovieFix — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/katMovieFix",
@@ -34,7 +34,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "",
-      "description": "KatMovieFix — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled, uses defaults)",
+      "description": "KatMovieFix — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
       "enabled": false,
       "isNsfw": false
     }

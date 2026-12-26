@@ -2,7 +2,7 @@
   "id": "com.luna.provider.primewire",
   "name": "Primewire",
   "version": "1.4",
-  "description": "Primewire — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled, may need WebView)",
+  "description": "Primewire — Movies & series addon for LuNa App by zkLuckyX. (disabled by default, may need WebView)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/primewire",
@@ -34,7 +34,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "",
-      "description": "Primewire — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled, may need WebView)",
+      "description": "Primewire — Movies & series addon for LuNa App by zkLuckyX. (disabled by default, may need WebView)",
       "enabled": false,
       "isNsfw": false
     }

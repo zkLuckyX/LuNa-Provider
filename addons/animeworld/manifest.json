@@ -2,7 +2,7 @@
   "id": "com.luna.provider.animeworld",
   "name": "AnimeWorld",
   "version": "1.1",
-  "description": "AnimeWorld — Anime provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+  "description": "AnimeWorld — Anime addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/animeworld",
@@ -32,7 +32,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/animeworld.png",
-      "description": "AnimeWorld — Anime provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "AnimeWorld — Anime addon for LuNa App by zkLuckyX.",
       "enabled": true,
       "isNsfw": false
     }

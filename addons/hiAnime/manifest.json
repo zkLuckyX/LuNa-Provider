@@ -2,7 +2,7 @@
   "id": "com.luna.provider.hianime",
   "name": "HiAnime",
   "version": "1.3",
-  "description": "HiAnime — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+  "description": "HiAnime — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/hiAnime",
@@ -33,7 +33,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "",
-      "description": "HiAnime — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+      "description": "HiAnime — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
       "enabled": false,
       "isNsfw": false
     }

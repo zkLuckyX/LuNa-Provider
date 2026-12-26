@@ -8,7 +8,7 @@
       "id": "com.luna.provider.vega",
       "name": "VMovies",
       "version": "2.54",
-      "description": "VMovies — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "VMovies — Movies & series addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/vega.png",
@@ -44,7 +44,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1800,
+      "bytes": 1740,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -57,7 +57,7 @@
       "id": "com.luna.provider.autoembed",
       "name": "MultiStream",
       "version": "3.13",
-      "description": "MultiStream — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "MultiStream — Movies & series addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/autoEmbed.png",
@@ -93,7 +93,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1805,
+      "bytes": 1745,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -106,7 +106,7 @@
       "id": "com.luna.provider.cncverse",
       "name": "CNCVerse",
       "version": "1.10",
-      "description": "CNCVerse — Movies & series provider adapted for LuNa from LuNa-Provider. (may need WebView, uses defaults)",
+      "description": "CNCVerse — Movies & series addon for LuNa App by zkLuckyX. (may need WebView)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/cncverse.png",
@@ -142,7 +142,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1823,
+      "bytes": 1765,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -155,7 +155,7 @@
       "id": "com.luna.provider.drive",
       "name": "MoviesDrive",
       "version": "2.32",
-      "description": "MoviesDrive — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "MoviesDrive — Movies & series addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/drive.png",
@@ -191,7 +191,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1830,
+      "bytes": 1770,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -204,7 +204,7 @@
       "id": "com.luna.provider.4khdhub",
       "name": "4khdHub",
       "version": "2.22",
-      "description": "4khdHub — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "4khdHub — Movies & series addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/4khdhub.png",
@@ -240,7 +240,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1816,
+      "bytes": 1756,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -253,7 +253,7 @@
       "id": "com.luna.provider.1cinevood",
       "name": "Cinewood",
       "version": "1.39",
-      "description": "Cinewood — Movies & series provider adapted for LuNa from LuNa-Provider. (may need WebView, uses defaults)",
+      "description": "Cinewood — Movies & series addon for LuNa App by zkLuckyX. (may need WebView)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/1cinevood.png",
@@ -289,7 +289,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1875,
+      "bytes": 1817,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -302,7 +302,7 @@
       "id": "com.luna.provider.katmovies",
       "name": "KatMoviesHd",
       "version": "1.41",
-      "description": "KatMoviesHd — Movies & series provider adapted for LuNa from LuNa-Provider. (may need WebView, uses defaults)",
+      "description": "KatMoviesHd — Movies & series addon for LuNa App by zkLuckyX. (may need WebView)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/katmovies.png",
@@ -338,7 +338,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1887,
+      "bytes": 1829,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -351,7 +351,7 @@
       "id": "com.luna.provider.mod",
       "name": "MoviesMod",
       "version": "2.16",
-      "description": "MoviesMod — Movies & series provider adapted for LuNa from LuNa-Provider. (may need WebView)",
+      "description": "MoviesMod — Movies & series addon for LuNa App by zkLuckyX. (may need WebView)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/mod.png",
@@ -387,7 +387,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1808,
+      "bytes": 1780,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -400,7 +400,7 @@
       "id": "com.luna.provider.uhd",
       "name": "UHDMovies",
       "version": "2.4",
-      "description": "UHDMovies — Movies & series provider adapted for LuNa from LuNa-Provider. (may need WebView)",
+      "description": "UHDMovies — Movies & series addon for LuNa App by zkLuckyX. (may need WebView)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/uhd.webp",
@@ -436,7 +436,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1811,
+      "bytes": 1783,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -449,7 +449,7 @@
       "id": "com.luna.provider.movieboxweb",
       "name": "MovieBox Web",
       "version": "2.17",
-      "description": "MovieBox Web — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "MovieBox Web — Movies & series addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/movieBoxWeb.png",
@@ -485,7 +485,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1869,
+      "bytes": 1809,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -498,7 +498,7 @@
       "id": "com.luna.provider.gokuhd",
       "name": "GokuHD",
       "version": "1.8",
-      "description": "GokuHD — Movies & series provider adapted for LuNa from LuNa-Provider.",
+      "description": "GokuHD — Movies & series addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/gokuHD.png",
@@ -534,7 +534,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1771,
+      "bytes": 1743,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -547,7 +547,7 @@
       "id": "com.luna.provider.dramacool",
       "name": "DramaCool",
       "version": "1.5",
-      "description": "DramaCool — Movies & series provider adapted for LuNa from LuNa-Provider.",
+      "description": "DramaCool — Movies & series addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/dramacool.png",
@@ -583,7 +583,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1801,
+      "bytes": 1773,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -596,7 +596,7 @@
       "id": "com.luna.provider.eonmovies",
       "name": "EonMovies",
       "version": "1.19",
-      "description": "EonMovies — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "EonMovies — Movies & series addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/eonMovies.png",
@@ -632,7 +632,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1845,
+      "bytes": 1785,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -645,7 +645,7 @@
       "id": "com.luna.provider.movies4u",
       "name": "Movies4U",
       "version": "1.34",
-      "description": "Movies4U — Movies & series provider adapted for LuNa from LuNa-Provider. (may need WebView, uses defaults)",
+      "description": "Movies4U — Movies & series addon for LuNa App by zkLuckyX. (may need WebView)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/movies4u.png",
@@ -681,7 +681,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1863,
+      "bytes": 1805,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -694,7 +694,7 @@
       "id": "com.luna.provider.zeefliz",
       "name": "Zeefliz",
       "version": "1.42",
-      "description": "Zeefliz — Movies & series provider adapted for LuNa from LuNa-Provider. (may need WebView, uses defaults)",
+      "description": "Zeefliz — Movies & series addon for LuNa App by zkLuckyX. (may need WebView)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/zeefliz.jpg",
@@ -730,7 +730,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1853,
+      "bytes": 1795,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -743,7 +743,7 @@
       "id": "com.luna.provider.netflixmirror",
       "name": "NetflixMirror",
       "version": "2.17",
-      "description": "NetflixMirror — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "NetflixMirror — Movies & series addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/netflixMirror.webp",
@@ -779,7 +779,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1839,
+      "bytes": 1779,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -792,7 +792,7 @@
       "id": "com.luna.provider.primemirror",
       "name": "PrimeMirror",
       "version": "2.16",
-      "description": "PrimeMirror — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "PrimeMirror — Movies & series addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/primeMirror.webp",
@@ -828,7 +828,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1819,
+      "bytes": 1759,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -841,7 +841,7 @@
       "id": "com.luna.provider.disneymirror",
       "name": "DisneyMirror",
       "version": "2.8",
-      "description": "DisneyMirror — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "DisneyMirror — Movies & series addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/disneyMirror.webp",
@@ -877,7 +877,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1828,
+      "bytes": 1768,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -890,7 +890,7 @@
       "id": "com.luna.provider.hdhub4u",
       "name": "HdHub4u",
       "version": "2.31",
-      "description": "HdHub4u — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "HdHub4u — Movies & series addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/hdhub4u.png",
@@ -926,7 +926,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1821,
+      "bytes": 1761,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -939,7 +939,7 @@
       "id": "com.luna.provider.moviezwap",
       "name": "MoviezWap",
       "version": "1.4",
-      "description": "MoviezWap — Hindi/Indian movies & series provider adapted for LuNa from LuNa-Provider.",
+      "description": "MoviezWap — Hindi & Indian movies/series addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/moviezwap.png",
@@ -976,7 +976,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1849,
+      "bytes": 1821,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -989,7 +989,7 @@
       "id": "com.luna.provider.showbox",
       "name": "ShowBox",
       "version": "1.9",
-      "description": "ShowBox — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "ShowBox — Movies & series addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/showbox.png",
@@ -1025,7 +1025,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1821,
+      "bytes": 1761,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -1038,7 +1038,7 @@
       "id": "com.luna.provider.kisskh",
       "name": "KissKh",
       "version": "1.6",
-      "description": "KissKh — Movies & series provider adapted for LuNa from LuNa-Provider.",
+      "description": "KissKh — Movies & series addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/kissKh.png",
@@ -1074,7 +1074,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1771,
+      "bytes": 1743,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -1087,7 +1087,7 @@
       "id": "com.luna.provider.luxmovies",
       "name": "RogMovies",
       "version": "2.38",
-      "description": "RogMovies — Hindi/Indian movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "RogMovies — Hindi & Indian movies/series addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/luxMovies.png",
@@ -1124,7 +1124,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1879,
+      "bytes": 1819,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -1137,7 +1137,7 @@
       "id": "com.luna.provider.topmovies",
       "name": "TopMovies",
       "version": "1.20",
-      "description": "TopMovies — Hindi/Indian movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "TopMovies — Hindi & Indian movies/series addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/topmovies.png",
@@ -1174,7 +1174,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1881,
+      "bytes": 1821,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -1187,7 +1187,7 @@
       "id": "com.luna.provider.torrentio",
       "name": "Torrentio",
       "version": "1.22",
-      "description": "Torrentio — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "Torrentio — Movies & series addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/torrentio.png",
@@ -1223,7 +1223,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1797,
+      "bytes": 1737,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -1236,7 +1236,7 @@
       "id": "com.luna.provider.anikoto",
       "name": "Anikoto",
       "version": "2.4",
-      "description": "Anikoto — Anime provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "Anikoto — Anime addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/anikoto.png",
@@ -1271,7 +1271,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1764,
+      "bytes": 1704,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -1284,7 +1284,7 @@
       "id": "com.luna.provider.kickassanime",
       "name": "KickAssAnime",
       "version": "1.7",
-      "description": "KickAssAnime — Anime provider adapted for LuNa from LuNa-Provider.",
+      "description": "KickAssAnime — Anime addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/kickAssAnime.png",
@@ -1319,7 +1319,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1776,
+      "bytes": 1748,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -1332,7 +1332,7 @@
       "id": "com.luna.provider.animesub",
       "name": "AnimeSub+",
       "version": "2.0",
-      "description": "AnimeSub+ — Anime provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "AnimeSub+ — Anime addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://animesub.duckdns.org/assets/logo.png",
@@ -1367,7 +1367,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1664,
+      "bytes": 1604,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -1380,7 +1380,7 @@
       "id": "com.luna.provider.castle",
       "name": "Castle TV",
       "version": "1.3",
-      "description": "Castle TV — Movies & series provider adapted for LuNa from LuNa-Provider.",
+      "description": "Castle TV — Movies & series addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/castle.png",
@@ -1416,7 +1416,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1787,
+      "bytes": 1759,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -1429,7 +1429,7 @@
       "id": "com.luna.provider.animesalt",
       "name": "AnimeSalt",
       "version": "1.4",
-      "description": "AnimeSalt — Anime provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "AnimeSalt — Anime addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/animesalt.png",
@@ -1464,7 +1464,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1784,
+      "bytes": 1724,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -1477,7 +1477,7 @@
       "id": "com.luna.provider.animeworld",
       "name": "AnimeWorld",
       "version": "1.1",
-      "description": "AnimeWorld — Anime provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "AnimeWorld — Anime addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/animeworld.png",
@@ -1512,7 +1512,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1801,
+      "bytes": 1741,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -1525,7 +1525,7 @@
       "id": "com.luna.provider.movielinkdb",
       "name": "MovieLinkBD",
       "version": "1.04",
-      "description": "MovieLinkBD — Hindi/Indian movies & series provider adapted for LuNa from LuNa-Provider.",
+      "description": "MovieLinkBD — Hindi & Indian movies/series addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/movielinkdb.png",
@@ -1562,7 +1562,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1867,
+      "bytes": 1839,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -1575,7 +1575,7 @@
       "id": "com.luna.provider.mxplayer",
       "name": "MX Player",
       "version": "1.4",
-      "description": "MX Player — Hindi/Indian movies & series provider adapted for LuNa from LuNa-Provider.",
+      "description": "MX Player — Hindi & Indian movies/series addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/mxplayer.png",
@@ -1612,7 +1612,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1841,
+      "bytes": 1813,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -1625,7 +1625,7 @@
       "id": "com.luna.provider.youtube",
       "name": "YouTube",
       "version": "1.4",
-      "description": "YouTube — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "YouTube — Movies & series addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/youtube.png",
@@ -1661,7 +1661,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1776,
+      "bytes": 1716,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -1674,7 +1674,7 @@
       "id": "com.luna.provider.kartoons",
       "name": "Kartoons",
       "version": "1.12",
-      "description": "Kartoons — Anime provider adapted for LuNa from LuNa-Provider. (may need WebView, uses defaults)",
+      "description": "Kartoons — Anime addon for LuNa App by zkLuckyX. (may need WebView)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/kartoons.png",
@@ -1709,7 +1709,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1771,
+      "bytes": 1713,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -1722,7 +1722,7 @@
       "id": "com.luna.provider.1flex",
       "name": "1Flex",
       "version": "1.1.3",
-      "description": "1Flex — Movies & series provider adapted for LuNa from LuNa-Provider.",
+      "description": "1Flex — Movies & series addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/1flex.png",
@@ -1758,7 +1758,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1726,
+      "bytes": 1698,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -1771,7 +1771,7 @@
       "id": "com.luna.provider.internetarchive",
       "name": "Internet Archive",
       "version": "1.2",
-      "description": "Internet Archive — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "Internet Archive — Movies & series addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/internetArchive.png",
@@ -1807,7 +1807,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1860,
+      "bytes": 1800,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -1820,7 +1820,7 @@
       "id": "com.luna.provider.rareanimes",
       "name": "Rareanimes",
       "version": "1.2",
-      "description": "Rareanimes — Hindi/Indian movies & series provider adapted for LuNa from LuNa-Provider.",
+      "description": "Rareanimes — Hindi & Indian movies/series addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/rareanimes.png",
@@ -1857,7 +1857,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1860,
+      "bytes": 1828,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -1870,7 +1870,7 @@
       "id": "com.luna.provider.anidream",
       "name": "AniDream",
       "version": "1.7",
-      "description": "AniDream — Anime provider adapted for LuNa from LuNa-Provider.",
+      "description": "AniDream — Anime addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/aniDream.png",
@@ -1905,7 +1905,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1741,
+      "bytes": 1713,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -1918,7 +1918,7 @@
       "id": "com.luna.provider.extraflix",
       "name": "ExtraFlix",
       "version": "1.1",
-      "description": "ExtraFlix — Movies & series provider adapted for LuNa from LuNa-Provider.",
+      "description": "ExtraFlix — Movies & series addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/extraflix.png",
@@ -1954,7 +1954,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1810,
+      "bytes": 1782,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -1967,7 +1967,7 @@
       "id": "com.luna.provider.kartoons2",
       "name": "Kartoons2",
       "version": "1.02",
-      "description": "Kartoons2 — Anime provider adapted for LuNa from LuNa-Provider.",
+      "description": "Kartoons2 — Anime addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/kartoons.png",
@@ -2002,7 +2002,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1711,
+      "bytes": 1683,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -2015,7 +2015,7 @@
       "id": "com.luna.provider.livetv",
       "name": "Live TV",
       "version": "1.1",
-      "description": "Live TV — Movies & series provider adapted for LuNa from LuNa-Provider. (ClearKey DRM)",
+      "description": "Live TV — Movies & series addon for LuNa App by zkLuckyX. (ClearKey DRM)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/liveTv.png",
@@ -2051,7 +2051,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1769,
+      "bytes": 1741,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -2064,7 +2064,7 @@
       "id": "com.luna.provider.piratexplay",
       "name": "PirateXPlay",
       "version": "1.0",
-      "description": "PirateXPlay — Anime provider adapted for LuNa from LuNa-Provider.",
+      "description": "PirateXPlay — Anime addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/piratexplay.png",
@@ -2099,7 +2099,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1732,
+      "bytes": 1704,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": true,
@@ -2112,7 +2112,7 @@
       "id": "com.luna.provider.multi",
       "name": "MultiMovies",
       "version": "1.5",
-      "description": "MultiMovies — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+      "description": "MultiMovies — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/multi.png",
@@ -2148,7 +2148,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1838,
+      "bytes": 1814,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": false,
@@ -2161,7 +2161,7 @@
       "id": "com.luna.provider.world4u",
       "name": "World4uFree",
       "version": "1.8",
-      "description": "World4uFree — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+      "description": "World4uFree — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/world4u.png",
@@ -2197,7 +2197,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1843,
+      "bytes": 1819,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": false,
@@ -2210,7 +2210,7 @@
       "id": "com.luna.provider.protonmovies",
       "name": "ProtonMovies",
       "version": "1.7",
-      "description": "ProtonMovies — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+      "description": "ProtonMovies — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "",
@@ -2246,7 +2246,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1713,
+      "bytes": 1689,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": false,
@@ -2259,7 +2259,7 @@
       "id": "com.luna.provider.cinemaluxe",
       "name": "CinemaLuxe",
       "version": "1.21",
-      "description": "CinemaLuxe — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled, uses defaults)",
+      "description": "CinemaLuxe — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "",
@@ -2295,7 +2295,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1722,
+      "bytes": 1668,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": false,
@@ -2308,7 +2308,7 @@
       "id": "com.luna.provider.filmyfly",
       "name": "FilmyFly",
       "version": "1.10",
-      "description": "FilmyFly — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+      "description": "FilmyFly — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "",
@@ -2344,7 +2344,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1676,
+      "bytes": 1652,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": false,
@@ -2357,7 +2357,7 @@
       "id": "com.luna.provider.moviebox",
       "name": "MovieBox App",
       "version": "2.6",
-      "description": "MovieBox App — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+      "description": "MovieBox App — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "",
@@ -2393,7 +2393,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1649,
+      "bytes": 1625,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": false,
@@ -2406,7 +2406,7 @@
       "id": "com.luna.provider.mkvdrama",
       "name": "MKVDrama",
       "version": "1.74",
-      "description": "MKVDrama — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled, may need WebView, uses defaults)",
+      "description": "MKVDrama — Movies & series addon for LuNa App by zkLuckyX. (disabled by default, may need WebView)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "",
@@ -2442,7 +2442,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1740,
+      "bytes": 1686,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": false,
@@ -2455,7 +2455,7 @@
       "id": "com.luna.provider.kmmovies",
       "name": "KmMovies",
       "version": "2.36",
-      "description": "KmMovies — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled, may need WebView, uses defaults)",
+      "description": "KmMovies — Movies & series addon for LuNa App by zkLuckyX. (disabled by default, may need WebView)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/kmMovies.png",
@@ -2491,7 +2491,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1904,
+      "bytes": 1850,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": false,
@@ -2504,7 +2504,7 @@
       "id": "com.luna.provider.katmoviefix",
       "name": "KatMovieFix",
       "version": "1.18",
-      "description": "KatMovieFix — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled, uses defaults)",
+      "description": "KatMovieFix — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "",
@@ -2540,7 +2540,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1733,
+      "bytes": 1679,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": false,
@@ -2553,7 +2553,7 @@
       "id": "com.luna.provider.ringz",
       "name": "Ringz",
       "version": "1.2",
-      "description": "Ringz — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+      "description": "Ringz — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "",
@@ -2589,7 +2589,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1609,
+      "bytes": 1585,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": false,
@@ -2602,7 +2602,7 @@
       "id": "com.luna.provider.ogomovies",
       "name": "Ogomovies",
       "version": "1.1",
-      "description": "Ogomovies — Hindi/Indian movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+      "description": "Ogomovies — Hindi & Indian movies/series addon for LuNa App by zkLuckyX. (disabled by default)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "",
@@ -2639,7 +2639,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1681,
+      "bytes": 1657,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": false,
@@ -2652,7 +2652,7 @@
       "id": "com.luna.provider.a111477",
       "name": "A.111477",
       "version": "1.8",
-      "description": "A.111477 — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+      "description": "A.111477 — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "",
@@ -2688,7 +2688,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1629,
+      "bytes": 1605,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": false,
@@ -2701,7 +2701,7 @@
       "id": "com.luna.provider.vadapav",
       "name": "VadaPav",
       "version": "1.1",
-      "description": "VadaPav — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+      "description": "VadaPav — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "",
@@ -2737,7 +2737,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1625,
+      "bytes": 1601,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": false,
@@ -2750,7 +2750,7 @@
       "id": "com.luna.provider.ridomovies",
       "name": "RidoMovies",
       "version": "1.4",
-      "description": "RidoMovies — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+      "description": "RidoMovies — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "",
@@ -2786,7 +2786,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1690,
+      "bytes": 1666,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": false,
@@ -2799,7 +2799,7 @@
       "id": "com.luna.provider.flixhq",
       "name": "FlixHQ",
       "version": "1.1",
-      "description": "FlixHQ — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+      "description": "FlixHQ — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "",
@@ -2835,7 +2835,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1617,
+      "bytes": 1593,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": false,
@@ -2848,7 +2848,7 @@
       "id": "com.luna.provider.primewire",
       "name": "Primewire",
       "version": "1.4",
-      "description": "Primewire — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled, may need WebView)",
+      "description": "Primewire — Movies & series addon for LuNa App by zkLuckyX. (disabled by default, may need WebView)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "",
@@ -2884,7 +2884,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1717,
+      "bytes": 1693,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": false,
@@ -2897,7 +2897,7 @@
       "id": "com.luna.provider.hianime",
       "name": "HiAnime",
       "version": "1.3",
-      "description": "HiAnime — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+      "description": "HiAnime — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "",
@@ -2933,7 +2933,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1625,
+      "bytes": 1601,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": false,
@@ -2946,7 +2946,7 @@
       "id": "com.luna.provider.animetsu",
       "name": "Animetsu",
       "version": "1.11",
-      "description": "Animetsu — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled, may need WebView)",
+      "description": "Animetsu — Movies & series addon for LuNa App by zkLuckyX. (disabled by default, may need WebView)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "",
@@ -2982,7 +2982,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1670,
+      "bytes": 1646,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": false,
@@ -2995,7 +2995,7 @@
       "id": "com.luna.provider.tokyoinsider",
       "name": "TokyoInsider",
       "version": "1.1",
-      "description": "TokyoInsider — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+      "description": "TokyoInsider — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "",
@@ -3031,7 +3031,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1709,
+      "bytes": 1685,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": false,
@@ -3044,7 +3044,7 @@
       "id": "com.luna.provider.dooflix",
       "name": "Dooflix",
       "version": "1.5",
-      "description": "Dooflix — Hindi/Indian movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+      "description": "Dooflix — Hindi & Indian movies/series addon for LuNa App by zkLuckyX. (disabled by default)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "",
@@ -3081,7 +3081,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1665,
+      "bytes": 1641,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": false,
@@ -3094,7 +3094,7 @@
       "id": "com.luna.provider.guardahd",
       "name": "GuardaHD",
       "version": "2.0",
-      "description": "GuardaHD — Italian movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+      "description": "GuardaHD — Italian movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "",
@@ -3130,7 +3130,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1649,
+      "bytes": 1625,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": false,
@@ -3143,7 +3143,7 @@
       "id": "com.luna.provider.skymoviehd",
       "name": "SkyMovieHD",
       "version": "1.18",
-      "description": "SkyMovieHD — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled, uses defaults)",
+      "description": "SkyMovieHD — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "",
@@ -3179,7 +3179,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1680,
+      "bytes": 1626,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": false,
@@ -3192,7 +3192,7 @@
       "id": "com.luna.provider.joya9tv",
       "name": "Joya9tv",
       "version": "1.20",
-      "description": "Joya9tv — Hindi/Indian movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled, uses defaults)",
+      "description": "Joya9tv — Hindi & Indian movies/series addon for LuNa App by zkLuckyX. (disabled by default)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/Joya9tv.png",
@@ -3229,7 +3229,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1896,
+      "bytes": 1842,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": false,
@@ -3242,7 +3242,7 @@
       "id": "com.luna.provider.uniquestream",
       "name": "AnimeStream",
       "version": "1.2",
-      "description": "AnimeStream — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+      "description": "AnimeStream — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "",
@@ -3278,7 +3278,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1661,
+      "bytes": 1637,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": false,
@@ -3291,7 +3291,7 @@
       "id": "com.luna.provider.cinefreak",
       "name": "CineFreak",
       "version": "1.100",
-      "description": "CineFreak — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled, may need WebView, uses defaults)",
+      "description": "CineFreak — Movies & series addon for LuNa App by zkLuckyX. (disabled by default, may need WebView)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/cinefreak.png",
@@ -3327,7 +3327,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1914,
+      "bytes": 1860,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": false,
@@ -3340,7 +3340,7 @@
       "id": "com.luna.provider.everything",
       "name": "Everything",
       "version": "1.7",
-      "description": "Everything — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled, may need WebView)",
+      "description": "Everything — Movies & series addon for LuNa App by zkLuckyX. (disabled by default, may need WebView)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/everything.png",
@@ -3376,7 +3376,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1851,
+      "bytes": 1827,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": false,
@@ -3389,7 +3389,7 @@
       "id": "com.luna.provider.durbinlive",
       "name": "DurbinLive",
       "version": "1.4",
-      "description": "DurbinLive — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled, ClearKey DRM)",
+      "description": "DurbinLive — Movies & series addon for LuNa App by zkLuckyX. (disabled by default, ClearKey DRM)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/durbinLive-square.jpg",
@@ -3425,7 +3425,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1901,
+      "bytes": 1877,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": false,
@@ -3438,7 +3438,7 @@
       "id": "com.luna.provider.livetgtv",
       "name": "LiveTG TV",
       "version": "1.6",
-      "description": "LiveTG TV — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled, ClearKey DRM)",
+      "description": "LiveTG TV — Movies & series addon for LuNa App by zkLuckyX. (disabled by default, ClearKey DRM)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/liveTgTv.jpg",
@@ -3474,7 +3474,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1876,
+      "bytes": 1852,
       "format": "js",
       "scriptFormat": "zangetsu",
       "enabled": false,

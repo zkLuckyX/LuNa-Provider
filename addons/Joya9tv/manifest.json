@@ -2,7 +2,7 @@
   "id": "com.luna.provider.joya9tv",
   "name": "Joya9tv",
   "version": "1.20",
-  "description": "Joya9tv — Hindi/Indian movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled, uses defaults)",
+  "description": "Joya9tv — Hindi & Indian movies/series addon for LuNa App by zkLuckyX. (disabled by default)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/Joya9tv",
@@ -35,7 +35,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/Joya9tv.png",
-      "description": "Joya9tv — Hindi/Indian movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled, uses defaults)",
+      "description": "Joya9tv — Hindi & Indian movies/series addon for LuNa App by zkLuckyX. (disabled by default)",
       "enabled": false,
       "isNsfw": false
     }

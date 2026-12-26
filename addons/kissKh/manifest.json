@@ -2,7 +2,7 @@
   "id": "com.luna.provider.kisskh",
   "name": "KissKh",
   "version": "1.6",
-  "description": "KissKh — Movies & series provider adapted for LuNa from LuNa-Provider.",
+  "description": "KissKh — Movies & series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/kissKh",
@@ -34,7 +34,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/kissKh.png",
-      "description": "KissKh — Movies & series provider adapted for LuNa from LuNa-Provider.",
+      "description": "KissKh — Movies & series addon for LuNa App by zkLuckyX.",
       "enabled": true,
       "isNsfw": false
     }

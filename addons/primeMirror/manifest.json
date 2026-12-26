@@ -2,7 +2,7 @@
   "id": "com.luna.provider.primemirror",
   "name": "PrimeMirror",
   "version": "2.16",
-  "description": "PrimeMirror — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+  "description": "PrimeMirror — Movies & series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/primeMirror",
@@ -33,7 +33,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/primeMirror.webp",
-      "description": "PrimeMirror — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "PrimeMirror — Movies & series addon for LuNa App by zkLuckyX.",
       "enabled": true,
       "isNsfw": false
     }

@@ -2,7 +2,7 @@
   "id": "com.luna.provider.multi",
   "name": "MultiMovies",
   "version": "1.5",
-  "description": "MultiMovies — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+  "description": "MultiMovies — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/multi",
@@ -34,7 +34,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/multi.png",
-      "description": "MultiMovies — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+      "description": "MultiMovies — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
       "enabled": false,
       "isNsfw": false
     }

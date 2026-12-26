@@ -2,7 +2,7 @@
   "id": "com.luna.provider.netflixmirror",
   "name": "NetflixMirror",
   "version": "2.17",
-  "description": "NetflixMirror — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+  "description": "NetflixMirror — Movies & series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/netflixMirror",
@@ -33,7 +33,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/netflixMirror.webp",
-      "description": "NetflixMirror — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "NetflixMirror — Movies & series addon for LuNa App by zkLuckyX.",
       "enabled": true,
       "isNsfw": false
     }

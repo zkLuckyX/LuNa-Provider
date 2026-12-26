@@ -2,7 +2,7 @@
   "id": "com.luna.provider.gokuhd",
   "name": "GokuHD",
   "version": "1.8",
-  "description": "GokuHD — Movies & series provider adapted for LuNa from LuNa-Provider.",
+  "description": "GokuHD — Movies & series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/gokuHD",
@@ -34,7 +34,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/gokuHD.png",
-      "description": "GokuHD — Movies & series provider adapted for LuNa from LuNa-Provider.",
+      "description": "GokuHD — Movies & series addon for LuNa App by zkLuckyX.",
       "enabled": true,
       "isNsfw": false
     }

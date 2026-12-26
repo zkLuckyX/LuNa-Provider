@@ -2,7 +2,7 @@
   "id": "com.luna.provider.luxmovies",
   "name": "RogMovies",
   "version": "2.38",
-  "description": "RogMovies — Hindi/Indian movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+  "description": "RogMovies — Hindi & Indian movies/series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/luxMovies",
@@ -35,7 +35,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/luxMovies.png",
-      "description": "RogMovies — Hindi/Indian movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "RogMovies — Hindi & Indian movies/series addon for LuNa App by zkLuckyX.",
       "enabled": true,
       "isNsfw": false
     }

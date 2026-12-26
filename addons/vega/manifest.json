@@ -2,7 +2,7 @@
   "id": "com.luna.provider.vega",
   "name": "VMovies",
   "version": "2.54",
-  "description": "VMovies — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+  "description": "VMovies — Movies & series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/vega",
@@ -34,7 +34,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/vega.png",
-      "description": "VMovies — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "VMovies — Movies & series addon for LuNa App by zkLuckyX.",
       "enabled": true,
       "isNsfw": false
     }

@@ -9,7 +9,7 @@ import type {
   Stream,
 } from "../providers/types";
 
-export interface VegaManifestEntry {
+export interface ProviderRegistryEntry {
   display_name: string;
   value: string;
   version: string;
@@ -20,7 +20,7 @@ export interface VegaManifestEntry {
 }
 
 export interface LunaProviderModules {
-  meta: VegaManifestEntry;
+  meta: ProviderRegistryEntry;
   logoUrl: string;
   defaultBaseUrl: string;
   urlsFallback: Record<string, { name?: string; url: string }>;
@@ -77,6 +77,34 @@ function getGlobal(): any {
   return {};
 }
 
+function withTimeout<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> {
+  return new Promise<T>((resolve) => {
+    let settled = false;
+    const timer = setTimeout(() => {
+      if (!settled) {
+        settled = true;
+        resolve(fallback);
+      }
+    }, ms);
+    Promise.resolve(promise).then(
+      (val) => {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timer);
+          resolve(val);
+        }
+      },
+      () => {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timer);
+          resolve(fallback);
+        }
+      },
+    );
+  });
+}
+
 function normalizeHeadersMap(headers: any): Record<string, string> {
   const out: Record<string, string> = {};
   if (!headers) return out;
@@ -109,7 +137,6 @@ function mergeHeaders(base: any, extra: any): Record<string, string> {
   for (let j = 0; j < eKeys.length; j++) {
     const ek = eKeys[j];
     const lower = ek.toLowerCase();
-    // Avoid duplicate differently-cased headers.
     const existing = Object.keys(out);
     for (let x = 0; x < existing.length; x++) {
       if (existing[x].toLowerCase() === lower && existing[x] !== ek) {
@@ -129,7 +156,6 @@ function hostOf(url: string): string {
 function parseSetCookies(rawHeaders: Record<string, string>): string[] {
   const val = rawHeaders["set-cookie"];
   if (!val) return [];
-  // Split cookie header lines while ignoring Expires=Wed, ... commas.
   return String(val)
     .split(/,(?=\s*[^;=,\s]+=[^;,]*)/)
     .map((part) => trim(part.split(";")[0]))
@@ -295,7 +321,7 @@ function createWebFetch(
     const fetchOpts: any = {
       method: method,
       headers: reqHeaders,
-      timeoutMs: opts.timeoutMs || opts.timeout || 15000,
+      timeoutMs: opts.timeoutMs || opts.timeout || 12000,
     };
     if (opts.body !== undefined && opts.body !== null && method !== "GET" && method !== "HEAD") {
       if (typeof opts.body === "string") {
@@ -303,17 +329,10 @@ function createWebFetch(
       } else if (typeof FormData !== "undefined" && opts.body instanceof FormData) {
         const enc = encodeFormData(opts.body);
         fetchOpts.body = enc.body;
-        if (
-          !Object.keys(fetchOpts.headers).some(
-            (k) => k.toLowerCase() === "content-type",
-          )
-        ) {
+        if (!Object.keys(fetchOpts.headers).some((k) => k.toLowerCase() === "content-type")) {
           fetchOpts.headers["Content-Type"] = enc.contentType;
         }
-      } else if (
-        typeof URLSearchParams !== "undefined" &&
-        opts.body instanceof URLSearchParams
-      ) {
+      } else if (typeof URLSearchParams !== "undefined" && opts.body instanceof URLSearchParams) {
         fetchOpts.body = opts.body.toString();
       } else {
         fetchOpts.body = String(opts.body);
@@ -322,11 +341,7 @@ function createWebFetch(
     if (opts.redirect) fetchOpts.redirect = opts.redirect;
 
     const fallbackUrlsJson = () => {
-      if (
-        /raw\.githubusercontent\.com\/zkLuckyX\/LuNa-Provider\/(?:refs\/heads\/)?main\/urls\.json/i.test(
-          url,
-        )
-      ) {
+      if (/raw\.githubusercontent\.com\/zkLuckyX\/LuNa-Provider\/(?:refs\/heads\/)?main\/urls\.json/i.test(url)) {
         return makeResponse(
           url,
           200,
@@ -348,7 +363,6 @@ function createWebFetch(
       .then(() => rawFetch(url, fetchOpts))
       .then((res: any) => {
         if (!res) throw new Error("Empty response from fetch bridge");
-        // Handle standard Web Response objects (e.g. Node 18+/browser test hosts).
         if (typeof res.text === "function") {
           const hm = normalizeHeadersMap(res.headers);
           return res.text().then((txt: string) =>
@@ -361,7 +375,6 @@ function createWebFetch(
             ),
           );
         }
-        // Handle LuNa NuvioJsRunner bridge shape: { status, headers, body, url? }.
         const status = typeof res.status === "number" ? res.status : 200;
         const headersMap = normalizeHeadersMap(res.headers);
         const bodyText =
@@ -405,10 +418,7 @@ function createAxiosShim(
     url = buildUrlWithParams(url, config.params);
 
     const method = String(config.method || "get").toUpperCase();
-    const reqHeaders = mergeHeaders(
-      (defaults && defaults.headers) || {},
-      config.headers,
-    );
+    const reqHeaders = mergeHeaders((defaults && defaults.headers) || {}, config.headers);
     let body: any = undefined;
     if (config.data !== undefined && config.data !== null && method !== "GET" && method !== "HEAD") {
       if (typeof config.data === "string") {
@@ -419,19 +429,14 @@ function createAxiosShim(
         if (!Object.keys(reqHeaders).some((k) => k.toLowerCase() === "content-type")) {
           reqHeaders["Content-Type"] = enc.contentType;
         }
-      } else if (
-        typeof URLSearchParams !== "undefined" &&
-        config.data instanceof URLSearchParams
-      ) {
+      } else if (typeof URLSearchParams !== "undefined" && config.data instanceof URLSearchParams) {
         body = config.data.toString();
         if (!Object.keys(reqHeaders).some((k) => k.toLowerCase() === "content-type")) {
           reqHeaders["Content-Type"] = "application/x-www-form-urlencoded";
         }
       } else if (config.data instanceof Uint8Array) {
         let bin = "";
-        for (let i = 0; i < config.data.length; i++) {
-          bin += String.fromCharCode(config.data[i]);
-        }
+        for (let i = 0; i < config.data.length; i++) bin += String.fromCharCode(config.data[i]);
         body = bin;
       } else if (typeof config.data === "object") {
         body = JSON.stringify(config.data);
@@ -452,7 +457,7 @@ function createAxiosShim(
       method: method,
       headers: reqHeaders,
       body: body,
-      timeoutMs: config.timeout || 15000,
+      timeoutMs: config.timeout || 12000,
       redirect: config.maxRedirects === 0 ? "manual" : "follow",
     }).then((res: any) =>
       res.text().then((rawText: string) => {
@@ -488,9 +493,7 @@ function createAxiosShim(
           },
         };
         if (!validateStatus(res.status)) {
-          const err: any = new Error(
-            "Request failed with status code " + res.status,
-          );
+          const err: any = new Error("Request failed with status code " + res.status);
           err.isAxiosError = true;
           err.config = config;
           err.response = axiosRes;
@@ -521,7 +524,6 @@ function createAxiosShim(
   return axiosFn;
 }
 
-// Pure-JS SHA-1 helper for primewire (providerContext.Aes.sha1).
 function sha1Hex(input: string): string {
   const msg = unescape(encodeURIComponent(String(input == null ? "" : input)));
   const words: number[] = [];
@@ -586,9 +588,7 @@ function createKvStore(): ProviderKvStore {
   return {
     get: <T = unknown>(key: string) =>
       Promise.resolve(
-        Object.prototype.hasOwnProperty.call(store, key)
-          ? (store[key] as T)
-          : undefined,
+        Object.prototype.hasOwnProperty.call(store, key) ? (store[key] as T) : undefined,
       ),
     set: (key: string, value: unknown) => {
       store[key] = value;
@@ -611,11 +611,18 @@ function createKvStore(): ProviderKvStore {
 function normalizeQuality(q: any): string {
   const s = trim(q);
   if (!s) return "auto";
-  if (/^\d{3,4}$/.test(s)) return s + "p";
   if (/2160|4k/i.test(s)) return "4K";
+  if (/^\d{3,4}$/.test(s)) return s + "p";
   const m = s.match(/(\d{3,4})p/i);
   if (m) return m[1] + "p";
   return s;
+}
+
+function qualityScore(q: string): number {
+  const s = String(q || "").toLowerCase();
+  if (s === "4k" || s.indexOf("2160") !== -1) return 2160;
+  const m = s.match(/(\d{3,4})/);
+  return m ? parseInt(m[1], 10) || 0 : 0;
 }
 
 function detectContainer(type: any, link: string): string {
@@ -633,55 +640,173 @@ function detectContainer(type: any, link: string): string {
   return "mp4";
 }
 
+function seekTier(url: string, container: string): number {
+  const u = String(url || "").toLowerCase();
+  if (/googleusercontent|pages\.dev/.test(u)) return 3;
+  if (container === "hls") return 0;
+  if (/r2\.dev|r2\.cloudflarestorage\.com|pixeldrain/.test(u)) return 1;
+  return 1;
+}
+
+function extractQualityHint(text: string): string {
+  const m = String(text || "").match(/\b(2160p|4k|1440p|1080p|720p|480p|360p)\b/i);
+  return m ? normalizeQuality(m[1]) : "";
+}
+
 function parseSeasonNum(title: string, fallback?: number): number {
   if (typeof fallback === "number" && fallback > 0) return fallback;
   const m =
     String(title || "").match(/season\s*(\d+)/i) ||
-    String(title || "").match(/\bS(\d{1,2})\b/i);
+    String(title || "").match(/\bS(\d{1,2})\s*(?:E\d|\b)/i);
   return m ? parseInt(m[1], 10) || 1 : 1;
 }
 
 function parseEpisodeNum(title: string, fallback: number): number {
+  const s = String(title || "");
   const m =
-    String(title || "").match(/(?:episode|ep\.?)\s*(\d+)/i) ||
-    String(title || "").match(/S\d{1,2}\s*E(\d{1,3})/i) ||
-    String(title || "").match(/\bE(\d{1,3})\b/i);
+    s.match(/\bS\d{1,2}\s*E(\d{1,4})\b/i) ||
+    s.match(/\b(?:episode|ep\.?)\s*[-:#]?\s*(\d{1,4})\b/i) ||
+    s.match(/\bE(\d{1,4})\b/i);
   return m ? parseInt(m[1], 10) || fallback : fallback;
 }
 
-function packEp(link: string, type: string): string {
+function cleanMainTitle(raw: string): string {
+  let t = trim(raw || "Untitled");
+  t = t.replace(/^Download\s+/i, "");
+  return trim(t) || "Untitled";
+}
+
+function cleanEpisodeTitle(raw: string, epNum: number): string {
+  let t = trim(raw || "");
+  // Strip trailing file sizes appended by some release pages (e.g. "Episode-01 7.45 GB").
+  t = t.replace(/\s*\b\d+(?:\.\d+)?\s*(?:GB|MB|TB)\b\s*$/i, "");
+  // Strip trailing quality/codec hints in brackets/parens if the core name remains.
+  const stripped = t.replace(/\s*[\[(]?\b(?:480p|720p|1080p|2160p|4K)\b[\])]?\s*$/i, "");
+  if (trim(stripped)) t = trim(stripped);
+  return t || "Episode " + epNum;
+}
+
+function isGenericEpisodeTitle(t: string): boolean {
+  return /^(?:episode|ep\.?)\s*[-:#]?\s*\d+$/i.test(trim(t));
+}
+
+function isMultiPartMovieTitle(t: string): boolean {
+  return /\b(?:part|vol\.?|volume|cd|disc)\s*[1-9]\b/i.test(String(t || ""));
+}
+
+interface EpSourceRef {
+  l: string;
+  t: string;
+  q?: string;
+}
+
+function packEpSources(refs: EpSourceRef[]): string {
+  const unique: EpSourceRef[] = [];
+  const seen: Record<string, number> = {};
+  for (let i = 0; i < refs.length; i++) {
+    const r = refs[i];
+    if (!r || !r.l || seen[r.l]) continue;
+    seen[r.l] = 1;
+    const entry: EpSourceRef = { l: r.l, t: r.t || "movie" };
+    if (r.q) entry.q = r.q;
+    unique.push(entry);
+    if (unique.length >= 6) break;
+  }
+  const primary = unique[0] || { l: "", t: "movie" };
+  if (unique.length === 1) {
+    return "vluna://" + encodeURIComponent(JSON.stringify({ l: primary.l, t: primary.t }));
+  }
   return (
     "vluna://" +
-    encodeURIComponent(JSON.stringify({ l: link, t: type || "movie" }))
+    encodeURIComponent(
+      JSON.stringify({ l: primary.l, t: primary.t, alts: unique }),
+    )
   );
 }
 
-function unpackEp(raw: string): { l: string; t: string } {
+function unpackEpSources(raw: string): EpSourceRef[] {
   const s = String(raw || "");
   if (s.indexOf("vluna://") === 0) {
     try {
       const obj = JSON.parse(decodeURIComponent(s.slice(8)));
-      if (obj && obj.l) return { l: String(obj.l), t: String(obj.t || "movie") };
+      if (obj && Array.isArray(obj.alts) && obj.alts.length > 0) {
+        return obj.alts
+          .filter((a: any) => a && a.l)
+          .map((a: any) => ({
+            l: String(a.l),
+            t: String(a.t || obj.t || "movie"),
+            q: a.q ? String(a.q) : undefined,
+          }));
+      }
+      if (obj && obj.l) return [{ l: String(obj.l), t: String(obj.t || "movie") }];
     } catch (e) {}
   }
-  return { l: s, t: "movie" };
+  return [{ l: s, t: "movie" }];
 }
 
-function mapLang(vegaType?: string): string {
-  if (vegaType === "india") return "hi";
-  if (vegaType === "italy") return "it";
+function mapLang(sourceType?: string): string {
+  if (sourceType === "india") return "hi";
+  if (sourceType === "italy") return "it";
   return "en";
+}
+
+interface RawMergedEp {
+  key: string;
+  season?: number;
+  number: number;
+  title: string;
+  thumbnail?: string;
+  description?: string;
+  refs: EpSourceRef[];
+}
+
+function mergeEpisodeCandidate(
+  map: Record<string, RawMergedEp>,
+  order: string[],
+  key: string,
+  cand: {
+    season?: number;
+    number: number;
+    title: string;
+    thumbnail?: string;
+    description?: string;
+    ref: EpSourceRef;
+  },
+) {
+  const existing = map[key];
+  if (!existing) {
+    map[key] = {
+      key: key,
+      season: cand.season,
+      number: cand.number,
+      title: cand.title,
+      thumbnail: cand.thumbnail,
+      description: cand.description,
+      refs: [cand.ref],
+    };
+    order.push(key);
+    return;
+  }
+  // Prefer descriptive episode names over bare "Episode 1".
+  if (
+    isGenericEpisodeTitle(existing.title) &&
+    cand.title &&
+    !isGenericEpisodeTitle(cand.title)
+  ) {
+    existing.title = cand.title;
+  }
+  if (!existing.thumbnail && cand.thumbnail) existing.thumbnail = cand.thumbnail;
+  if (!existing.description && cand.description) existing.description = cand.description;
+  const dup = existing.refs.some((r) => r.l === cand.ref.l);
+  if (!dup && existing.refs.length < 6) {
+    existing.refs.push(cand.ref);
+  }
 }
 
 export function createLunaProvider(cfg: LunaProviderModules) {
   const g = getGlobal();
   const cookieJar = createCookieJar();
-  const webFetch = createWebFetch(
-    g.__lunaRawFetch,
-    cookieJar,
-    cfg.urlsFallback || {},
-  );
-  // Shadow fetch on the adapter context so bundled Vega providers call webFetch.
+  const webFetch = createWebFetch(g.__lunaRawFetch, cookieJar, cfg.urlsFallback || {});
   const axios = createAxiosShim(webFetch);
   const kvStore = createKvStore();
   let settingsInitialized = false;
@@ -767,7 +892,7 @@ export function createLunaProvider(cfg: LunaProviderModules) {
             : "movie";
     const item: any = {
       id: String(p.link),
-      title: trim(p.title),
+      title: cleanMainTitle(p.title),
       cover: p.image ? String(p.image) : null,
       url: String(p.link),
       type: itemType,
@@ -784,10 +909,13 @@ export function createLunaProvider(cfg: LunaProviderModules) {
 
   function mapPosts(list: any): any[] {
     if (!Array.isArray(list)) return [];
+    const seen: Record<string, number> = {};
     const out: any[] = [];
     for (let i = 0; i < list.length; i++) {
       const m = mapPost(list[i]);
-      if (m) out.push(m);
+      if (!m || seen[m.url]) continue;
+      seen[m.url] = 1;
+      out.push(m);
     }
     return out;
   }
@@ -843,25 +971,29 @@ export function createLunaProvider(cfg: LunaProviderModules) {
     return ensureSettingsDefaults()
       .then(() => resolveCatalogList())
       .then((cats) => {
-        const rows = buildCatalogRows(cats).slice(0, 6);
+        const rows = buildCatalogRows(cats).slice(0, 4);
         return Promise.all(
           rows.map((row) =>
-            Promise.resolve()
-              .then(() =>
-                getPostsFn({
-                  filter: row.filter,
-                  page: 1,
-                  providerValue: cfg.meta.value,
-                  signal: makeSignal(),
-                  providerContext: providerContext,
-                }),
-              )
-              .then((posts) => ({
-                id: row.id,
-                title: row.title,
-                items: mapPosts(posts),
-              }))
-              .catch(() => ({ id: row.id, title: row.title, items: [] })),
+            withTimeout(
+              Promise.resolve()
+                .then(() =>
+                  getPostsFn({
+                    filter: row.filter,
+                    page: 1,
+                    providerValue: cfg.meta.value,
+                    signal: makeSignal(),
+                    providerContext: providerContext,
+                  }),
+                )
+                .then((posts) => ({
+                  id: row.id,
+                  title: row.title,
+                  items: mapPosts(posts),
+                }))
+                .catch(() => ({ id: row.id, title: row.title, items: [] })),
+              10000,
+              { id: row.id, title: row.title, items: [] },
+            ),
           ),
         );
       })
@@ -876,8 +1008,7 @@ export function createLunaProvider(cfg: LunaProviderModules) {
       .then(() => Promise.all([resolveCatalogList(), resolveGenresList()]))
       .then(([cats, genres]) => {
         const all = buildCatalogRows(cats.concat(genres));
-        const match =
-          all.find((r) => r.id === rowId || r.filter === rowId) || all[0];
+        const match = all.find((r) => r.id === rowId || r.filter === rowId) || all[0];
         if (!match) return [];
         return Promise.resolve(
           getPostsFn({
@@ -914,9 +1045,7 @@ export function createLunaProvider(cfg: LunaProviderModules) {
   function getDetail(url: string) {
     const getMetaFn = cfg.metaMod && cfg.metaMod.getMeta;
     if (typeof getMetaFn !== "function") {
-      return Promise.reject(
-        new Error(cfg.meta.display_name + ": metadata is not available"),
-      );
+      return Promise.reject(new Error(cfg.meta.display_name + ": metadata is not available"));
     }
     return ensureSettingsDefaults()
       .then(() =>
@@ -933,95 +1062,176 @@ export function createLunaProvider(cfg: LunaProviderModules) {
         const isSeries = String(info.type || "").toLowerCase() === "series";
         const isAnime = Boolean(info.isAnime || isAnimeProvider);
         const linkList = Array.isArray(info.linkList) ? info.linkList : [];
-        const dynamicJobs: Promise<any[]>[] = [];
-        const staticEps: any[] = [];
-        let epSeq = 0;
+        const mergedMap: Record<string, RawMergedEp> = {};
+        const mergedOrder: string[] = [];
+
+        // Collect dynamic season links grouped by seasonNumber so we pick round-robin across ALL seasons.
+        const dynamicBySeason: Record<number, { seasonNum: number; epLink: string; groupTitle: string; qualityHint: string }[]> = {};
+        const seasonOrder: number[] = [];
 
         for (let i = 0; i < linkList.length; i++) {
           const item = linkList[i];
           if (!item) continue;
           const seasonNum = parseSeasonNum(item.title, item.seasonNumber);
+          const groupQuality = normalizeQuality(item.quality || extractQualityHint(item.title));
+          const qHint = groupQuality !== "auto" ? groupQuality : "";
+
           if (Array.isArray(item.directLinks) && item.directLinks.length > 0) {
             for (let j = 0; j < item.directLinks.length; j++) {
               const dl = item.directLinks[j];
               if (!dl || !dl.link) continue;
-              epSeq++;
-              const epNum =
-                typeof dl.episodeNumber === "number" && dl.episodeNumber > 0
-                  ? dl.episodeNumber
-                  : parseEpisodeNum(dl.title, j + 1);
-              const sNum =
-                typeof dl.seasonNumber === "number" && dl.seasonNumber > 0
-                  ? dl.seasonNumber
-                  : seasonNum;
-              const epUrl = packEp(dl.link, dl.type || info.type || "movie");
-              const epObj: any = {
-                id: epUrl,
-                number: isSeries ? epNum : epSeq,
-                title: trim(dl.title || item.title || "Episode " + epNum),
-                url: epUrl,
+              const rawTitle = trim(dl.title || item.title || "Episode " + (j + 1));
+              const dlQuality = normalizeQuality(extractQualityHint(rawTitle) || qHint);
+              const ref: EpSourceRef = {
+                l: String(dl.link),
+                t: dl.type || info.type || "movie",
+                q: dlQuality !== "auto" ? dlQuality : undefined,
               };
-              if (isSeries) epObj.season = sNum;
-              if (dl.image) epObj.thumbnail = String(dl.image);
-              if (dl.description) epObj.description = String(dl.description);
-              staticEps.push(epObj);
+              if (isSeries) {
+                const sNum =
+                  typeof dl.seasonNumber === "number" && dl.seasonNumber > 0
+                    ? dl.seasonNumber
+                    : seasonNum;
+                const epNum =
+                  typeof dl.episodeNumber === "number" && dl.episodeNumber > 0
+                    ? dl.episodeNumber
+                    : parseEpisodeNum(rawTitle, j + 1);
+                mergeEpisodeCandidate(mergedMap, mergedOrder, "S" + sNum + "E" + epNum, {
+                  season: sNum,
+                  number: epNum,
+                  title: cleanEpisodeTitle(rawTitle, epNum),
+                  thumbnail: dl.image ? String(dl.image) : undefined,
+                  description: dl.description ? String(dl.description) : undefined,
+                  ref: ref,
+                });
+              } else {
+                const partMatch = isMultiPartMovieTitle(rawTitle)
+                  ? rawTitle.toLowerCase().match(/\b(?:part|vol\.?|volume|cd|disc)\s*(\d+)\b/)
+                  : null;
+                const movieKey = partMatch ? "movie-part-" + partMatch[1] : "movie-main";
+                const movieNum = partMatch ? parseInt(partMatch[1], 10) || 1 : 1;
+                const movieTitle = partMatch
+                  ? cleanEpisodeTitle(rawTitle, movieNum)
+                  : cleanMainTitle(info.title || rawTitle);
+                mergeEpisodeCandidate(mergedMap, mergedOrder, movieKey, {
+                  number: movieNum,
+                  title: movieTitle,
+                  thumbnail: dl.image ? String(dl.image) : undefined,
+                  description: dl.description ? String(dl.description) : undefined,
+                  ref: ref,
+                });
+              }
             }
           } else if (
             item.episodesLink &&
             cfg.episodesMod &&
-            typeof cfg.episodesMod.getEpisodes === "function" &&
-            dynamicJobs.length < 6
+            typeof cfg.episodesMod.getEpisodes === "function"
           ) {
-            const getEpsFn = cfg.episodesMod.getEpisodes;
-            const epLink = item.episodesLink;
-            const groupTitle = item.title || "Season " + seasonNum;
-            dynamicJobs.push(
-              Promise.resolve()
-                .then(() =>
-                  getEpsFn({
-                    url: epLink,
-                    providerContext: providerContext,
-                  }),
-                )
-                .then((eps: any[]) => {
-                  if (!Array.isArray(eps)) return [];
-                  return eps
-                    .filter((e) => e && e.link)
-                    .map((e, idx) => {
-                      const num =
-                        typeof e.episodeNumber === "number" && e.episodeNumber > 0
-                          ? e.episodeNumber
-                          : parseEpisodeNum(e.title, idx + 1);
-                      const sNum =
-                        typeof e.seasonNumber === "number" && e.seasonNumber > 0
-                          ? e.seasonNumber
-                          : seasonNum;
-                      const packed = packEp(e.link, info.type || "series");
-                      const obj: any = {
-                        id: packed,
-                        number: num,
-                        season: sNum,
-                        title: trim(e.title || groupTitle + " Episode " + num),
-                        url: packed,
-                      };
-                      if (e.image) obj.thumbnail = String(e.image);
-                      if (e.description) obj.description = String(e.description);
-                      return obj;
-                    });
-                })
-                .catch(() => []),
-            );
+            if (!dynamicBySeason[seasonNum]) {
+              dynamicBySeason[seasonNum] = [];
+              seasonOrder.push(seasonNum);
+            }
+            dynamicBySeason[seasonNum].push({
+              seasonNum: seasonNum,
+              epLink: item.episodesLink,
+              groupTitle: item.title || "Season " + seasonNum,
+              qualityHint: qHint,
+            });
           }
         }
 
-        return Promise.all(dynamicJobs).then((dynLists) => {
-          const episodes = staticEps.slice();
-          for (let d = 0; d < dynLists.length; d++) {
-            for (let k = 0; k < dynLists[d].length; k++) {
-              episodes.push(dynLists[d][k]);
+        // Round-robin pick across seasons (1st quality of every season, then 2nd quality, up to 12 total).
+        const selectedDynamic: { seasonNum: number; epLink: string; groupTitle: string; qualityHint: string }[] = [];
+        let round = 0;
+        let added = true;
+        while (added && selectedDynamic.length < 12) {
+          added = false;
+          for (let s = 0; s < seasonOrder.length && selectedDynamic.length < 12; s++) {
+            const list = dynamicBySeason[seasonOrder[s]];
+            if (list && round < list.length) {
+              selectedDynamic.push(list[round]);
+              added = true;
             }
           }
-          const titleStr = trim(info.title || "Untitled");
+          round++;
+        }
+
+        const getEpsFn = cfg.episodesMod && cfg.episodesMod.getEpisodes;
+        const dynamicJobs = selectedDynamic.map((entry) =>
+          withTimeout(
+            Promise.resolve()
+              .then(() =>
+                getEpsFn!({
+                  url: entry.epLink,
+                  providerContext: providerContext,
+                }),
+              )
+              .then((eps: any[]) => ({ entry: entry, eps: Array.isArray(eps) ? eps : [] }))
+              .catch(() => ({ entry: entry, eps: [] })),
+            12000,
+            { entry: entry, eps: [] },
+          ),
+        );
+
+        return Promise.all(dynamicJobs).then((dynResults) => {
+          for (let d = 0; d < dynResults.length; d++) {
+            const entry = dynResults[d].entry;
+            const eps = dynResults[d].eps;
+            for (let k = 0; k < eps.length; k++) {
+              const e = eps[k];
+              if (!e || !e.link) continue;
+              const rawTitle = trim(e.title || entry.groupTitle + " Episode " + (k + 1));
+              const sNum =
+                typeof e.seasonNumber === "number" && e.seasonNumber > 0
+                  ? e.seasonNumber
+                  : entry.seasonNum;
+              const epNum =
+                typeof e.episodeNumber === "number" && e.episodeNumber > 0
+                  ? e.episodeNumber
+                  : parseEpisodeNum(rawTitle, k + 1);
+              const q = normalizeQuality(extractQualityHint(rawTitle) || entry.qualityHint);
+              mergeEpisodeCandidate(mergedMap, mergedOrder, "S" + sNum + "E" + epNum, {
+                season: sNum,
+                number: epNum,
+                title: cleanEpisodeTitle(rawTitle, epNum),
+                thumbnail: e.image ? String(e.image) : undefined,
+                description: e.description ? String(e.description) : undefined,
+                ref: {
+                  l: String(e.link),
+                  t: info.type || "series",
+                  q: q !== "auto" ? q : undefined,
+                },
+              });
+            }
+          }
+
+          const mergedList = mergedOrder.map((k) => mergedMap[k]);
+          if (isSeries) {
+            mergedList.sort((a, b) => {
+              const sa = a.season || 1;
+              const sb = b.season || 1;
+              if (sa !== sb) return sa - sb;
+              return a.number - b.number;
+            });
+          } else {
+            mergedList.sort((a, b) => a.number - b.number);
+          }
+
+          const episodes = mergedList.map((m) => {
+            const packed = packEpSources(m.refs);
+            const epObj: any = {
+              id: packed,
+              number: m.number,
+              title: m.title,
+              url: packed,
+            };
+            if (isSeries) epObj.season = m.season || 1;
+            if (m.thumbnail) epObj.thumbnail = m.thumbnail;
+            if (m.description) epObj.description = m.description;
+            return epObj;
+          });
+
+          const titleStr = cleanMainTitle(info.title || "Untitled");
           const yearMatch =
             titleStr.match(/\b(19|20)\d{2}\b/) ||
             String(info.synopsis || "").match(/\b(19|20)\d{2}\b/);
@@ -1043,14 +1253,14 @@ export function createLunaProvider(cfg: LunaProviderModules) {
             subCount: episodes.length,
             dubCount: 0,
           };
+          if (Array.isArray(info.cast) && info.cast.length > 0) detail.cast = info.cast;
+          if (info.rating) detail.rating = info.rating;
           if (backdrop) {
             detail.backdrop = backdrop;
             detail.banner = backdrop;
           }
           if (info.logo) detail.logo = info.logo;
-          if (info.imdbId && /^tt\d+$/i.test(info.imdbId)) {
-            detail.imdbId = info.imdbId;
-          }
+          if (info.imdbId && /^tt\d+$/i.test(info.imdbId)) detail.imdbId = info.imdbId;
           if (info.tmdbId) detail.tmdbId = String(info.tmdbId);
           return detail;
         });
@@ -1064,69 +1274,89 @@ export function createLunaProvider(cfg: LunaProviderModules) {
   function getVideoSources(episodeUrl: string) {
     const getStreamFn = cfg.streamMod && cfg.streamMod.getStream;
     if (typeof getStreamFn !== "function") {
-      return Promise.reject(
-        new Error(cfg.meta.display_name + ": streaming is not available"),
-      );
+      return Promise.reject(new Error(cfg.meta.display_name + ": streaming is not available"));
     }
-    const target = unpackEp(episodeUrl);
+    const targets = unpackEpSources(episodeUrl);
     return ensureSettingsDefaults()
       .then(() =>
-        getStreamFn({
-          link: target.l,
-          type: target.t,
-          signal: makeSignal(),
-          providerContext: providerContext,
-          isDownload: false,
-        }),
+        Promise.all(
+          targets.map((target) =>
+            withTimeout(
+              Promise.resolve()
+                .then(() =>
+                  getStreamFn({
+                    link: target.l,
+                    type: target.t,
+                    signal: makeSignal(),
+                    providerContext: providerContext,
+                    isDownload: false,
+                  }),
+                )
+                .then((streams) => ({ target: target, streams: Array.isArray(streams) ? streams : [] }))
+                .catch(() => ({ target: target, streams: [] })),
+              14000,
+              { target: target, streams: [] },
+            ),
+          ),
+        ),
       )
-      .then((streams: Stream[]) => {
-        if (!Array.isArray(streams)) return [];
+      .then((results) => {
         const seen: Record<string, number> = {};
         const out: any[] = [];
-        for (let i = 0; i < streams.length; i++) {
-          const s = streams[i];
-          if (!s || !s.link) continue;
-          const link = String(s.link);
-          if (!/^https?:\/\//i.test(link)) continue;
-          if (seen[link]) continue;
-          seen[link] = 1;
-          const quality = normalizeQuality(s.quality);
-          const serverName = trim(s.server || "Server");
-          let label = cfg.meta.display_name + " [" + serverName + "]";
-          if (quality && quality !== "auto") label += " " + quality;
-          if (s.tag) label += " [" + trim(s.tag) + "]";
-          const subtitles = Array.isArray(s.subtitles)
-            ? s.subtitles
-                .filter((sub) => sub && sub.uri)
-                .map((sub) => ({
-                  url: String(sub.uri),
-                  lang: String(sub.language || "und"),
-                  label: String(sub.title || sub.language || "Subtitle"),
-                  mimeType: String(sub.type || "text/vtt"),
-                }))
-            : [];
-          const mapped: any = {
-            url: link,
-            quality: quality,
-            container: detectContainer(s.type, link),
-            headers:
-              s.headers && typeof s.headers === "object" ? s.headers : {},
-            kind: "sub",
-            audioLang: "",
-            subtitles: subtitles,
-            label: label,
-          };
-          if (s.drm && typeof s.drm === "object") {
-            mapped.drm = s.drm;
+        for (let r = 0; r < results.length; r++) {
+          const target = results[r].target;
+          const streams = results[r].streams;
+          for (let i = 0; i < streams.length; i++) {
+            const s = streams[i];
+            if (!s || !s.link) continue;
+            const link = String(s.link);
+            if (!/^https?:\/\//i.test(link)) continue;
+            if (seen[link]) continue;
+            seen[link] = 1;
+            const rawQ = s.quality || target.q || "";
+            const quality = normalizeQuality(rawQ);
+            const serverName = trim(s.server || "Server");
+            let label = cfg.meta.display_name + " [" + serverName + "]";
+            if (quality && quality !== "auto" && label.toLowerCase().indexOf(quality.toLowerCase()) === -1) {
+              label += " " + quality;
+            }
+            if (s.tag && label.indexOf(trim(s.tag)) === -1) {
+              label += " [" + trim(s.tag) + "]";
+            }
+            const subtitles = Array.isArray(s.subtitles)
+              ? s.subtitles
+                  .filter((sub) => sub && sub.uri)
+                  .map((sub) => ({
+                    url: String(sub.uri),
+                    lang: String(sub.language || "und"),
+                    label: String(sub.title || sub.language || "Subtitle"),
+                    mimeType: String(sub.type || "text/vtt"),
+                  }))
+              : [];
+            const container = detectContainer(s.type, link);
+            const mapped: any = {
+              url: link,
+              quality: quality,
+              container: container,
+              headers: s.headers && typeof s.headers === "object" ? s.headers : {},
+              kind: "sub",
+              audioLang: "",
+              subtitles: subtitles,
+              label: label,
+            };
+            if (s.drm && typeof s.drm === "object") mapped.drm = s.drm;
+            out.push({ item: mapped, tier: seekTier(link, container), q: qualityScore(quality), idx: out.length });
           }
-          out.push(mapped);
         }
         if (!out.length) {
-          throw new Error(
-            cfg.meta.display_name + ": no playable streams resolved",
-          );
+          throw new Error(cfg.meta.display_name + ": no playable streams resolved");
         }
-        return out;
+        out.sort((a, b) => {
+          if (a.tier !== b.tier) return a.tier - b.tier;
+          if (a.q !== b.q) return b.q - a.q;
+          return a.idx - b.idx;
+        });
+        return out.map((x) => x.item);
       });
   }
 

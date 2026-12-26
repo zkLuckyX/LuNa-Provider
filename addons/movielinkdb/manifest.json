@@ -2,7 +2,7 @@
   "id": "com.luna.provider.movielinkdb",
   "name": "MovieLinkBD",
   "version": "1.04",
-  "description": "MovieLinkBD — Hindi/Indian movies & series provider adapted for LuNa from LuNa-Provider.",
+  "description": "MovieLinkBD — Hindi & Indian movies/series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/movielinkdb",
@@ -35,7 +35,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/movielinkdb.png",
-      "description": "MovieLinkBD — Hindi/Indian movies & series provider adapted for LuNa from LuNa-Provider.",
+      "description": "MovieLinkBD — Hindi & Indian movies/series addon for LuNa App by zkLuckyX.",
       "enabled": true,
       "isNsfw": false
     }

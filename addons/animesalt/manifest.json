@@ -2,7 +2,7 @@
   "id": "com.luna.provider.animesalt",
   "name": "AnimeSalt",
   "version": "1.4",
-  "description": "AnimeSalt — Anime provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+  "description": "AnimeSalt — Anime addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/animesalt",
@@ -32,7 +32,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/animesalt.png",
-      "description": "AnimeSalt — Anime provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "AnimeSalt — Anime addon for LuNa App by zkLuckyX.",
       "enabled": true,
       "isNsfw": false
     }

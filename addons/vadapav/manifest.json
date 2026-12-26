@@ -2,7 +2,7 @@
   "id": "com.luna.provider.vadapav",
   "name": "VadaPav",
   "version": "1.1",
-  "description": "VadaPav — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+  "description": "VadaPav — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/vadapav",
@@ -33,7 +33,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "",
-      "description": "VadaPav — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+      "description": "VadaPav — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
       "enabled": false,
       "isNsfw": false
     }

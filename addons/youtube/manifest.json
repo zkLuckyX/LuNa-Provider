@@ -2,7 +2,7 @@
   "id": "com.luna.provider.youtube",
   "name": "YouTube",
   "version": "1.4",
-  "description": "YouTube — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+  "description": "YouTube — Movies & series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/youtube",
@@ -33,7 +33,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/youtube.png",
-      "description": "YouTube — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "YouTube — Movies & series addon for LuNa App by zkLuckyX.",
       "enabled": true,
       "isNsfw": false
     }

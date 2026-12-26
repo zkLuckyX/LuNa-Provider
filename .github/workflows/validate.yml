@@ -1,4 +1,4 @@
-name: Validate LuNa Provider source
+name: Validate LuNa Provider
 
 on:
   push:
@@ -21,17 +21,16 @@ jobs:
           node-version: 24
       - name: Install dependencies
         run: npm ci || npm install --no-audit --no-fund
-      - name: Validate cleaned provider source and self-hosted URLs
+      - name: Validate registry, exclusions, and self-hosted assets
         run: |
           node - <<'NODE'
           const fs = require('fs');
-          const path = require('path');
-          const vegaManifest = JSON.parse(fs.readFileSync('vega-manifest.json', 'utf8'));
-          if (!Array.isArray(vegaManifest)) throw new Error('vega-manifest.json must be a JSON array');
-          const providers = vegaManifest.filter(x => x.type !== 'source');
-          if (providers.length !== 72) throw new Error(`Expected 72 regular Vega providers, found ${providers.length}`);
+          const registry = JSON.parse(fs.readFileSync('providers/registry.json', 'utf8'));
+          if (!Array.isArray(registry) || registry.length !== 71) {
+            throw new Error(`Expected 71 entries in providers/registry.json, found ${Array.isArray(registry) ? registry.length : 'non-array'}`);
+          }
           for (const slug of ['missav', 'xhamster', 'pornhub']) {
-            if (fs.existsSync('providers/' + slug) || fs.existsSync('dist/' + slug) || fs.existsSync('addons/' + slug)) {
+            if (fs.existsSync('providers/' + slug) || fs.existsSync('addons/' + slug)) {
               throw new Error('Adult provider remains: ' + slug);
             }
           }
@@ -39,50 +38,17 @@ jobs:
           const ringz = fs.readFileSync('providers/ringz/posts.ts', 'utf8');
           if (ringz.includes('getRingzAdult')) throw new Error('Ringz adult catalog remains');
 
-          const ownJsDelivrPrefix = 'https://cdn.jsdelivr.net/gh/zkLuckyX/LuNa-Provider@main/';
-          for (const entry of vegaManifest) {
-            if (entry.icon && entry.icon.includes('Zenda-Cross/vega-providers')) {
-              throw new Error(`Upstream icon URL remains in vega-manifest.json: ${entry.value}`);
-            }
-            if (entry.icon && entry.icon.startsWith(ownJsDelivrPrefix)) {
-              const rel = entry.icon.slice(ownJsDelivrPrefix.length);
+          const rawPrefix = 'https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/';
+          for (const entry of registry) {
+            if (entry.icon && entry.icon.startsWith(rawPrefix)) {
+              const rel = entry.icon.slice(rawPrefix.length);
               if (!fs.existsSync(rel)) {
                 throw new Error(`Missing local asset for ${entry.value}: ${rel}`);
               }
             }
           }
-
-          for (const file of [
-            'vega-manifest.json',
-            'providers/getBaseUrl.ts',
-            'providers/liveTv/sources.ts',
-            'providers/durbinLive/api.ts',
-            'tests/provider-test-context.js',
-          ]) {
-            const content = fs.readFileSync(file, 'utf8');
-            if (content.includes('Zenda-Cross/vega-providers')) {
-              throw new Error(`Upstream repo reference remains in ${file}`);
-            }
-          }
-
-          function walkJs(dir) {
-            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-              const full = path.join(dir, entry.name);
-              if (entry.isDirectory()) walkJs(full);
-              else if (entry.name.endsWith('.js')) {
-                const text = fs.readFileSync(full, 'utf8');
-                if (text.includes('Zenda-Cross/vega-providers')) {
-                  throw new Error(`Upstream repo reference remains in ${full}`);
-                }
-              }
-            }
-          }
-          walkJs('dist');
           NODE
       - name: Validate LuNa repo feeds and ES5 addons
-        run: npm run validate:luna
-      - name: Syntax-check compiled Vega providers
-        run: |
-          find dist -type f -name '*.js' -print0 | while IFS= read -r -d '' file; do
-            node --check "$file"
-          done
+        run: npm run validate
+      - name: Run adapter unit tests
+        run: npm test

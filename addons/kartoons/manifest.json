@@ -2,7 +2,7 @@
   "id": "com.luna.provider.kartoons",
   "name": "Kartoons",
   "version": "1.12",
-  "description": "Kartoons — Anime provider adapted for LuNa from LuNa-Provider. (may need WebView, uses defaults)",
+  "description": "Kartoons — Anime addon for LuNa App by zkLuckyX. (may need WebView)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/kartoons",
@@ -31,7 +31,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/kartoons.png",
-      "description": "Kartoons — Anime provider adapted for LuNa from LuNa-Provider. (may need WebView, uses defaults)",
+      "description": "Kartoons — Anime addon for LuNa App by zkLuckyX. (may need WebView)",
       "enabled": true,
       "isNsfw": false
     }

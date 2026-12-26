@@ -1,7 +1,7 @@
 {
   "name": "luna-provider",
-  "version": "1.0.0",
-  "description": "LuNa Provider — self-hosted Vega-compatible providers maintained by zkLuckyX",
+  "version": "2.1.0",
+  "description": "LuNa Provider — self-hosted movie, series, and anime addons for LuNa App, maintained by zkLuckyX",
   "license": "ISC",
   "author": "zkLuckyX",
   "repository": {
@@ -10,33 +10,19 @@
   },
   "homepage": "https://github.com/zkLuckyX/LuNa-Provider",
   "type": "commonjs",
-  "main": "index.js",
   "scripts": {
-    "test": "node tests/test-providers.js",
-    "test:unit": "npm run build && node --test tests/internetArchive.test.cjs tests/internetArchive-links.test.cjs tests/extraflix.test.cjs tests/netMirror-verify.test.cjs",
-    "test:provider": "node tests/test-provider.js",
-    "build": "node build-bundled.js",
+    "build": "node build-luna.js",
     "build:luna": "node build-luna.js",
+    "build:dev": "cross-env SKIP_MINIFY=true node build-luna.js",
+    "validate": "node scripts/validate-luna.cjs",
     "validate:luna": "node scripts/validate-luna.cjs",
-    "build:dev": "cross-env SKIP_MINIFY=true node build-bundled.js",
-    "dev": "node dev-server.js",
-    "dev:build": "npm run build && npm run dev",
-    "watch": "nodemon --config nodemon.json",
-    "watch:dev": "nodemon --watch providers --ext ts --exec \"npm run build\" & npm run dev",
-    "dev:auto": "concurrently \"nodemon --watch providers --ext ts --exec \\\"npm run build:dev\\\"\" \"npm run dev\"",
-    "auto": "node auto-dev.js",
-    "start": "npm run build && npm run dev"
+    "test": "node --test tests/luna-adapter.test.cjs"
   },
   "devDependencies": {
     "@types/cheerio": "^0.22.35",
     "@types/node": "^24.0.1",
-    "concurrently": "^8.2.2",
-    "cors": "^2.8.5",
     "cross-env": "^7.0.3",
     "esbuild": "^0.27.2",
-    "express": "^4.21.2",
-    "nodemon": "^3.1.10",
-    "playwright-core": "^1.64.0",
     "terser": "^5.43.1",
     "typescript": "^5.8.3"
   },

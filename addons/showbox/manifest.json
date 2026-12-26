@@ -2,7 +2,7 @@
   "id": "com.luna.provider.showbox",
   "name": "ShowBox",
   "version": "1.9",
-  "description": "ShowBox — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+  "description": "ShowBox — Movies & series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/showbox",
@@ -34,7 +34,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/showbox.png",
-      "description": "ShowBox — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "ShowBox — Movies & series addon for LuNa App by zkLuckyX.",
       "enabled": true,
       "isNsfw": false
     }

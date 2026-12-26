@@ -2,7 +2,7 @@
   "id": "com.luna.provider.4khdhub",
   "name": "4khdHub",
   "version": "2.22",
-  "description": "4khdHub — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+  "description": "4khdHub — Movies & series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/4khdhub",
@@ -34,7 +34,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/4khdhub.png",
-      "description": "4khdHub — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "4khdHub — Movies & series addon for LuNa App by zkLuckyX.",
       "enabled": true,
       "isNsfw": false
     }

@@ -2,7 +2,7 @@
   "id": "com.luna.provider.livetv",
   "name": "Live TV",
   "version": "1.1",
-  "description": "Live TV — Movies & series provider adapted for LuNa from LuNa-Provider. (ClearKey DRM)",
+  "description": "Live TV — Movies & series addon for LuNa App by zkLuckyX. (ClearKey DRM)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/liveTv",
@@ -33,7 +33,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/liveTv.png",
-      "description": "Live TV — Movies & series provider adapted for LuNa from LuNa-Provider. (ClearKey DRM)",
+      "description": "Live TV — Movies & series addon for LuNa App by zkLuckyX. (ClearKey DRM)",
       "enabled": true,
       "isNsfw": false
     }

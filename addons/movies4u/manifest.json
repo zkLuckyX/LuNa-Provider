@@ -2,7 +2,7 @@
   "id": "com.luna.provider.movies4u",
   "name": "Movies4U",
   "version": "1.34",
-  "description": "Movies4U — Movies & series provider adapted for LuNa from LuNa-Provider. (may need WebView, uses defaults)",
+  "description": "Movies4U — Movies & series addon for LuNa App by zkLuckyX. (may need WebView)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/movies4u",
@@ -34,7 +34,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/movies4u.png",
-      "description": "Movies4U — Movies & series provider adapted for LuNa from LuNa-Provider. (may need WebView, uses defaults)",
+      "description": "Movies4U — Movies & series addon for LuNa App by zkLuckyX. (may need WebView)",
       "enabled": true,
       "isNsfw": false
     }

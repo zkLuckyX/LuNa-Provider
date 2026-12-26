@@ -2,7 +2,7 @@
   "id": "com.luna.provider.durbinlive",
   "name": "DurbinLive",
   "version": "1.4",
-  "description": "DurbinLive — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled, ClearKey DRM)",
+  "description": "DurbinLive — Movies & series addon for LuNa App by zkLuckyX. (disabled by default, ClearKey DRM)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/durbinLive",
@@ -34,7 +34,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/durbinLive-square.jpg",
-      "description": "DurbinLive — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled, ClearKey DRM)",
+      "description": "DurbinLive — Movies & series addon for LuNa App by zkLuckyX. (disabled by default, ClearKey DRM)",
       "enabled": false,
       "isNsfw": false
     }

@@ -2,7 +2,7 @@
   "id": "com.luna.provider.flixhq",
   "name": "FlixHQ",
   "version": "1.1",
-  "description": "FlixHQ — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+  "description": "FlixHQ — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/flixhq",
@@ -33,7 +33,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "",
-      "description": "FlixHQ — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+      "description": "FlixHQ — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
       "enabled": false,
       "isNsfw": false
     }

@@ -2,7 +2,7 @@
   "id": "com.luna.provider.protonmovies",
   "name": "ProtonMovies",
   "version": "1.7",
-  "description": "ProtonMovies — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+  "description": "ProtonMovies — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/protonMovies",
@@ -34,7 +34,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "",
-      "description": "ProtonMovies — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+      "description": "ProtonMovies — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
       "enabled": false,
       "isNsfw": false
     }

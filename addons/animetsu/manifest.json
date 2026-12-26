@@ -2,7 +2,7 @@
   "id": "com.luna.provider.animetsu",
   "name": "Animetsu",
   "version": "1.11",
-  "description": "Animetsu — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled, may need WebView)",
+  "description": "Animetsu — Movies & series addon for LuNa App by zkLuckyX. (disabled by default, may need WebView)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/animetsu",
@@ -33,7 +33,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "",
-      "description": "Animetsu — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled, may need WebView)",
+      "description": "Animetsu — Movies & series addon for LuNa App by zkLuckyX. (disabled by default, may need WebView)",
       "enabled": false,
       "isNsfw": false
     }

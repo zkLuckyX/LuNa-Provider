@@ -2,7 +2,7 @@
   "id": "com.luna.provider.disneymirror",
   "name": "DisneyMirror",
   "version": "2.8",
-  "description": "DisneyMirror — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+  "description": "DisneyMirror — Movies & series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/disneyMirror",
@@ -33,7 +33,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/disneyMirror.webp",
-      "description": "DisneyMirror — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "DisneyMirror — Movies & series addon for LuNa App by zkLuckyX.",
       "enabled": true,
       "isNsfw": false
     }

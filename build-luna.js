@@ -8,11 +8,11 @@ const ROOT = __dirname;
 const RAW_BASE = "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main";
 const PROVIDERS_DIR = path.join(ROOT, "providers");
 const ADDONS_DIR = path.join(ROOT, "addons");
-const VEGA_MANIFEST_PATH = path.join(ROOT, "vega-manifest.json");
+const REGISTRY_PATH = path.join(PROVIDERS_DIR, "registry.json");
 const MANIFEST_PATH = path.join(ROOT, "manifest.json");
 const URLS_PATH = path.join(ROOT, "urls.json");
 const POLYFILLS_PATH = path.join(ROOT, "luna-adapter", "polyfills.js");
-const REPO_VERSION = "2.0.0";
+const REPO_VERSION = "2.1.0";
 
 const SKIP_MINIFY = process.env.SKIP_MINIFY === "true";
 
@@ -31,21 +31,12 @@ const SKIP_TIMINGS = {
   },
 };
 
-function ensureVegaManifest() {
-  if (!fs.existsSync(VEGA_MANIFEST_PATH)) {
-    const current = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"));
-    if (Array.isArray(current)) {
-      fs.writeFileSync(VEGA_MANIFEST_PATH, JSON.stringify(current, null, 2) + "\n", "utf8");
-      console.log("Saved Vega manifest array to vega-manifest.json");
-    } else {
-      throw new Error("vega-manifest.json is missing and manifest.json is not a Vega array");
-    }
-  }
-  const parsed = JSON.parse(fs.readFileSync(VEGA_MANIFEST_PATH, "utf8"));
+function readRegistry() {
+  const parsed = JSON.parse(fs.readFileSync(REGISTRY_PATH, "utf8"));
   if (!Array.isArray(parsed)) {
-    throw new Error("vega-manifest.json must be a JSON array");
+    throw new Error("providers/registry.json must be a JSON array");
   }
-  return parsed.filter((e) => e && !(e.type === "source" && !e.value));
+  return parsed.filter((e) => e && e.value);
 }
 
 function readUrlsMap() {
@@ -75,6 +66,12 @@ function findDefaultBaseUrl(entry, urlsMap) {
 function resolveLogoUrl(entry) {
   const icon = String(entry.icon || "").trim();
   if (!icon) return "";
+  if (icon.startsWith(RAW_BASE + "/")) {
+    const rel = icon.slice(RAW_BASE.length + 1);
+    if (fs.existsSync(path.join(ROOT, rel))) {
+      return icon;
+    }
+  }
   const jsdPrefix = "https://cdn.jsdelivr.net/gh/zkLuckyX/LuNa-Provider@main/";
   if (icon.startsWith(jsdPrefix)) {
     const rel = icon.slice(jsdPrefix.length);
@@ -86,14 +83,14 @@ function resolveLogoUrl(entry) {
   return "";
 }
 
-function mapLangs(vegaType) {
-  if (vegaType === "india") return ["hi", "en"];
-  if (vegaType === "italy") return ["it"];
+function mapLangs(sourceType) {
+  if (sourceType === "india") return ["hi", "en"];
+  if (sourceType === "italy") return ["it"];
   return ["en"];
 }
 
-function mapTypes(vegaType) {
-  if (vegaType === "anime") return ["anime"];
+function mapTypes(sourceType) {
+  if (sourceType === "anime") return ["anime"];
   return ["movie", "series"];
 }
 
@@ -102,21 +99,34 @@ function buildDescription(entry, flags) {
     entry.type === "anime"
       ? "Anime"
       : entry.type === "india"
-        ? "Hindi/Indian movies & series"
+        ? "Hindi & Indian movies/series"
         : entry.type === "italy"
           ? "Italian movies & series"
           : "Movies & series";
   const notes = [];
-  if (entry.disabled) notes.push("upstream disabled");
+  if (entry.disabled) notes.push("disabled by default");
   if (flags.usesOpenWebView) notes.push("may need WebView");
-  if (flags.hasSettings) notes.push("uses defaults");
   if (flags.usesDrm) notes.push("ClearKey DRM");
   const suffix = notes.length ? ` (${notes.join(", ")})` : "";
-  const text = `${entry.display_name} — ${typeLabel} provider adapted for LuNa from LuNa-Provider.${suffix}`;
+  const text = `${entry.display_name} — ${typeLabel} addon for LuNa App by zkLuckyX.${suffix}`;
   return text.length > 240 ? text.slice(0, 237) + "..." : text;
 }
 
 function analyzeProviderSource(providerDir) {
+  if (!fs.existsSync(providerDir)) {
+    return {
+      usesCheerio: false,
+      usesOpenWebView: false,
+      usesKvStore: false,
+      usesDrm: false,
+      hasSettings: false,
+      hasEpisodes: false,
+      hasCatalog: false,
+      hasPosts: false,
+      hasMeta: false,
+      hasStream: false,
+    };
+  }
   let code = "";
   for (const f of fs.readdirSync(providerDir)) {
     if (f.endsWith(".ts")) {
@@ -181,7 +191,6 @@ async function bundleProvider(entry, urlsMap, polyfillsEs5, cheerioCache) {
     `import { createLunaProvider } from "./luna-adapter/runtime";`,
   ];
 
-  // Re-check cheerio transitively by bundling once without cheerio first if static check was false.
   const entrySource = [
     ...imports,
     `const __api = createLunaProvider({`,
@@ -228,7 +237,6 @@ async function bundleProvider(entry, urlsMap, polyfillsEs5, cheerioCache) {
 
   let providerJs = built.outputFiles[0].text;
   providerJs = providerJs.replace(/require\(['"]node:[^'"]+['"]\)/g, "{}");
-  // Transitive helpers (e.g. extractors/) may use cheerio even if provider files didn't directly mention it.
   const needsCheerio = flags.usesCheerio || /\.cheerio\b/.test(providerJs);
 
   let es5Provider = toEs5(providerJs);
@@ -250,10 +258,11 @@ async function bundleProvider(entry, urlsMap, polyfillsEs5, cheerioCache) {
     if (min.code) es5Provider = min.code;
   }
 
+  const safeSlug = slug.replace(/[^A-Za-z0-9_]/g, "_");
   const cheerioChunk = needsCheerio ? cheerioCache.code : "";
   const finalScript = [
     `// LuNa Provider addon: ${entry.display_name} (${slug}) v${entry.version}`,
-    `// Packaged for LuNa (Zangetsu/NuvioJsRunner) by zkLuckyX · Upstream: Zenda-Cross/vega-providers (ISC)`,
+    `// Maintained by zkLuckyX for LuNa App`,
     polyfillsEs5,
     `(function(){`,
     `var __lunaApi = null;`,
@@ -261,19 +270,19 @@ async function bundleProvider(entry, urlsMap, polyfillsEs5, cheerioCache) {
     `var __LUNA_CHEERIO__ = null;`,
     `function fetch(url, opts) { return __lunaFetchRef(url, opts); }`,
     `function __lunaAttach(api) { __lunaApi = api; __lunaFetchRef = api.__webFetch; }`,
-    cheerioChunk ? cheerioChunk : "",
+    cheerioChunk || "",
     es5Provider,
     `var __g = (typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : (typeof window !== "undefined" ? window : this)));`,
-    `__g.__lunaApi_${slug.replace(/[^A-Za-z0-9_]/g, "_")} = __lunaApi;`,
+    `__g.__lunaApi_${safeSlug} = __lunaApi;`,
     `})();`,
-    `function _lunaCall_${slug.replace(/[^A-Za-z0-9_]/g, "_")}() { var g = (typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : (typeof window !== "undefined" ? window : this))); return g.__lunaApi_${slug.replace(/[^A-Za-z0-9_]/g, "_")}; }`,
-    `function getInfo() { return _lunaCall_${slug.replace(/[^A-Za-z0-9_]/g, "_")}().getInfo(); }`,
-    `function getHome(opts) { return _lunaCall_${slug.replace(/[^A-Za-z0-9_]/g, "_")}().getHome(opts); }`,
-    `function getHomePage(rowId, page, opts) { return _lunaCall_${slug.replace(/[^A-Za-z0-9_]/g, "_")}().getHomePage(rowId, page, opts); }`,
-    `function search(query, page, opts) { return _lunaCall_${slug.replace(/[^A-Za-z0-9_]/g, "_")}().search(query, page, opts); }`,
-    `function getDetail(url, opts) { return _lunaCall_${slug.replace(/[^A-Za-z0-9_]/g, "_")}().getDetail(url, opts); }`,
-    `function getEpisodes(url, opts) { return _lunaCall_${slug.replace(/[^A-Za-z0-9_]/g, "_")}().getEpisodes(url, opts); }`,
-    `function getVideoSources(episodeUrl) { return _lunaCall_${slug.replace(/[^A-Za-z0-9_]/g, "_")}().getVideoSources(episodeUrl); }`,
+    `function _lunaCall_${safeSlug}() { var g = (typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : (typeof window !== "undefined" ? window : this))); return g.__lunaApi_${safeSlug}; }`,
+    `function getInfo() { return _lunaCall_${safeSlug}().getInfo(); }`,
+    `function getHome(opts) { return _lunaCall_${safeSlug}().getHome(opts); }`,
+    `function getHomePage(rowId, page, opts) { return _lunaCall_${safeSlug}().getHomePage(rowId, page, opts); }`,
+    `function search(query, page, opts) { return _lunaCall_${safeSlug}().search(query, page, opts); }`,
+    `function getDetail(url, opts) { return _lunaCall_${safeSlug}().getDetail(url, opts); }`,
+    `function getEpisodes(url, opts) { return _lunaCall_${safeSlug}().getEpisodes(url, opts); }`,
+    `function getVideoSources(episodeUrl) { return _lunaCall_${safeSlug}().getVideoSources(episodeUrl); }`,
     ``,
   ]
     .filter(Boolean)
@@ -331,7 +340,7 @@ async function bundleProvider(entry, urlsMap, polyfillsEs5, cheerioCache) {
   const bytes = Buffer.byteLength(manifestRaw, "utf8");
   const scriptBytes = Buffer.byteLength(finalScript, "utf8");
   console.log(
-    `✓ addons/${slug}/provider.js (${(scriptBytes / 1024).toFixed(1)}kb)${needsCheerio ? " [+cheerio]" : ""}${entry.disabled ? " [upstream-disabled]" : ""}`,
+    `✓ addons/${slug}/provider.js (${(scriptBytes / 1024).toFixed(1)}kb)${needsCheerio ? " [+cheerio]" : ""}${entry.disabled ? " [disabled]" : ""}`,
   );
 
   return {
@@ -356,7 +365,7 @@ async function bundleProvider(entry, urlsMap, polyfillsEs5, cheerioCache) {
     scriptFormat: "zangetsu",
     enabled: !entry.disabled,
     meta: {
-      upstreamDisabled: Boolean(entry.disabled),
+      disabledByDefault: Boolean(entry.disabled),
       usesCheerio: needsCheerio,
       usesOpenWebView: flags.usesOpenWebView,
       usesKvStore: flags.usesKvStore,
@@ -408,7 +417,7 @@ function buildRepoFeed({ id, name, description, url, addons, generatedAt }) {
 
 async function main() {
   const start = Date.now();
-  const vegaEntries = ensureVegaManifest();
+  const entries = readRegistry();
   const urlsMap = readUrlsMap();
 
   let polyfillsEs5 = toEs5(fs.readFileSync(POLYFILLS_PATH, "utf8"));
@@ -421,11 +430,9 @@ async function main() {
     if (minPoly.code) polyfillsEs5 = minPoly.code;
   }
 
-  console.log("Building shared ES5 cheerio runtime chunk...");
+  console.log("Building shared ES5 HTML parser chunk...");
   const cheerioCache = await buildCheerioChunk();
-  console.log(
-    `Cheerio ES5 chunk ready (${(cheerioCache.code.length / 1024).toFixed(1)}kb)\n`,
-  );
+  console.log(`Parser chunk ready (${(cheerioCache.code.length / 1024).toFixed(1)}kb)\n`);
 
   if (fs.existsSync(ADDONS_DIR)) {
     fs.rmSync(ADDONS_DIR, { recursive: true, force: true });
@@ -433,12 +440,16 @@ async function main() {
   fs.mkdirSync(ADDONS_DIR, { recursive: true });
 
   const builtAddons = [];
-  for (const entry of vegaEntries) {
-    const res = await bundleProvider(entry, urlsMap, polyfillsEs5, cheerioCache);
-    if (res) builtAddons.push(res);
+  const concurrency = 6;
+  for (let i = 0; i < entries.length; i += concurrency) {
+    const batch = entries.slice(i, i + concurrency);
+    const results = await Promise.all(
+      batch.map((entry) => bundleProvider(entry, urlsMap, polyfillsEs5, cheerioCache)),
+    );
+    for (const r of results) if (r) builtAddons.push(r);
   }
 
-  // Put upstream-enabled addons first, then upstream-disabled.
+  // Enabled addons first, then disabled addons.
   builtAddons.sort((a, b) => Number(b.enabled) - Number(a.enabled));
 
   const generatedAt = new Date().toISOString().slice(0, 10);
@@ -450,7 +461,7 @@ async function main() {
     id: "com.luna.provider",
     name: "LuNa Provider",
     description:
-      "71 Vega-adapted movie, series, and anime addons for LuNa, packaged and maintained by zkLuckyX. Upstream source: Zenda-Cross/vega-providers (ISC).",
+      "Movie, series, and anime addons for LuNa App, built and maintained by zkLuckyX.",
     url: `${RAW_BASE}/manifest.json`,
     addons: builtAddons,
     generatedAt,
@@ -467,7 +478,7 @@ async function main() {
     id: "com.luna.provider.enabled",
     name: "LuNa Provider (Enabled)",
     description:
-      "Upstream-enabled movie, series, and anime addons adapted for LuNa by zkLuckyX.",
+      "Default-enabled movie, series, and anime addons for LuNa App by zkLuckyX.",
     url: `${RAW_BASE}/repo-enabled.json`,
     addons: enabledAddons,
     generatedAt,
@@ -475,7 +486,7 @@ async function main() {
   const movieFeed = buildRepoFeed({
     id: "com.luna.provider.movies",
     name: "LuNa Provider (Movies & Series)",
-    description: "Movie and series addons adapted for LuNa by zkLuckyX.",
+    description: "Movie and series addons for LuNa App by zkLuckyX.",
     url: `${RAW_BASE}/repo-movies.json`,
     addons: movieAddons,
     generatedAt,
@@ -483,7 +494,7 @@ async function main() {
   const animeFeed = buildRepoFeed({
     id: "com.luna.provider.anime",
     name: "LuNa Provider (Anime)",
-    description: "Anime addons adapted for LuNa by zkLuckyX.",
+    description: "Anime addons for LuNa App by zkLuckyX.",
     url: `${RAW_BASE}/repo-anime.json`,
     addons: animeAddons,
     generatedAt,
@@ -505,9 +516,9 @@ async function main() {
     generatedAt,
     totalAddons: builtAddons.length,
     enabledByDefault: enabledAddons.length,
-    upstreamDisabled: builtAddons.length - enabledAddons.length,
+    disabledByDefault: builtAddons.length - enabledAddons.length,
     notes:
-      "All addons compile to classic ES5 Zangetsu scripts with bridged fetch, axios, cookie jar, kvStore (with settings defaults), and real cheerio (when needed). Providers flagged usesOpenWebView cannot solve interactive Cloudflare challenges inside headless JS sandboxes.",
+      "All LuNa Provider addons compile to classic ES5 Zangetsu scripts with bridged fetch, axios, cookie jar, kvStore defaults, episode deduplication, multi-quality merging, and stream sorting. Addons flagged usesOpenWebView may require WebView verification on Cloudflare-protected domains.",
     addons: builtAddons.map((a) => ({
       slug: a.slug,
       name: a.name,
@@ -525,7 +536,7 @@ async function main() {
   fs.writeFileSync(path.join(ADDONS_DIR, "compatibility.json"), JSON.stringify(compatibility, null, 2) + "\n", "utf8");
 
   console.log(
-    `\n✓ Generated ${builtAddons.length} LuNa addons (${enabledAddons.length} enabled, ${movieAddons.length} movies/series, ${animeAddons.length} anime) in ${((Date.now() - start) / 1000).toFixed(2)}s`,
+    `\n✓ Built ${builtAddons.length} LuNa addons (${enabledAddons.length} enabled, ${movieAddons.length} movies/series, ${animeAddons.length} anime) in ${((Date.now() - start) / 1000).toFixed(2)}s`,
   );
 }
 

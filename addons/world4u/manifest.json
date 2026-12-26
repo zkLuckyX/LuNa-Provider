@@ -2,7 +2,7 @@
   "id": "com.luna.provider.world4u",
   "name": "World4uFree",
   "version": "1.8",
-  "description": "World4uFree — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+  "description": "World4uFree — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/world4u",
@@ -34,7 +34,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/world4u.png",
-      "description": "World4uFree — Movies & series provider adapted for LuNa from LuNa-Provider. (upstream disabled)",
+      "description": "World4uFree — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
       "enabled": false,
       "isNsfw": false
     }

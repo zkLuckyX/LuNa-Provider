@@ -2,7 +2,7 @@
   "id": "com.luna.provider.extraflix",
   "name": "ExtraFlix",
   "version": "1.1",
-  "description": "ExtraFlix — Movies & series provider adapted for LuNa from LuNa-Provider.",
+  "description": "ExtraFlix — Movies & series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/extraflix",
@@ -34,7 +34,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/extraflix.png",
-      "description": "ExtraFlix — Movies & series provider adapted for LuNa from LuNa-Provider.",
+      "description": "ExtraFlix — Movies & series addon for LuNa App by zkLuckyX.",
       "enabled": true,
       "isNsfw": false
     }

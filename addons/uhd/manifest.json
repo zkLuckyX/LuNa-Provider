@@ -2,7 +2,7 @@
   "id": "com.luna.provider.uhd",
   "name": "UHDMovies",
   "version": "2.4",
-  "description": "UHDMovies — Movies & series provider adapted for LuNa from LuNa-Provider. (may need WebView)",
+  "description": "UHDMovies — Movies & series addon for LuNa App by zkLuckyX. (may need WebView)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/uhd",
@@ -34,7 +34,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/uhd.webp",
-      "description": "UHDMovies — Movies & series provider adapted for LuNa from LuNa-Provider. (may need WebView)",
+      "description": "UHDMovies — Movies & series addon for LuNa App by zkLuckyX. (may need WebView)",
       "enabled": true,
       "isNsfw": false
     }

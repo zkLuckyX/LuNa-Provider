@@ -2,7 +2,7 @@
   "id": "com.luna.provider.autoembed",
   "name": "MultiStream",
   "version": "3.13",
-  "description": "MultiStream — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+  "description": "MultiStream — Movies & series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/autoEmbed",
@@ -33,7 +33,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/autoEmbed.png",
-      "description": "MultiStream — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "MultiStream — Movies & series addon for LuNa App by zkLuckyX.",
       "enabled": true,
       "isNsfw": false
     }

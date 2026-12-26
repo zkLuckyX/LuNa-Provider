@@ -1,8 +1,8 @@
 {
   "id": "com.luna.provider.anime",
   "name": "LuNa Provider (Anime)",
-  "description": "Anime addons adapted for LuNa by zkLuckyX.",
-  "version": "2.0.0",
+  "description": "Anime addons for LuNa App by zkLuckyX.",
+  "version": "2.1.0",
   "manifestVersion": 1,
   "url": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/repo-anime.json",
   "website": "https://github.com/zkLuckyX/LuNa-Provider",
@@ -14,7 +14,7 @@
       "id": "com.luna.provider.anikoto",
       "name": "Anikoto",
       "version": "2.4",
-      "description": "Anikoto — Anime provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "Anikoto — Anime addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/anikoto.png",
@@ -49,7 +49,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1764,
+      "bytes": 1704,
       "format": "js",
       "scriptFormat": "zangetsu"
     },
@@ -58,7 +58,7 @@
       "id": "com.luna.provider.kickassanime",
       "name": "KickAssAnime",
       "version": "1.7",
-      "description": "KickAssAnime — Anime provider adapted for LuNa from LuNa-Provider.",
+      "description": "KickAssAnime — Anime addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/kickAssAnime.png",
@@ -93,7 +93,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1776,
+      "bytes": 1748,
       "format": "js",
       "scriptFormat": "zangetsu"
     },
@@ -102,7 +102,7 @@
       "id": "com.luna.provider.animesub",
       "name": "AnimeSub+",
       "version": "2.0",
-      "description": "AnimeSub+ — Anime provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "AnimeSub+ — Anime addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://animesub.duckdns.org/assets/logo.png",
@@ -137,7 +137,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1664,
+      "bytes": 1604,
       "format": "js",
       "scriptFormat": "zangetsu"
     },
@@ -146,7 +146,7 @@
       "id": "com.luna.provider.animesalt",
       "name": "AnimeSalt",
       "version": "1.4",
-      "description": "AnimeSalt — Anime provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "AnimeSalt — Anime addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/animesalt.png",
@@ -181,7 +181,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1784,
+      "bytes": 1724,
       "format": "js",
       "scriptFormat": "zangetsu"
     },
@@ -190,7 +190,7 @@
       "id": "com.luna.provider.animeworld",
       "name": "AnimeWorld",
       "version": "1.1",
-      "description": "AnimeWorld — Anime provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "AnimeWorld — Anime addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/animeworld.png",
@@ -225,7 +225,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1801,
+      "bytes": 1741,
       "format": "js",
       "scriptFormat": "zangetsu"
     },
@@ -234,7 +234,7 @@
       "id": "com.luna.provider.kartoons",
       "name": "Kartoons",
       "version": "1.12",
-      "description": "Kartoons — Anime provider adapted for LuNa from LuNa-Provider. (may need WebView, uses defaults)",
+      "description": "Kartoons — Anime addon for LuNa App by zkLuckyX. (may need WebView)",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/kartoons.png",
@@ -269,7 +269,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1771,
+      "bytes": 1713,
       "format": "js",
       "scriptFormat": "zangetsu"
     },
@@ -278,7 +278,7 @@
       "id": "com.luna.provider.anidream",
       "name": "AniDream",
       "version": "1.7",
-      "description": "AniDream — Anime provider adapted for LuNa from LuNa-Provider.",
+      "description": "AniDream — Anime addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/aniDream.png",
@@ -313,7 +313,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1741,
+      "bytes": 1713,
       "format": "js",
       "scriptFormat": "zangetsu"
     },
@@ -322,7 +322,7 @@
       "id": "com.luna.provider.kartoons2",
       "name": "Kartoons2",
       "version": "1.02",
-      "description": "Kartoons2 — Anime provider adapted for LuNa from LuNa-Provider.",
+      "description": "Kartoons2 — Anime addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/kartoons.png",
@@ -357,7 +357,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1711,
+      "bytes": 1683,
       "format": "js",
       "scriptFormat": "zangetsu"
     },
@@ -366,7 +366,7 @@
       "id": "com.luna.provider.piratexplay",
       "name": "PirateXPlay",
       "version": "1.0",
-      "description": "PirateXPlay — Anime provider adapted for LuNa from LuNa-Provider.",
+      "description": "PirateXPlay — Anime addon for LuNa App by zkLuckyX.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/piratexplay.png",
@@ -401,7 +401,7 @@
           "idSource": "imdbId"
         }
       },
-      "bytes": 1732,
+      "bytes": 1704,
       "format": "js",
       "scriptFormat": "zangetsu"
     }

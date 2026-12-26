@@ -2,7 +2,7 @@
   "id": "com.luna.provider.torrentio",
   "name": "Torrentio",
   "version": "1.22",
-  "description": "Torrentio — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+  "description": "Torrentio — Movies & series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/torrentio",
@@ -33,7 +33,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/torrentio.png",
-      "description": "Torrentio — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "Torrentio — Movies & series addon for LuNa App by zkLuckyX.",
       "enabled": true,
       "isNsfw": false
     }

@@ -2,7 +2,7 @@
   "id": "com.luna.provider.mxplayer",
   "name": "MX Player",
   "version": "1.4",
-  "description": "MX Player — Hindi/Indian movies & series provider adapted for LuNa from LuNa-Provider.",
+  "description": "MX Player — Hindi & Indian movies/series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/mxplayer",
@@ -35,7 +35,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/mxplayer.png",
-      "description": "MX Player — Hindi/Indian movies & series provider adapted for LuNa from LuNa-Provider.",
+      "description": "MX Player — Hindi & Indian movies/series addon for LuNa App by zkLuckyX.",
       "enabled": true,
       "isNsfw": false
     }

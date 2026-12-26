@@ -2,7 +2,7 @@
   "id": "com.luna.provider.animesub",
   "name": "AnimeSub+",
   "version": "2.0",
-  "description": "AnimeSub+ — Anime provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+  "description": "AnimeSub+ — Anime addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/animesub",
@@ -31,7 +31,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://animesub.duckdns.org/assets/logo.png",
-      "description": "AnimeSub+ — Anime provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "AnimeSub+ — Anime addon for LuNa App by zkLuckyX.",
       "enabled": true,
       "isNsfw": false
     }

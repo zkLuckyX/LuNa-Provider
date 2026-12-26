@@ -2,7 +2,7 @@
   "id": "com.luna.provider.movieboxweb",
   "name": "MovieBox Web",
   "version": "2.17",
-  "description": "MovieBox Web — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+  "description": "MovieBox Web — Movies & series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/movieBoxWeb",
@@ -34,7 +34,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/movieBoxWeb.png",
-      "description": "MovieBox Web — Movies & series provider adapted for LuNa from LuNa-Provider. (uses defaults)",
+      "description": "MovieBox Web — Movies & series addon for LuNa App by zkLuckyX.",
       "enabled": true,
       "isNsfw": false
     }

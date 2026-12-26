@@ -1,4 +1,4 @@
-/* Classic ES5 polyfills and LuNa fetch bridge for Vega-to-LuNa adapter */
+/* Classic ES5 polyfills and LuNa fetch bridge for LuNa-Provider runtime */
 (function (root) {
   if (typeof root.globalThis === "undefined") {
     try {

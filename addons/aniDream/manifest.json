@@ -2,7 +2,7 @@
   "id": "com.luna.provider.anidream",
   "name": "AniDream",
   "version": "1.7",
-  "description": "AniDream — Anime provider adapted for LuNa from LuNa-Provider.",
+  "description": "AniDream — Anime addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/aniDream",
@@ -32,7 +32,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/aniDream.png",
-      "description": "AniDream — Anime provider adapted for LuNa from LuNa-Provider.",
+      "description": "AniDream — Anime addon for LuNa App by zkLuckyX.",
       "enabled": true,
       "isNsfw": false
     }
