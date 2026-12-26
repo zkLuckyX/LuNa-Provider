@@ -19,16 +19,19 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Install dependencies
+        run: npm ci || npm install --no-audit --no-fund
       - name: Validate cleaned provider source and self-hosted URLs
         run: |
           node - <<'NODE'
           const fs = require('fs');
           const path = require('path');
-          const manifest = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
-          const providers = manifest.filter(x => x.type !== 'source');
-          if (providers.length !== 72) throw new Error(`Expected 72 regular providers, found ${providers.length}`);
+          const vegaManifest = JSON.parse(fs.readFileSync('vega-manifest.json', 'utf8'));
+          if (!Array.isArray(vegaManifest)) throw new Error('vega-manifest.json must be a JSON array');
+          const providers = vegaManifest.filter(x => x.type !== 'source');
+          if (providers.length !== 72) throw new Error(`Expected 72 regular Vega providers, found ${providers.length}`);
           for (const slug of ['missav', 'xhamster', 'pornhub']) {
-            if (fs.existsSync('providers/' + slug) || fs.existsSync('dist/' + slug)) {
+            if (fs.existsSync('providers/' + slug) || fs.existsSync('dist/' + slug) || fs.existsSync('addons/' + slug)) {
               throw new Error('Adult provider remains: ' + slug);
             }
           }
@@ -37,9 +40,9 @@ jobs:
           if (ringz.includes('getRingzAdult')) throw new Error('Ringz adult catalog remains');
 
           const ownJsDelivrPrefix = 'https://cdn.jsdelivr.net/gh/zkLuckyX/LuNa-Provider@main/';
-          for (const entry of manifest) {
+          for (const entry of vegaManifest) {
             if (entry.icon && entry.icon.includes('Zenda-Cross/vega-providers')) {
-              throw new Error(`Upstream icon URL remains in manifest.json: ${entry.value}`);
+              throw new Error(`Upstream icon URL remains in vega-manifest.json: ${entry.value}`);
             }
             if (entry.icon && entry.icon.startsWith(ownJsDelivrPrefix)) {
               const rel = entry.icon.slice(ownJsDelivrPrefix.length);
@@ -50,7 +53,7 @@ jobs:
           }
 
           for (const file of [
-            'manifest.json',
+            'vega-manifest.json',
             'providers/getBaseUrl.ts',
             'providers/liveTv/sources.ts',
             'providers/durbinLive/api.ts',
@@ -76,7 +79,9 @@ jobs:
           }
           walkJs('dist');
           NODE
-      - name: Syntax-check compiled providers
+      - name: Validate LuNa repo feeds and ES5 addons
+        run: npm run validate:luna
+      - name: Syntax-check compiled Vega providers
         run: |
           find dist -type f -name '*.js' -print0 | while IFS= read -r -d '' file; do
             node --check "$file"

@@ -25,8 +25,11 @@ const loadManifest = (fileName) => {
     ? extractManifestProviders(JSON.parse(fs.readFileSync(filePath, "utf8")))
     : [];
 };
+const vegaManifestFile = fs.existsSync(path.join(__dirname, "vega-manifest.json"))
+  ? "vega-manifest.json"
+  : "manifest.json";
 const manifest = [
-  ...loadManifest("manifest.json"),
+  ...loadManifest(vegaManifestFile),
   ...loadManifest("manifest-nsfw.json"),
 ];
 const providerHeaders = new Map(providerDirs.map(name => [

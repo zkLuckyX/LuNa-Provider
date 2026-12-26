@@ -1,58 +1,73 @@
 # LuNa Provider
 
-Self-hosted Vega-compatible provider repository packaged, hosted, and maintained by **[zkLuckyX](https://github.com/zkLuckyX)**.
+Self-hosted addon repository packaged, adapted for **LuNa** (`NuvioJsRunner` / Zangetsu), and maintained by **[zkLuckyX](https://github.com/zkLuckyX)**.
 
-<a href="https://vega.8man.in/add-source?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2FzkLuckyX%2FLuNa-Provider%40main%2Fmanifest.json&name=LuNa%20Provider">
-  <img width="341" height="56" alt="Click to Add LuNa Provider" src="https://github.com/user-attachments/assets/803654a2-12e4-4331-a835-cd4846e7a6ba" />
-</a>
+## Use in LuNa App
 
-## Use from your own URLs
+Open **LuNa → Settings → Addons** and paste this URL:
 
-All provider manifests, icons, dynamic domain configs (`urls.json`), and compiled bundles (`dist/`) are served directly from `zkLuckyX/LuNa-Provider`:
+```text
+https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/manifest.json
+```
 
-| Purpose | URL |
-|---|---|
-| Vega Source (jsDelivr CDN) | `https://cdn.jsdelivr.net/gh/zkLuckyX/LuNa-Provider@main/manifest.json` |
-| Vega Source (GitHub Raw, faster updates) | `https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/manifest.json` |
-| Dynamic Base URLs (`urls.json`) | `https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/refs/heads/main/urls.json` |
-| Compiled Provider Bundles (`dist/`) | `https://cdn.jsdelivr.net/gh/zkLuckyX/LuNa-Provider@main/dist/` |
-| One-click Add to Vega | [Add LuNa Provider](https://vega.8man.in/add-source?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2FzkLuckyX%2FLuNa-Provider%40main%2Fmanifest.json&name=LuNa%20Provider) |
+All **71** Vega-adapted movie, series, and anime addons will appear and can be installed directly from this repository.
 
-> **Note:** In the Vega app, paste either the jsDelivr URL or the GitHub Raw `manifest.json` URL under **Settings → Add Source**. GitHub Raw reflects new pushes faster; jsDelivr provides CDN caching.
+### Additional LuNa feed URLs
 
-## Included Providers & Exclusions
+| Feed | URL | Count |
+|---|---|---|
+| All addons (`manifest.json`) | `https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/manifest.json` | 71 |
+| All addons (`repo.json` alias) | `https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/repo.json` | 71 |
+| Upstream-enabled only | `https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/repo-enabled.json` | 43 |
+| Movies & series | `https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/repo-movies.json` | 62 |
+| Anime | `https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/repo-anime.json` | 9 |
+| Dynamic base URLs (`urls.json`) | `https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/refs/heads/main/urls.json` | — |
 
-- **Regular providers:** **72** (`43` enabled, `29` disabled by default in `manifest.json`)
-- **Excluded adult/NSFW providers:** `missav`, `xhamster`, `pornhub`, `manifest-nsfw.json`, and Ringz's adult catalog function (`getRingzAdult`) are intentionally excluded from source, compiled output, and CI validation.
-- **Automated URL updates:** `.github/workflows/check-urls.yml` runs daily (and via manual dispatch) to check provider redirects and keep `urls.json` fresh.
+### Vega App compatibility
+
+The original Vega-format manifest array is preserved at `vega-manifest.json`:
+
+- **Vega Source (GitHub Raw):** `https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/vega-manifest.json`
+- **Vega Source (jsDelivr CDN):** `https://cdn.jsdelivr.net/gh/zkLuckyX/LuNa-Provider@main/vega-manifest.json`
+- **Compiled Vega Bundles (`dist/`):** `https://cdn.jsdelivr.net/gh/zkLuckyX/LuNa-Provider@main/dist/`
+
+## How the LuNa adapter works
+
+`build-luna.js` compiles each catalog+meta+stream provider from `providers/` into a standalone **classic ES5 Zangetsu script** (`addons/<slug>/provider.js`) plus a LuNa-valid `addons/<slug>/manifest.json`:
+
+- **Polyfills (`luna-adapter/polyfills.js`):** ES5-compatible `Object.assign`, `atob`/`btoa`, `TextEncoder`/`TextDecoder`, `Buffer`, `URL`/`URLSearchParams`, `AbortController`, `FormData`, `Promise.allSettled`, and timer fallbacks.
+- **Runtime bridge (`luna-adapter/runtime.ts`):** Wraps LuNa's bridged `fetch(url, opts) -> { status, headers, body }` into Web `Response` and `axios` (with in-memory cookie jar, JSON auto-parse, `validateStatus`, redirect `responseUrl`), `kvStore` seeded from `settings.ts` defaults, `Aes.sha1`, real `cheerio` (bundled only for providers that use it), and maps `catalog`/`getPosts`/`getSearchPosts`/`getMeta`/`getEpisodes`/`getStream` to `getInfo`/`getHome`/`getHomePage`/`search`/`getDetail`/`getEpisodes`/`getVideoSources`.
+- **Automatic domain fallback:** Embeds the latest `urls.json` snapshot as a fallback when live fetching `urls.json` fails.
+
+## Included Providers, Exclusions & Honest Compatibility Notes
+
+- **71 LuNa addons** (`43` upstream-enabled, `28` upstream-disabled; stream-only `moviesApi` is excluded from `addons/` because it has no catalog/posts/meta).
+- **72 regular Vega providers** in `vega-manifest.json` and `dist/`.
+- **Excluded adult/NSFW providers:** `missav`, `xhamster`, `pornhub`, `manifest-nsfw.json`, and Ringz's `getRingzAdult` remain excluded from source, compiled output, LuNa addons, and CI validation.
+- **Per-addon runtime report:** See [addons/compatibility.json](addons/compatibility.json).
+- **Known limits in headless JS sandboxes:**
+  - **14 providers** reference `openWebView` for interactive Cloudflare/WAF/login challenges (`cncverse`, `1cinevood`, `katmovies`, `mod`, `uhd`, `mkvDrama`, `movies4u`, `kmMovies`, `zeefliz`, `primewire`, `animetsu`, `cinefreak`, `everything`, `kartoons`). Without interactive WebView challenge solving in LuNa's JS runner, Cloudflare-protected domains can return HTTP 403.
+  - **P2P/Debrid providers** (`torrentio`, `animesub`) return magnet/P2P torrent streams unless configured with a Debrid API key.
+  - **Third-party uptime:** External sites rotate domains, rate-limit IPs, or geo-block titles; `.github/workflows/check-urls.yml` refreshes `urls.json` daily.
+  - `movieBox` and `mkvDrama` keep calling their existing external `worker.zendax.me` runtime endpoint.
 
 ## Credits & Upstream Attribution
 
-This repository is packaged, organized, configured for self-hosting, and maintained under the **LuNa Provider** name by **[zkLuckyX](https://github.com/zkLuckyX)**. Downstream credit covers packaging, branding, self-hosted URL configuration, adult-provider exclusion, CI maintenance, and hosting. It does not claim original authorship of upstream provider implementations.
+This repository is packaged, adapted for LuNa, configured for self-hosting, and maintained under the **LuNa Provider** name by **[zkLuckyX](https://github.com/zkLuckyX)**. Downstream credit covers packaging, branding, the Vega-to-LuNa ES5 adapter, self-hosted URL configuration, adult-provider exclusion, CI maintenance, and hosting. It does not claim original authorship of upstream provider implementations.
 
 - Upstream provider source: [Zenda-Cross/vega-providers](https://github.com/Zenda-Cross/vega-providers) (declares the ISC license in `package.json`).
 - See [UPSTREAM_ATTRIBUTION.md](UPSTREAM_ATTRIBUTION.md) for details.
-- Note: `movieBox` and `mkvDrama` retain their existing external `worker.zendax.me` runtime endpoint so those providers continue functioning.
-
-## Runtime Compatibility Note
-
-These providers implement the **Vega provider contract** (`providerContext` with `axios`, `cheerio`, `kvStore`, and compiled `dist/<provider>/*.js` modules). They are not Aperture/`repo.json` Zangetsu addons and should only be loaded in Vega-compatible runtimes unless converted and tested individually.
 
 ## DMCA Notice
 
-We issue this notice to clarify that this repository operates like standard web browsers by retrieving video files from the Internet and does not, by itself, contravene the Digital Millennium Copyright Act (17 U.S.C. §§ 1201–1205, 17 U.S.C. § 512) or other applicable law. Any content accessed through this addon is provided by third-party websites or file hosts and is not hosted, controlled, or maintained on this repository. Pursuant to the DMCA, copyright owners seeking removal of infringing material should follow the notice-and-takedown procedures set forth in 17 U.S.C. §§ 1201–1205, 17 U.S.C. § 512. If you believe any content accessed via the addon infringed intellectual property rights, please direct your complaints to the hosting websites or file hosts rather than to this repository.
+This repository operates like a standard web browser by retrieving links from third-party websites and does not host, control, or maintain any media files. Copyright owners seeking removal should follow DMCA notice-and-takedown procedures (17 U.S.C. §§ 1201–1205, 17 U.S.C. § 512) with the respective hosting websites or file hosts.
 
-## Documentation
-
-- [DRM configuration, examples, and platform limits](docs/provider-drm.md)
-- [Provider capabilities & catalog extensions](docs/provider-capabilities.md)
-- [Hold to preview](docs/hold-to-preview.md)
-- [Create a Vega Provider skill](.agents/skills/create-vega-provider/SKILL.md)
-
-## Development & Building
+## Building & Validating Locally
 
 ```bash
 npm ci || npm install --no-audit --no-fund
-npm run build
+npm run build        # Vega dist/ bundles
+npm run build:luna   # LuNa ES5 addons/ + manifest.json + repo*.json
+npm run validate:luna
 npm run test:unit
 ```

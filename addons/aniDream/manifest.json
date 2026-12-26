@@ -1,0 +1,56 @@
+{
+  "id": "com.luna.provider.anidream",
+  "name": "AniDream",
+  "version": "1.7",
+  "description": "AniDream — Anime provider adapted for LuNa from LuNa-Provider.",
+  "type": "PROVIDER_REPO",
+  "ecosystem": "luna",
+  "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/aniDream",
+  "websiteUrl": "https://anidream.to",
+  "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/aniDream.png",
+  "types": [
+    "anime"
+  ],
+  "capabilities": [
+    "catalog",
+    "meta",
+    "stream",
+    "providers",
+    "skip_segments"
+  ],
+  "providers": [
+    {
+      "id": "aniDream",
+      "name": "AniDream",
+      "types": [
+        "anime"
+      ],
+      "languages": [
+        "en"
+      ],
+      "url": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/aniDream/provider.js",
+      "format": "js",
+      "scriptFormat": "zangetsu",
+      "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/aniDream.png",
+      "description": "AniDream — Anime provider adapted for LuNa from LuNa-Provider.",
+      "enabled": true,
+      "isNsfw": false
+    }
+  ],
+  "skipTimings": {
+    "provider": "theintrodb",
+    "baseUrl": "https://api.theintrodb.org/v4",
+    "pathTemplate": "/media?tmdb_id={tmdbId}&season={season}&episode={episode}",
+    "moviePathTemplate": "/media?tmdb_id={tmdbId}",
+    "idSource": "tmdbId",
+    "fallback": {
+      "provider": "introdb",
+      "baseUrl": "https://api.introdb.app",
+      "pathTemplate": "/segments?imdb_id={imdbId}&season={season}&episode={episode}",
+      "moviePathTemplate": "/segments?imdb_id={imdbId}&is_movie=true",
+      "idSource": "imdbId"
+    }
+  },
+  "supportsDirectDownload": true,
+  "isNsfw": false
+}

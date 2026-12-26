@@ -1,0 +1,58 @@
+{
+  "id": "com.luna.provider.movies4u",
+  "name": "Movies4U",
+  "version": "1.34",
+  "description": "Movies4U — Movies & series provider adapted for LuNa from LuNa-Provider. (may need WebView, uses defaults)",
+  "type": "PROVIDER_REPO",
+  "ecosystem": "luna",
+  "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/movies4u",
+  "websiteUrl": "https://movies4u.fly",
+  "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/movies4u.png",
+  "types": [
+    "movie",
+    "series"
+  ],
+  "capabilities": [
+    "catalog",
+    "meta",
+    "stream",
+    "providers",
+    "skip_segments"
+  ],
+  "providers": [
+    {
+      "id": "movies4u",
+      "name": "Movies4U",
+      "types": [
+        "movie",
+        "series"
+      ],
+      "languages": [
+        "en"
+      ],
+      "url": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/movies4u/provider.js",
+      "format": "js",
+      "scriptFormat": "zangetsu",
+      "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/movies4u.png",
+      "description": "Movies4U — Movies & series provider adapted for LuNa from LuNa-Provider. (may need WebView, uses defaults)",
+      "enabled": true,
+      "isNsfw": false
+    }
+  ],
+  "skipTimings": {
+    "provider": "theintrodb",
+    "baseUrl": "https://api.theintrodb.org/v4",
+    "pathTemplate": "/media?tmdb_id={tmdbId}&season={season}&episode={episode}",
+    "moviePathTemplate": "/media?tmdb_id={tmdbId}",
+    "idSource": "tmdbId",
+    "fallback": {
+      "provider": "introdb",
+      "baseUrl": "https://api.introdb.app",
+      "pathTemplate": "/segments?imdb_id={imdbId}&season={season}&episode={episode}",
+      "moviePathTemplate": "/segments?imdb_id={imdbId}&is_movie=true",
+      "idSource": "imdbId"
+    }
+  },
+  "supportsDirectDownload": true,
+  "isNsfw": false
+}

@@ -1,11 +1,10 @@
 # LuNa Provider — Status
 
-- Downstream packaging, branding, self-hosting, CI, and maintenance credit: **zkLuckyX**.
+- Downstream packaging, Vega-to-LuNa ES5 adapter, branding, self-hosting, CI, and maintenance credit: **zkLuckyX**.
 - Upstream provider implementation source: **Zenda-Cross/vega-providers** (ISC license declared in `package.json`).
-- Regular provider entries retained: **72** (`43` enabled, `29` disabled in `manifest.json`; entry 0 is the `LuNa Provider (zkLuckyX)` source marker).
-- Dedicated adult/NSFW providers excluded: **MissAV, xHamster, and Pornhub**; `manifest-nsfw.json`, `tests/missav-request.test.cjs`, and Ringz's `getRingzAdult` function remain removed.
-- Self-hosted URLs: `manifest.json` icons, `providers/getBaseUrl.ts`, `providers/liveTv/sources.ts`, `providers/durbinLive/api.ts`, and `tests/provider-test-context.js` point to `zkLuckyX/LuNa-Provider`, and `.github/workflows/check-urls.yml` keeps `urls.json` refreshed daily.
-
-## Runtime compatibility
-
-This repository serves **Vega-compatible** providers from `zkLuckyX/LuNa-Provider` (`manifest.json`, `urls.json`, `assets/`, and `dist/`). It is not an Aperture/`repo.json` Zangetsu feed; do not register it as an Aperture addon index unless per-provider adapters are written and verified.
+- **LuNa repo index:** `manifest.json` (and `repo.json`) exposes **71** Zangetsu ES5 addons (`43` upstream-enabled, `28` upstream-disabled; stream-only `moviesApi` skipped from `addons/`). Additional feeds: `repo-enabled.json` (43), `repo-movies.json` (62), `repo-anime.json` (9).
+- **Vega compatibility:** Preserved at `vega-manifest.json` (**72** regular providers, `43` enabled / `29` disabled) and `dist/`.
+- **Adult/NSFW exclusion:** MissAV, xHamster, Pornhub, `manifest-nsfw.json`, `tests/missav-request.test.cjs`, and Ringz's `getRingzAdult` remain removed from source, `dist/`, and `addons/`.
+- **Automated URL updates:** `.github/workflows/check-urls.yml` refreshes `urls.json` daily.
+- **Validation:** `npm run validate:luna` verifies all 71 addon manifests against LuNa's schema, checks strict ES5 syntax, and loads every `provider.js` inside a bare `NuvioJsRunner`-like VM sandbox.
+- **Runtime limits:** See `addons/compatibility.json`. Providers relying on interactive `openWebView` Cloudflare/WAF/login challenges, P2P/Debrid magnet streams, or dead/rate-limited third-party sites may fail in headless JS sandboxes.
