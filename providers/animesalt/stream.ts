@@ -1,6 +1,8 @@
 import { Stream, ProviderContext } from "../types";
+import { attachHlsDownloadOptions } from "../hlsDownloadOptions";
 import { abyssExtractor } from "../extractors/abbasy";
 import { resolveFlixCloudMkv } from "../extractors/flixcloud";
+import { megaPlayExtractor } from "../extractors/megaplay";
 import { zypterExtractor } from "../extractors/zypter";
 import {
   buildHtmlHeaders,
@@ -77,6 +79,7 @@ const ABYSS_MARKERS = [
 const isZypterUrl = (u: string) => ZYPTER_HOSTS.some((h) => u.includes(h));
 const isAbyssUrl = (u: string) => ABYSS_MARKERS.some((m) => u.includes(m));
 const isPlyrWrapper = (u: string) => u.includes("player.php?data=");
+const isMegaPlayUrl = (u: string) => /megaplay(?:-\d+)?\./i.test(u);
 
 function extractDataParam(playerUrl: string): string | null {
   try {
@@ -327,6 +330,15 @@ async function extractNextJsServers(
           providerContext,
         ),
       );
+    } else if (isMegaPlayUrl(candidateUrl)) {
+      otherTasks.push(
+        megaPlayExtractor(candidateUrl, {
+          providerContext,
+          signal,
+          referer: `${target.origin}/`,
+          serverName: formatServerLabel(serverObj, "MegaPlay"),
+        }),
+      );
     } else if (isAbyssUrl(candidateUrl)) {
       otherTasks.push(
         abyssExtractor(
@@ -515,40 +527,70 @@ export const getStream = async function ({
   const { axios, cheerio, commonHeaders: headers } = providerContext;
   const activeSignal = signal || new AbortController().signal;
 
-  const defaultBaseUrl = await resolveAnimeSaltBaseUrl();
-  const target = parseAnimeSaltTarget(url, defaultBaseUrl);
-  if (target) {
-    const nextStreams = await extractNextJsServers(
-      url,
-      target,
-      activeSignal,
-      providerContext,
-    );
-    if (nextStreams.length > 0) {
-      return nextStreams;
+  const resolveRawStreams = async (): Promise<Stream[]> => {
+    const defaultBaseUrl = await resolveAnimeSaltBaseUrl();
+    const target = parseAnimeSaltTarget(url, defaultBaseUrl);
+    if (target) {
+      const nextStreams = await extractNextJsServers(
+        url,
+        target,
+        activeSignal,
+        providerContext,
+      );
+      if (nextStreams.length > 0) {
+        return nextStreams;
+      }
     }
-  }
 
-  if (
-    url.includes("/episode/") ||
-    url.includes("/movies/") ||
-    url.includes("/movie/")
-  ) {
-    return getEpisodeStreams({ url, providerContext });
-  }
+    if (
+      url.includes("/episode/") ||
+      url.includes("/movies/") ||
+      url.includes("/movie/")
+    ) {
+      return getEpisodeStreams({ url, providerContext });
+    }
 
-  if (isPlyrWrapper(url)) {
-    return plyrWrapperExtractor(
-      url,
-      activeSignal,
-      axios,
-      cheerio,
-      headers,
-      providerContext,
-    );
-  }
+    if (isPlyrWrapper(url)) {
+      return plyrWrapperExtractor(
+        url,
+        activeSignal,
+        axios,
+        cheerio,
+        headers,
+        providerContext,
+      );
+    }
 
-  if (isZypterUrl(url)) {
+    if (isZypterUrl(url)) {
+      return zypterExtractor(
+        url,
+        activeSignal,
+        axios,
+        cheerio,
+        headers,
+        providerContext,
+      );
+    }
+
+    if (isMegaPlayUrl(url)) {
+      return megaPlayExtractor(url, {
+        providerContext,
+        signal: activeSignal,
+        referer: `${defaultBaseUrl}/`,
+      });
+    }
+
+    if (isAbyssUrl(url)) {
+      return abyssExtractor(
+        url,
+        activeSignal,
+        axios,
+        cheerio,
+        headers,
+        providerContext,
+      );
+    }
+
     return zypterExtractor(
       url,
       activeSignal,
@@ -557,25 +599,8 @@ export const getStream = async function ({
       headers,
       providerContext,
     );
-  }
+  };
 
-  if (isAbyssUrl(url)) {
-    return abyssExtractor(
-      url,
-      activeSignal,
-      axios,
-      cheerio,
-      headers,
-      providerContext,
-    );
-  }
-
-  return zypterExtractor(
-    url,
-    activeSignal,
-    axios,
-    cheerio,
-    headers,
-    providerContext,
-  );
+  const streams = await resolveRawStreams();
+  return attachHlsDownloadOptions(streams, axios, activeSignal);
 };

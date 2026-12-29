@@ -275,3 +275,69 @@ test("HLS master playlist expands muxed variants and preserves separate-audio ma
   await provider.getVideoSources(audioUrl);
   assert.equal(fetchCount, before);
 });
+
+test("provider downloadOptions are preserved and muxed variants expand without re-fetching", async () => {
+  let fetched = 0;
+  const { createLunaProvider } = await loadRuntime(async () => {
+    fetched++;
+    return { status: 500, headers: {}, body: "" };
+  });
+
+  const provider = createLunaProvider({
+    meta: { display_name: "DL", value: "dl", version: "1.0", type: "global" },
+    logoUrl: "",
+    defaultBaseUrl: "https://example.com",
+    urlsFallback: {},
+    catalogMod: { catalog: [] },
+    postsMod: {},
+    metaMod: {},
+    streamMod: {
+      getStream: async ({ link }) => {
+        if (link === "muxed") {
+          return [
+            {
+              server: "Srv",
+              link: "https://cdn.example.com/muxed/master.m3u8",
+              type: "m3u8",
+              downloadOptions: [
+                { id: "1080p", quality: "1080p", link: "https://cdn.example.com/muxed/1080.m3u8", type: "m3u8" },
+                { id: "720p", quality: "720p", link: "https://cdn.example.com/muxed/720.m3u8", type: "m3u8" },
+              ],
+            },
+          ];
+        }
+        return [
+          {
+            server: "Multi",
+            link: "https://cdn.example.com/multi/master.m3u8",
+            type: "m3u8",
+            downloadOptions: [
+              {
+                id: "1080p-hin",
+                quality: "1080p",
+                audio: "Hindi",
+                link: "https://cdn.example.com/multi/1080.m3u8",
+                audioLink: "https://cdn.example.com/multi/hin.m3u8",
+                type: "m3u8",
+              },
+            ],
+          },
+        ];
+      },
+    },
+  });
+
+  const muxed = await provider.getVideoSources("muxed");
+  assert.equal(muxed.length, 3);
+  assert.deepEqual(
+    Array.from(muxed, (x) => x.quality),
+    ["1080p", "720p", "auto"],
+  );
+  assert.equal(muxed[2].downloadOptions.length, 2);
+
+  const split = await provider.getVideoSources("split");
+  assert.equal(split.length, 1);
+  assert.equal(split[0].downloadOptions[0].audioLink, "https://cdn.example.com/multi/hin.m3u8");
+  assert.match(split[0].label, /\[1080p\]/);
+  assert.equal(fetched, 0);
+});

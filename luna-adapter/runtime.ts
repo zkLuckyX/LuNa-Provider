@@ -1522,6 +1522,29 @@ export function createLunaProvider(cfg: LunaProviderModules) {
               label: label,
             };
             if (s.drm && typeof s.drm === "object") mapped.drm = s.drm;
+            if (Array.isArray(s.downloadOptions) && s.downloadOptions.length > 0) {
+              const validOpts = s.downloadOptions.filter(
+                (opt: any) =>
+                  opt &&
+                  (!opt.link || /^https?:\/\//i.test(String(opt.link))) &&
+                  (!opt.audioLink || /^https?:\/\//i.test(String(opt.audioLink))),
+              );
+              if (validOpts.length > 0) {
+                mapped.downloadOptions = validOpts;
+                const qSet: string[] = [];
+                for (let o = 0; o < validOpts.length; o++) {
+                  const qn = normalizeQuality(validOpts[o].quality);
+                  if (qn !== "auto" && qSet.indexOf(qn) === -1) qSet.push(qn);
+                }
+                if (qSet.length > 0) {
+                  qSet.sort((a, b) => qualityScore(b) - qualityScore(a));
+                  const qStr = qSet.join("/");
+                  if (mapped.label.indexOf(qStr) === -1) {
+                    mapped.label = mapped.label + " [" + qStr + "]";
+                  }
+                }
+              }
+            }
             baseOut.push(mapped);
           }
         }
@@ -1529,10 +1552,16 @@ export function createLunaProvider(cfg: LunaProviderModules) {
           throw new Error(cfg.meta.display_name + ": no playable streams resolved");
         }
 
-        // Expand up to 3 adaptive HLS master playlists so users get explicit quality choices when safe.
+        // Expand up to 3 adaptive HLS master playlists that lack provider-supplied downloadOptions.
         // Separate #EXT-X-MEDIA:TYPE=AUDIO playlists stay intact to avoid silent video.
         const hlsCandidates = baseOut
-          .filter((item) => item.container === "hls" && item.quality === "auto" && !item.drm)
+          .filter(
+            (item) =>
+              item.container === "hls" &&
+              item.quality === "auto" &&
+              !item.drm &&
+              !(Array.isArray(item.downloadOptions) && item.downloadOptions.length > 0),
+          )
           .slice(0, 3);
 
         return Promise.all(
@@ -1548,6 +1577,30 @@ export function createLunaProvider(cfg: LunaProviderModules) {
           ),
         ).then((expansions) => {
           const finalItems: any[] = baseOut.slice();
+          // Also surface muxed downloadOptions (without separate audioLink) as standalone quality entries.
+          for (let b = 0; b < baseOut.length; b++) {
+            const item = baseOut[b];
+            if (!Array.isArray(item.downloadOptions) || item.quality !== "auto") continue;
+            const hasAudioSplit = item.downloadOptions.some((opt: any) => Boolean(opt && opt.audioLink));
+            if (hasAudioSplit) continue;
+            for (let o = 0; o < item.downloadOptions.length; o++) {
+              const opt = item.downloadOptions[o];
+              const optUrl = opt && opt.link ? String(opt.link) : "";
+              const optQ = normalizeQuality(opt && opt.quality);
+              if (!optUrl || !/^https?:\/\//i.test(optUrl) || optQ === "auto" || seen[optUrl]) continue;
+              seen[optUrl] = 1;
+              finalItems.push({
+                url: optUrl,
+                quality: optQ,
+                container: detectContainer(opt.type || item.container, optUrl),
+                headers: item.headers,
+                kind: item.kind,
+                audioLang: opt.audio ? String(opt.audio) : item.audioLang,
+                subtitles: item.subtitles,
+                label: item.label.replace(/\s+\[[^\]]+\]$/, "") + " " + optQ + " (" + detectContainer(opt.type || item.container, optUrl).toUpperCase() + ")",
+              });
+            }
+          }
           for (let e = 0; e < expansions.length; e++) {
             const { item, parsed } = expansions[e];
             if (!parsed.variants || parsed.variants.length === 0) continue;

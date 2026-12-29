@@ -1,12 +1,12 @@
 {
   "id": "com.luna.provider.kmmovies",
   "name": "KmMovies",
-  "version": "2.36.2",
-  "description": "KmMovies — Movies & series addon for LuNa App by zkLuckyX. (disabled by default, may need WebView)",
+  "version": "2.38.2",
+  "description": "KmMovies — Movies & series addon for LuNa App by zkLuckyX. (may need WebView)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/kmMovies",
-  "websiteUrl": "https://kmmovies.quest",
+  "websiteUrl": "https://kmmovies.homes",
   "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/kmMovies.png",
   "types": [
     "movie",
@@ -34,8 +34,8 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/kmMovies.png",
-      "description": "KmMovies — Movies & series addon for LuNa App by zkLuckyX. (disabled by default, may need WebView)",
-      "enabled": false,
+      "description": "KmMovies — Movies & series addon for LuNa App by zkLuckyX. (may need WebView)",
+      "enabled": true,
       "isNsfw": false
     }
   ],

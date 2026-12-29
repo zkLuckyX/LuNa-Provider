@@ -1,12 +1,12 @@
 {
   "id": "com.luna.provider.drive",
   "name": "MoviesDrive",
-  "version": "2.32.2",
+  "version": "2.33.2",
   "description": "MoviesDrive — Movies & series addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/drive",
-  "websiteUrl": "https://new7.moviesdrive.cyou",
+  "websiteUrl": "https://new8.moviesdrive.cyou",
   "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/drive.png",
   "types": [
     "movie",
