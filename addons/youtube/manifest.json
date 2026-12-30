@@ -2,14 +2,13 @@
   "id": "com.luna.provider.youtube",
   "name": "YouTube",
   "version": "1.5.2",
-  "description": "YouTube — Movies & series addon for LuNa App by zkLuckyX.",
+  "description": "YouTube — Online video addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/youtube",
   "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/youtube.png",
   "types": [
-    "movie",
-    "series"
+    "video"
   ],
   "capabilities": [
     "catalog",
@@ -23,8 +22,7 @@
       "id": "youtube",
       "name": "YouTube",
       "types": [
-        "movie",
-        "series"
+        "video"
       ],
       "languages": [
         "en"
@@ -33,7 +31,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/youtube.png",
-      "description": "YouTube — Movies & series addon for LuNa App by zkLuckyX.",
+      "description": "YouTube — Online video addon for LuNa App by zkLuckyX.",
       "enabled": true,
       "isNsfw": false
     }

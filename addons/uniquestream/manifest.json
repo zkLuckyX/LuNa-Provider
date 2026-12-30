@@ -2,14 +2,13 @@
   "id": "com.luna.provider.uniquestream",
   "name": "AnimeStream",
   "version": "1.2.2",
-  "description": "AnimeStream — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
+  "description": "AnimeStream — Anime addon for LuNa App by zkLuckyX. (disabled by default)",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/uniquestream",
   "logoUrl": "",
   "types": [
-    "movie",
-    "series"
+    "anime"
   ],
   "capabilities": [
     "catalog",
@@ -23,8 +22,7 @@
       "id": "uniquestream",
       "name": "AnimeStream",
       "types": [
-        "movie",
-        "series"
+        "anime"
       ],
       "languages": [
         "en"
@@ -33,7 +31,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "",
-      "description": "AnimeStream — Movies & series addon for LuNa App by zkLuckyX. (disabled by default)",
+      "description": "AnimeStream — Anime addon for LuNa App by zkLuckyX. (disabled by default)",
       "enabled": false,
       "isNsfw": false
     }

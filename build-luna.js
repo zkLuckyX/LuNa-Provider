@@ -12,7 +12,18 @@ const REGISTRY_PATH = path.join(PROVIDERS_DIR, "registry.json");
 const MANIFEST_PATH = path.join(ROOT, "manifest.json");
 const URLS_PATH = path.join(ROOT, "urls.json");
 const POLYFILLS_PATH = path.join(ROOT, "luna-adapter", "polyfills.js");
-const REPO_VERSION = "2.3.0";
+const REPO_VERSION = "2.3.1";
+
+const PURE_ANIME_SLUGS = new Set([
+  "rareanimes",
+  "hianime",
+  "animetsu",
+  "tokyoinsider",
+  "uniquestream",
+]);
+const LIVE_SLUGS = new Set(["livetv", "durbinlive", "livetgtv"]);
+const VIDEO_SLUGS = new Set(["youtube"]);
+const MIXED_ANIMATION_SLUGS = new Set(["kartoons", "kartoons2", "piratexplay"]);
 
 const SKIP_MINIFY = process.env.SKIP_MINIFY === "true";
 
@@ -89,20 +100,30 @@ function mapLangs(sourceType) {
   return ["en"];
 }
 
-function mapTypes(sourceType) {
-  if (sourceType === "anime") return ["anime"];
+function mapTypes(sourceType, slug) {
+  const key = String(slug || "").toLowerCase();
+  if (LIVE_SLUGS.has(key)) return ["live"];
+  if (VIDEO_SLUGS.has(key)) return ["video"];
+  if (MIXED_ANIMATION_SLUGS.has(key)) return ["anime", "movie", "series"];
+  if (PURE_ANIME_SLUGS.has(key) || sourceType === "anime") return ["anime"];
   return ["movie", "series"];
 }
 
 function buildDescription(entry, flags) {
-  const typeLabel =
-    entry.type === "anime"
-      ? "Anime"
-      : entry.type === "india"
-        ? "Hindi & Indian movies/series"
-        : entry.type === "italy"
-          ? "Italian movies & series"
-          : "Movies & series";
+  const key = String(entry.value || "").toLowerCase();
+  const typeLabel = LIVE_SLUGS.has(key)
+    ? "Live TV & sports"
+    : VIDEO_SLUGS.has(key)
+      ? "Online video"
+      : MIXED_ANIMATION_SLUGS.has(key)
+        ? "Anime, cartoons & movies"
+        : PURE_ANIME_SLUGS.has(key) || entry.type === "anime"
+          ? "Anime"
+          : entry.type === "india"
+            ? "Hindi & Indian movies/series"
+            : entry.type === "italy"
+              ? "Italian movies & series"
+              : "Movies & series";
   const notes = [];
   if (entry.disabled) notes.push("disabled by default");
   if (flags.usesOpenWebView) notes.push("may need WebView");
@@ -291,7 +312,7 @@ async function bundleProvider(entry, urlsMap, polyfillsEs5, cheerioCache) {
   const scriptPath = path.join(addonDir, "provider.js");
   fs.writeFileSync(scriptPath, finalScript, "utf8");
 
-  const types = mapTypes(entry.type);
+  const types = mapTypes(entry.type, entry.value);
   const languages = mapLangs(entry.type);
   const description = buildDescription(entry, {
     ...flags,
@@ -454,7 +475,9 @@ async function main() {
 
   const generatedAt = new Date().toISOString().slice(0, 10);
   const enabledAddons = builtAddons.filter((a) => a.enabled);
-  const movieAddons = builtAddons.filter((a) => !a.types.includes("anime"));
+  const movieAddons = builtAddons.filter(
+    (a) => a.types.includes("movie") || a.types.includes("series"),
+  );
   const animeAddons = builtAddons.filter((a) => a.types.includes("anime"));
 
   const manifestFeed = buildRepoFeed({

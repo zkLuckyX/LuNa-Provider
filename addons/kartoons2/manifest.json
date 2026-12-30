@@ -2,13 +2,15 @@
   "id": "com.luna.provider.kartoons2",
   "name": "Kartoons2",
   "version": "1.03.2",
-  "description": "Kartoons2 — Anime addon for LuNa App by zkLuckyX.",
+  "description": "Kartoons2 — Anime, cartoons & movies addon for LuNa App by zkLuckyX.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/kartoons2",
   "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/kartoons.png",
   "types": [
-    "anime"
+    "anime",
+    "movie",
+    "series"
   ],
   "capabilities": [
     "catalog",
@@ -22,7 +24,9 @@
       "id": "kartoons2",
       "name": "Kartoons2",
       "types": [
-        "anime"
+        "anime",
+        "movie",
+        "series"
       ],
       "languages": [
         "en"
@@ -31,7 +35,7 @@
       "format": "js",
       "scriptFormat": "zangetsu",
       "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/kartoons.png",
-      "description": "Kartoons2 — Anime addon for LuNa App by zkLuckyX.",
+      "description": "Kartoons2 — Anime, cartoons & movies addon for LuNa App by zkLuckyX.",
       "enabled": true,
       "isNsfw": false
     }

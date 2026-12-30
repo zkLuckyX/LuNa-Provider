@@ -6,7 +6,7 @@
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/addons/kmMovies",
-  "websiteUrl": "https://kmmovies.homes",
+  "websiteUrl": "https://kmmovies.guru",
   "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/assets/kmMovies.png",
   "types": [
     "movie",

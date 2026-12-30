@@ -368,7 +368,12 @@ function createWebFetch(
         fetchOpts.body = String(opts.body);
       }
     }
-    if (opts.redirect) fetchOpts.redirect = opts.redirect;
+    if (opts.redirect) {
+      fetchOpts.redirect = opts.redirect;
+      if (String(opts.redirect).toLowerCase() === "manual") {
+        fetchOpts.followRedirects = false;
+      }
+    }
 
     const fallbackUrlsJson = () => {
       if (/raw\.githubusercontent\.com\/zkLuckyX\/LuNa-Provider\/(?:refs\/heads\/)?main\/urls\.json/i.test(url)) {
@@ -738,6 +743,36 @@ function resolveStreamQuality(s: any, target?: EpSourceRef): string {
   return "auto";
 }
 
+function inferAudioLang(s: any): string {
+  const raw = [
+    s && s.audio,
+    s && s.language,
+    s && s.lang,
+    s && s.server,
+    s && s.tag,
+    Array.isArray(s && s.tags) ? s.tags.join(" ") : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+  if (!raw) return "";
+  const lower = raw.toLowerCase();
+  if (/\bdual[\s._-]*audio\b|\bmulti[\s._-]*audio\b/.test(lower)) return "multi";
+  if (/\bhindi\b|\bhin\b/.test(lower)) return "hi";
+  if (/\benglish\b|\beng\b/.test(lower)) return "en";
+  if (/\bjapanese\b|\bjpn\b|\bjp\b/.test(lower)) return "ja";
+  if (/\btamil\b|\btam\b/.test(lower)) return "ta";
+  if (/\btelugu\b|\btel\b/.test(lower)) return "te";
+  if (/\bmalayalam\b|\bmal\b/.test(lower)) return "ml";
+  if (/\bkannada\b|\bkan\b/.test(lower)) return "kn";
+  if (/\bbengali\b|\bban\b|\bbangla\b/.test(lower)) return "bn";
+  if (/\bkorean\b|\bkor\b/.test(lower)) return "ko";
+  if (/\bspanish\b|\bspa\b/.test(lower)) return "es";
+  if (/\bfrench\b|\bfre\b/.test(lower)) return "fr";
+  if (/\bdub(?:bed)?\b/.test(lower)) return "dub";
+  if (/\bsub(?:bed)?\b/.test(lower)) return "sub";
+  return "";
+}
+
 function parseHlsMasterVariants(
   body: string,
   masterUrl: string,
@@ -1008,7 +1043,24 @@ export function createLunaProvider(cfg: LunaProviderModules) {
     return Promise.resolve([]);
   }
 
-  const isAnimeProvider = cfg.meta.type === "anime";
+  const slugLower = String(cfg.meta.value || "").toLowerCase();
+  const isPureAnimeSlug =
+    slugLower === "rareanimes" ||
+    slugLower === "hianime" ||
+    slugLower === "animetsu" ||
+    slugLower === "tokyoinsider" ||
+    slugLower === "uniquestream";
+  const isLiveSlug =
+    slugLower === "livetv" ||
+    slugLower === "durbinlive" ||
+    slugLower === "livetgtv";
+  const isVideoSlug = slugLower === "youtube";
+  const isMixedAnimationSlug =
+    slugLower === "kartoons" ||
+    slugLower === "kartoons2" ||
+    slugLower === "piratexplay";
+  const isAnimeProvider =
+    (cfg.meta.type === "anime" && !isMixedAnimationSlug) || isPureAnimeSlug;
   const sourceId =
     typeof g.__SOURCE_ID !== "undefined" && g.__SOURCE_ID
       ? String(g.__SOURCE_ID)
@@ -1021,9 +1073,13 @@ export function createLunaProvider(cfg: LunaProviderModules) {
         ? "series"
         : p.type === "movie"
           ? "movie"
-          : isAnimeProvider
-            ? "anime"
-            : "movie";
+          : isLiveSlug
+            ? "live"
+            : isVideoSlug
+              ? "video"
+              : isAnimeProvider
+                ? "anime"
+                : "movie";
     const item: any = {
       id: String(p.link),
       title: cleanMainTitle(p.title),
@@ -1081,7 +1137,7 @@ export function createLunaProvider(cfg: LunaProviderModules) {
       lang: mapLang(cfg.meta.type),
       baseUrl: cfg.defaultBaseUrl || "https://github.com/zkLuckyX/LuNa-Provider",
       logo: cfg.logoUrl || "",
-      type: isAnimeProvider ? "anime" : "movie",
+      type: isLiveSlug ? "live" : isVideoSlug ? "video" : isAnimeProvider ? "anime" : "movie",
       version: cfg.meta.version || "1.0.0",
       skipTimings: {
         provider: "theintrodb",
@@ -1517,7 +1573,7 @@ export function createLunaProvider(cfg: LunaProviderModules) {
               container: container,
               headers: s.headers && typeof s.headers === "object" ? s.headers : {},
               kind: "sub",
-              audioLang: "",
+              audioLang: inferAudioLang(s),
               subtitles: subtitles,
               label: label,
             };
