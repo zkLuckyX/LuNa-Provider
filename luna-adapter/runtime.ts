@@ -268,12 +268,14 @@ function createWebFetch(
     headersMap: Record<string, string>,
     bodyText: string,
     statusText?: string,
+    errorText?: string,
   ) {
     cookieJar.save(url, headersMap);
     return {
       ok: status >= 200 && status < 300,
       status: status,
       statusText: statusText || "",
+      error: errorText || "",
       url: url,
       headers: {
         get(name: string) {
@@ -300,7 +302,7 @@ function createWebFetch(
         return Promise.resolve(stringToBytes(bodyText));
       },
       clone() {
-        return makeResponse(url, status, headersMap, bodyText, statusText);
+        return makeResponse(url, status, headersMap, bodyText, statusText, errorText);
       },
     };
   }
@@ -403,10 +405,15 @@ function createWebFetch(
           return res.text().then((txt: string) => {
             const finalUrl = res.url || url;
             const status = typeof res.status === "number" ? res.status : 200;
+            const errTxt = res.error ? String(res.error) : "";
+            if (status >= 400 || status === 0) {
+              const fb = fallbackUrlsJson();
+              if (fb) return fb;
+            }
             if (canCache) {
               cacheSet(cacheKey, { status, statusText: res.statusText || "", url: finalUrl, headers: hm, body: txt });
             }
-            return makeResponse(finalUrl, status, hm, txt, res.statusText);
+            return makeResponse(finalUrl, status, hm, txt, res.statusText, errTxt);
           });
         }
         const status = typeof res.status === "number" ? res.status : 200;
@@ -418,14 +425,15 @@ function createWebFetch(
               ? res.body
               : JSON.stringify(res.body);
         const finalUrl = res.url || headersMap["x-final-url"] || url;
-        if (status >= 400) {
+        const errTxt = res.error ? String(res.error) : "";
+        if (status >= 400 || status === 0) {
           const fb = fallbackUrlsJson();
           if (fb) return fb;
         }
         if (canCache) {
           cacheSet(cacheKey, { status, statusText: res.statusText || "", url: finalUrl, headers: headersMap, body: bodyText });
         }
-        return makeResponse(finalUrl, status, headersMap, bodyText, res.statusText);
+        return makeResponse(finalUrl, status, headersMap, bodyText, res.statusText, errTxt);
       })
       .catch((err: any) => {
         const fb = fallbackUrlsJson();
@@ -539,7 +547,13 @@ function createAxiosShim(
           },
         };
         if (!validateStatus(res.status)) {
-          const err: any = new Error("Request failed with status code " + res.status);
+          const message =
+            res.status === 0
+              ? res.error
+                ? "Network error: " + res.error
+                : "Network error: unreachable"
+              : "Request failed with status code " + res.status;
+          const err: any = new Error(message);
           err.isAxiosError = true;
           err.config = config;
           err.response = axiosRes;
@@ -1159,6 +1173,7 @@ export function createLunaProvider(cfg: LunaProviderModules) {
   function getHome() {
     const getPostsFn = cfg.postsMod && cfg.postsMod.getPosts;
     if (typeof getPostsFn !== "function") return Promise.resolve([]);
+    let firstError: any = null;
     return ensureSettingsDefaults()
       .then(() => resolveCatalogList())
       .then((cats) => {
@@ -1181,14 +1196,23 @@ export function createLunaProvider(cfg: LunaProviderModules) {
                   title: row.title,
                   items: mapPosts(posts),
                 }))
-                .catch(() => ({ id: row.id, title: row.title, items: [] })),
+                .catch((e) => {
+                  if (!firstError && e) firstError = e;
+                  return { id: row.id, title: row.title, items: [] };
+                }),
               8000,
               { id: row.id, title: row.title, items: [] },
             ),
           ),
         );
       })
-      .then((rows) => rows.filter((r) => r.items && r.items.length > 0));
+      .then((rows) => {
+        const nonEmpty = rows.filter((r) => r.items && r.items.length > 0);
+        if (nonEmpty.length === 0 && firstError) {
+          throw firstError;
+        }
+        return nonEmpty;
+      });
   }
 
   function getHomePage(rowId: string, page?: number) {

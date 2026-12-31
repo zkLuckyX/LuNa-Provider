@@ -31,9 +31,10 @@ export const getSearchPosts = async function ({
     const searchQuery = query.toLowerCase();
 
     // Filter movies based on movie name (mn)
+    if (!Array.isArray(data)) return [];
     return data.filter((movie: any) => {
       // Convert movie name to lowercase and check if it includes the search query
-      const movieName = movie.mn.toLowerCase();
+      const movieName = String(movie?.mn || "").toLowerCase();
       return movieName.includes(searchQuery);
     });
   }
@@ -82,6 +83,7 @@ async function posts({
       response = getRingzAnime();
     }
     const data = await response;
+    if (!Array.isArray(data)) return [];
     const catalog: Post[] = [];
     data.map((element: any) => {
       const title = element?.kn || element?.mn;

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30",
+  "generatedAt": "2026-12-31",
   "totalAddons": 71,
   "enabledByDefault": 43,
   "disabledByDefault": 28,
@@ -15,7 +15,7 @@
       "usesKvStore": true,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 465075
+      "scriptBytes": 465353
     },
     {
       "slug": "autoEmbed",
@@ -27,7 +27,7 @@
       "usesKvStore": true,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 132963
+      "scriptBytes": 133241
     },
     {
       "slug": "cncverse",
@@ -39,7 +39,7 @@
       "usesKvStore": true,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 80481
+      "scriptBytes": 80759
     },
     {
       "slug": "drive",
@@ -51,7 +51,7 @@
       "usesKvStore": true,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 454517
+      "scriptBytes": 454795
     },
     {
       "slug": "4khdhub",
@@ -63,7 +63,7 @@
       "usesKvStore": true,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 439311
+      "scriptBytes": 439589
     },
     {
       "slug": "1cinevood",
@@ -75,7 +75,7 @@
       "usesKvStore": true,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 450402
+      "scriptBytes": 450680
     },
     {
       "slug": "katmovies",
@@ -87,7 +87,7 @@
       "usesKvStore": true,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 463715
+      "scriptBytes": 463993
     },
     {
       "slug": "mod",
@@ -99,7 +99,7 @@
       "usesKvStore": true,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 455835
+      "scriptBytes": 456113
     },
     {
       "slug": "uhd",
@@ -111,7 +111,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 449945
+      "scriptBytes": 450223
     },
     {
       "slug": "movieBoxWeb",
@@ -123,7 +123,7 @@
       "usesKvStore": true,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 445552
+      "scriptBytes": 445830
     },
     {
       "slug": "gokuHD",
@@ -135,7 +135,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 457180
+      "scriptBytes": 457458
     },
     {
       "slug": "dramacool",
@@ -147,7 +147,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 424435
+      "scriptBytes": 424713
     },
     {
       "slug": "movies4u",
@@ -159,7 +159,7 @@
       "usesKvStore": true,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 456045
+      "scriptBytes": 456323
     },
     {
       "slug": "kmMovies",
@@ -171,7 +171,7 @@
       "usesKvStore": true,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 466373
+      "scriptBytes": 466651
     },
     {
       "slug": "zeefliz",
@@ -183,7 +183,7 @@
       "usesKvStore": true,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 463676
+      "scriptBytes": 463954
     },
     {
       "slug": "netflixMirror",
@@ -195,7 +195,7 @@
       "usesKvStore": false,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 107963
+      "scriptBytes": 108241
     },
     {
       "slug": "primeMirror",
@@ -207,7 +207,7 @@
       "usesKvStore": false,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 107939
+      "scriptBytes": 108217
     },
     {
       "slug": "disneyMirror",
@@ -219,7 +219,7 @@
       "usesKvStore": false,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 107983
+      "scriptBytes": 108261
     },
     {
       "slug": "hdhub4u",
@@ -231,7 +231,7 @@
       "usesKvStore": true,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 452419
+      "scriptBytes": 452697
     },
     {
       "slug": "moviezwap",
@@ -243,7 +243,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 415420
+      "scriptBytes": 415698
     },
     {
       "slug": "showbox",
@@ -255,7 +255,7 @@
       "usesKvStore": true,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 419622
+      "scriptBytes": 419900
     },
     {
       "slug": "kissKh",
@@ -267,7 +267,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 64802
+      "scriptBytes": 65080
     },
     {
       "slug": "luxMovies",
@@ -279,7 +279,7 @@
       "usesKvStore": true,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 456111
+      "scriptBytes": 456389
     },
     {
       "slug": "topmovies",
@@ -291,7 +291,7 @@
       "usesKvStore": true,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 463087
+      "scriptBytes": 463365
     },
     {
       "slug": "torrentio",
@@ -303,7 +303,7 @@
       "usesKvStore": true,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 73380
+      "scriptBytes": 73658
     },
     {
       "slug": "anikoto",
@@ -315,7 +315,7 @@
       "usesKvStore": true,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 438420
+      "scriptBytes": 438698
     },
     {
       "slug": "kickAssAnime",
@@ -327,7 +327,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 66422
+      "scriptBytes": 66700
     },
     {
       "slug": "animesub",
@@ -339,7 +339,7 @@
       "usesKvStore": true,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 459858
+      "scriptBytes": 460136
     },
     {
       "slug": "castle",
@@ -351,7 +351,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 66965
+      "scriptBytes": 67243
     },
     {
       "slug": "animesalt",
@@ -363,7 +363,7 @@
       "usesKvStore": false,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 464931
+      "scriptBytes": 465209
     },
     {
       "slug": "animeworld",
@@ -375,7 +375,7 @@
       "usesKvStore": false,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 435074
+      "scriptBytes": 435352
     },
     {
       "slug": "movielinkdb",
@@ -387,7 +387,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 449294
+      "scriptBytes": 449572
     },
     {
       "slug": "mxplayer",
@@ -399,7 +399,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 428402
+      "scriptBytes": 428680
     },
     {
       "slug": "youtube",
@@ -411,7 +411,7 @@
       "usesKvStore": true,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 427192
+      "scriptBytes": 427470
     },
     {
       "slug": "kartoons",
@@ -423,7 +423,7 @@
       "usesKvStore": true,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 75898
+      "scriptBytes": 76176
     },
     {
       "slug": "1flex",
@@ -435,7 +435,7 @@
       "usesKvStore": true,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 167246
+      "scriptBytes": 167524
     },
     {
       "slug": "internetArchive",
@@ -447,7 +447,7 @@
       "usesKvStore": true,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 423268
+      "scriptBytes": 423546
     },
     {
       "slug": "rareanimes",
@@ -459,7 +459,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 449631
+      "scriptBytes": 449909
     },
     {
       "slug": "aniDream",
@@ -471,7 +471,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 87925
+      "scriptBytes": 88203
     },
     {
       "slug": "extraflix",
@@ -483,7 +483,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 440891
+      "scriptBytes": 441169
     },
     {
       "slug": "kartoons2",
@@ -495,7 +495,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 60787
+      "scriptBytes": 61065
     },
     {
       "slug": "liveTv",
@@ -507,7 +507,7 @@
       "usesKvStore": true,
       "hasSettings": false,
       "usesDrm": true,
-      "scriptBytes": 78417
+      "scriptBytes": 78695
     },
     {
       "slug": "piratexplay",
@@ -519,7 +519,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 431270
+      "scriptBytes": 431548
     },
     {
       "slug": "multi",
@@ -531,7 +531,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 441581
+      "scriptBytes": 441859
     },
     {
       "slug": "world4u",
@@ -543,7 +543,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 419572
+      "scriptBytes": 419850
     },
     {
       "slug": "protonMovies",
@@ -555,7 +555,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 427064
+      "scriptBytes": 427342
     },
     {
       "slug": "cinemaLuxe",
@@ -567,7 +567,7 @@
       "usesKvStore": true,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 438935
+      "scriptBytes": 439213
     },
     {
       "slug": "filmyfly",
@@ -579,7 +579,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 418864
+      "scriptBytes": 419142
     },
     {
       "slug": "movieBox",
@@ -591,7 +591,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 413272
+      "scriptBytes": 413550
     },
     {
       "slug": "mkvDrama",
@@ -603,7 +603,7 @@
       "usesKvStore": true,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 449828
+      "scriptBytes": 450106
     },
     {
       "slug": "eonMovies",
@@ -615,7 +615,7 @@
       "usesKvStore": true,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 448724
+      "scriptBytes": 449002
     },
     {
       "slug": "katMovieFix",
@@ -627,7 +627,7 @@
       "usesKvStore": true,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 433917
+      "scriptBytes": 434195
     },
     {
       "slug": "ringz",
@@ -639,7 +639,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 52265
+      "scriptBytes": 52618
     },
     {
       "slug": "ogomovies",
@@ -651,7 +651,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 416263
+      "scriptBytes": 416541
     },
     {
       "slug": "a111477",
@@ -663,7 +663,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 412888
+      "scriptBytes": 413166
     },
     {
       "slug": "vadapav",
@@ -675,7 +675,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 412333
+      "scriptBytes": 412611
     },
     {
       "slug": "ridoMovies",
@@ -687,7 +687,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 414417
+      "scriptBytes": 414695
     },
     {
       "slug": "flixhq",
@@ -699,7 +699,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 52429
+      "scriptBytes": 52707
     },
     {
       "slug": "primewire",
@@ -711,7 +711,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 415358
+      "scriptBytes": 415636
     },
     {
       "slug": "hiAnime",
@@ -723,7 +723,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 52764
+      "scriptBytes": 53042
     },
     {
       "slug": "animetsu",
@@ -735,7 +735,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 58024
+      "scriptBytes": 58302
     },
     {
       "slug": "tokyoInsider",
@@ -747,7 +747,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 411697
+      "scriptBytes": 411975
     },
     {
       "slug": "dooflix",
@@ -759,7 +759,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 54030
+      "scriptBytes": 54308
     },
     {
       "slug": "guardahd",
@@ -771,7 +771,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 414322
+      "scriptBytes": 414600
     },
     {
       "slug": "skyMovieHD",
@@ -783,7 +783,7 @@
       "usesKvStore": true,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 434890
+      "scriptBytes": 435168
     },
     {
       "slug": "Joya9tv",
@@ -795,7 +795,7 @@
       "usesKvStore": true,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 440726
+      "scriptBytes": 441004
     },
     {
       "slug": "uniquestream",
@@ -807,7 +807,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 52874
+      "scriptBytes": 53152
     },
     {
       "slug": "cinefreak",
@@ -819,7 +819,7 @@
       "usesKvStore": true,
       "hasSettings": true,
       "usesDrm": false,
-      "scriptBytes": 435508
+      "scriptBytes": 435786
     },
     {
       "slug": "everything",
@@ -831,7 +831,7 @@
       "usesKvStore": true,
       "hasSettings": false,
       "usesDrm": false,
-      "scriptBytes": 76716
+      "scriptBytes": 76994
     },
     {
       "slug": "durbinLive",
@@ -843,7 +843,7 @@
       "usesKvStore": false,
       "hasSettings": false,
       "usesDrm": true,
-      "scriptBytes": 417369
+      "scriptBytes": 417647
     },
     {
       "slug": "liveTgTv",
@@ -855,7 +855,7 @@
       "usesKvStore": true,
       "hasSettings": false,
       "usesDrm": true,
-      "scriptBytes": 60940
+      "scriptBytes": 61218
     }
   ]
 }

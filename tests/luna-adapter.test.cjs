@@ -341,3 +341,74 @@ test("provider downloadOptions are preserved and muxed variants expand without r
   assert.match(split[0].label, /\[1080p\]/);
   assert.equal(fetched, 0);
 });
+
+test("runtime forwards status 0 errors, uses urls.json fallback on res.text() errors, surfaces getHome errors, and disables redirects on maxRedirects=0", async () => {
+  const seenOpts = [];
+  const { createLunaProvider } = await loadRuntime(async (url, opts) => {
+    seenOpts.push({ url, opts });
+    if (String(url).includes("urls.json")) {
+      return {
+        ok: false,
+        status: 0,
+        headers: {},
+        error: "Unable to resolve host raw.githubusercontent.com",
+        body: "",
+        text: async () => "",
+      };
+    }
+    if (String(url).includes("dead.example")) {
+      return {
+        ok: false,
+        status: 0,
+        headers: {},
+        error: "Unable to resolve host dead.example",
+        body: "",
+        text: async () => "",
+      };
+    }
+    return {
+      ok: true,
+      status: 200,
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ ok: true }),
+      text: async () => JSON.stringify({ ok: true }),
+    };
+  });
+
+  const provider = createLunaProvider({
+    meta: { display_name: "ErrTest", value: "errTest", version: "1.0", type: "global" },
+    logoUrl: "",
+    defaultBaseUrl: "https://example.com",
+    urlsFallback: { sample: { url: "https://fallback.example" } },
+    catalogMod: {
+      catalog: [
+        { title: "Row 1", filter: "/r1" },
+        { title: "Row 2", filter: "/r2" },
+      ],
+    },
+    postsMod: {
+      getPosts: async ({ filter, providerContext }) => {
+        if (filter === "/r1") {
+          const urlsRes = await providerContext.axios.get(
+            "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/refs/heads/main/urls.json",
+          );
+          assert.equal(urlsRes.data.sample.url, "https://fallback.example");
+          await providerContext.axios.get("https://redirect.example/hop", { maxRedirects: 0 });
+        }
+        await providerContext.axios.get("https://dead.example/list");
+        return [];
+      },
+    },
+    metaMod: {},
+    streamMod: {},
+  });
+
+  await assert.rejects(
+    () => provider.getHome(),
+    /Network error: Unable to resolve host dead\.example/,
+  );
+  const hopCall = seenOpts.find((c) => String(c.url).includes("redirect.example"));
+  assert.ok(hopCall);
+  assert.equal(hopCall.opts.redirect, "manual");
+  assert.equal(hopCall.opts.followRedirects, false);
+});

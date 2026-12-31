@@ -19,10 +19,23 @@ This repository builds and hosts self-contained movie, series, and anime addons 
 - Keep adult/NSFW providers (`missav`, `xhamster`, `pornhub`, `manifest-nsfw.json`, `getRingzAdult`) excluded.
 - Keep `providers/registry.json` icon paths hosted in `zkLuckyX/LuNa-Provider` whenever local assets exist.
 
+## LuNa App Compatibility Contract (Required on Every Future Update)
+
+Whenever syncing or updating anything under `providers/`, `urls.json`, or `luna-adapter/`:
+1. **Preserve runtime invariants in `luna-adapter/runtime.ts`:**
+   - Keep `fetchOpts.followRedirects = false` when `redirect === "manual"` (`maxRedirects: 0`).
+   - Forward `res.error` from the native fetch bridge and throw descriptive `"Network error: ..."` messages on `status === 0` (never revert to `"Request failed with status code 0"`).
+   - Keep `fallbackUrlsJson()` active in both response branches (including the `typeof res.text === "function"` branch used by `ZangetsuRuntime`).
+   - Keep `getHome()` surfacing `firstError` when every catalog row throws (while returning `[]` cleanly when HTML simply yields no items).
+2. **Keep `urls.json` complete & HTTPS-only:** Every `getBaseUrl("<key>")` referenced in `providers/` must map to a live `https://` URL in `urls.json` so requests never fail with `ERR_INVALID_URL`.
+3. **Keep `types` aligned with LuNa Home filters:** Use `["live"]` for live TV/sports, `["video"]` for online video, `["anime"]` for anime-only, `["anime","movie","series"]` for mixed animation/cartoons, and `["movie","series"]` for movies/shows.
+4. **Keep classic ES5 output & `isNsfw: false`:** All built `addons/<slug>/provider.js` scripts must pass ES5 validation and `getHome({})` Array return checks inside the bare sandbox.
+5. **Run all checks before committing/pushing** and spot-check live `getHome()` output for any changed provider.
+
 ## Commands
 
 ```bash
 npm run build      # Rebuild all LuNa addons and manifest/repo feeds
-npm run validate   # Schema + ES5 + bare VM sandbox check
+npm run validate   # Schema + ES5 + runtime invariants + urls.json + bare VM getHome() check
 npm test           # Run adapter unit tests
 ```
