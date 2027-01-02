@@ -309,21 +309,33 @@ async function getMalInfo(
   }
 
   if (kitsuId) {
-    return await getKitsuInfo(`kitsu:${kitsuId}`, providerContext, malId);
+    try {
+      return await getKitsuInfo(`kitsu:${kitsuId}`, providerContext, malId);
+    } catch (kitsuErr: any) {
+      const status = kitsuErr?.response?.status;
+      if (status === 404) {
+        throw new Error(`Anime metadata unavailable for MAL ID ${malId}`);
+      }
+      throw kitsuErr;
+    }
   }
 
   if (title) {
     try {
       const cinemetaSearch = `https://v3-cinemeta.strem.io/catalog/series/top/search=${encodeURIComponent(title)}.json`;
       const cRes = await providerContext.axios.get(cinemetaSearch, { timeout: 6000 });
-      const imdbId = cRes.data?.metas?.[0]?.imdb_id;
-      if (imdbId) {
-        return await getCinemetaInfo(imdbId, providerContext);
+      const metas: any[] = cRes.data?.metas || [];
+      const animMatch = metas.find((m) => {
+        const genres = Array.isArray(m?.genre) ? m.genre : Array.isArray(m?.genres) ? m.genres : [];
+        return genres.some((g: any) => /animation|anime/i.test(String(g)));
+      });
+      if (animMatch?.imdb_id) {
+        return await getCinemetaInfo(animMatch.imdb_id, providerContext);
       }
     } catch {}
   }
 
-  throw new Error(`Failed to resolve metadata for MAL ID ${malId}`);
+  throw new Error(`Anime metadata unavailable for MAL ID ${malId}`);
 }
 
 export const getMeta = async function ({

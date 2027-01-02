@@ -25,12 +25,14 @@ export const getMeta = async function ({
           episodesLink: `https://anime.uniquestream.net/api/v1/season/${season.content_id}/episodes?page=1&limit=100&order_by=asc`,
         });
       }
-    } else {
+    } else if (series.content_id) {
       // Fallback if no seasons array but it has episodes
       linkList.push({
         title: "Episodes",
         episodesLink: `https://anime.uniquestream.net/api/v1/season/${series.content_id}/episodes?page=1&limit=100&order_by=asc`,
       });
+    } else {
+      throw new Error("AnimeStream: show details unavailable right now");
     }
 
     let imageUrl = series.image || "";
@@ -53,13 +55,7 @@ export const getMeta = async function ({
     };
   } catch (error) {
     console.error("uniquestream getMeta failed", error);
-    return {
-      title: "",
-      image: "",
-      synopsis: "",
-      imdbId: "",
-      type: "series",
-      linkList: [],
-    };
+    const msg = error instanceof Error ? error.message : String(error || "");
+    throw new Error(msg && !/^Request failed/i.test(msg) ? msg : "AnimeStream: show details unavailable right now");
   }
 };

@@ -1082,10 +1082,15 @@ export function createLunaProvider(cfg: LunaProviderModules) {
 
   function mapPost(p: any): any {
     if (!p || !p.title || !p.link) return null;
+    const tagUpper = String(p.tag || "").trim().toUpperCase();
+    const linkStr = String(p.link || "");
+    const isLinkTv = /[?&]type=tv\b/i.test(linkStr);
+    const isTagSeries = tagUpper === "TV" || tagUpper === "SERIES";
+    const isTagMovie = tagUpper === "MOVIE" || tagUpper === "FILM";
     const itemType =
-      p.type === "series"
+      p.type === "series" || (!p.type && (isTagSeries || isLinkTv))
         ? "series"
-        : p.type === "movie"
+        : p.type === "movie" || (!p.type && isTagMovie)
           ? "movie"
           : isLiveSlug
             ? "live"
